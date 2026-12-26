@@ -34,10 +34,10 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
 #q{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}#q h2{font-size:clamp(26px,3.6vw,38px);min-height:2.3em;display:flex;align-items:end}
 #opts{display:grid;border-top:1.5px solid var(--ink)}#opts button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;min-height:52px;padding:10px 12px}
 #opts button:hover{background:var(--panel)}#q.rev{justify-content:start}.rev #opts{max-height:52vh;overflow-y:auto}.rev #opts button{display:flex;justify-content:space-between;gap:14px;align-items:center}.rev #opts strong{flex:none;width:40%;text-align:right}
-#opts.sl{border:0;gap:6px;--c:#c98a00}#rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
-#rng::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:linear-gradient(90deg,#cf1d13,#e8a200 50%,#1f8a3b)}#rng::-moz-range-track{height:18px;border-radius:9px;background:linear-gradient(90deg,#cf1d13,#e8a200 50%,#1f8a3b)}
-#rng::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-11px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 2px #111}#rng::-moz-range-thumb{box-sizing:border-box;width:40px;height:40px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 2px #111}
-.wait #rng::-webkit-slider-thumb{background:#fff;border-color:#8a949b}.wait #rng::-moz-range-thumb{background:#fff;border-color:#8a949b}.wait #lab{font-weight:400;font-size:16px;color:var(--soft)}#lab{min-height:1.6em}
+#opts.sl{border:0;gap:6px}#rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+#rng::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:var(--line)}#rng::-moz-range-track{height:18px;border-radius:9px;background:var(--line)}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}#rng::-moz-range-thumb{box-sizing:border-box;width:40px;height:40px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.wait #rng::-webkit-slider-thumb{opacity:0}.wait #rng::-moz-range-thumb{opacity:0}.tk span{cursor:pointer}.wait #lab{font-weight:400;font-size:16px;color:var(--soft)}#lab{min-height:1.6em}
 .tk{display:flex;justify-content:space-between}.tk span{width:40px;text-align:center;font-weight:600}.en{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}#lab{font-size:20px;font-weight:700;text-align:center;margin:8px auto 0}
 @media(max-width:680px){#test{grid-template-columns:minmax(0,1fr);min-height:0}#side{padding:18px 16px}#side h1{font-size:30px}#q{padding:20px 16px;justify-content:start}#q:not(.rev) h2{min-height:3.5em}#test.run #q{order:-1}#test.run #side{background:none;padding-top:4px}#test.run #side h1{display:none}#test.run #bar{background:var(--panel)}}
 </style>
@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
 <div id="test">
   <section id="side"><h1>Detailed work profile</h1>
     <div id="intro"><p style="margin-bottom:12px"><a href="./">Home</a></p><p>104 short statements. Rate how accurately each one describes you as you generally are now, not as you wish to be.</p>
-      <p style="margin-top:12px">Move the slider left if a statement is far from you, right if it is close to you. It starts in the middle, at 3: tap it to answer 3. There are no right or wrong answers: red and green only mean far and close.</p>
+      <p style="margin-top:12px">Tap the line or slide along it: left if a statement is far from you, right if it is close to you. There are no right or wrong answers.</p>
       <p style="margin-top:12px"><strong>Your answers stay on this screen.</strong> Nothing is saved or sent, and closing the page erases everything. You can export your report at the end.</p></div>
     <div id="bar"><b></b></div></section>
   <section id="q"><p id="n" class="soft"></p><h2 id="item" tabindex="-1"></h2><div id="opts"></div>
@@ -80,9 +80,9 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
   <div id="doms"></div>
   <section class="band"><h2>How to read this, and its limits</h2><ul id="src">
     <li><strong>Statements and scoring:</strong> IPIP-NEO-120 (Johnson, 2014), from the public-domain International Personality Item Pool. Depression, Anxiety, Immoderation and Liberalism were removed, so 104 of the 120 statements remain. <a href="https://www.ipip.ori.org/">ipip.ori.org</a></li>
-    <li><strong>Comparison sample:</strong> Kajonius and Johnson (2019), US volunteers aged 19 to 69, average age 28. The authors say it is probably not representative, and that Emotionality, Intellect and Altruism are likely too high in it. It is not a French, European or workplace norm, and IPIP itself warns that ready-made norms can mislead. The article describes a scale from "almost never" to "almost always"; this page uses IPIP's standard accuracy labels, on a coloured slider that starts at 3 and must be tapped or moved. The published test did not use this slider, and its effect on answers has not been measured here. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7871748/">Article</a></li>
+    <li><strong>Comparison sample:</strong> Kajonius and Johnson (2019), US volunteers aged 19 to 69, average age 28. The authors say it is probably not representative, and that Emotionality, Intellect and Altruism are likely too high in it. It is not a French, European or workplace norm, and IPIP itself warns that ready-made norms can mislead. The article describes a scale from "almost never" to "almost always"; this page uses IPIP's standard accuracy labels, on a slider that shows no handle until you answer. The published test did not use a slider, and its effect on answers has not been measured here. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7871748/">Article</a></li>
     <li><strong>Higher, average, lower:</strong> "average" is within half a standard deviation of the sample mean, one of the two methods IPIP describes. The margin (±) is one standard error of measurement, calculated from the published reliability.</li>
-    <li><strong>In short:</strong> the wording and the choice of what counts as "worth watching" are ours, shortened from the facet descriptions. The summary has not been scientifically tested. Low Emotionality, Intellect and Altruism are left out of it, because the sample average is probably too high for them.</li>
+    <li><strong>In short:</strong> the wording and the choice of the closing question are ours, shortened from the facet descriptions. The summary has not been scientifically tested. Low Emotionality, Intellect and Altruism are left out of it, because the sample average is probably too high for them.</li>
     <li><strong>Neuroticism and Openness:</strong> facets were removed from both, so their published reliability and spread no longer apply. They are shown without a higher or lower label.</li>
     <li><strong>Research lines:</strong> observed average correlations from Judge et al. (2013), Tables 3 and 5, for matching NEO facets, not for this questionnaire. "No clear link" means that the 95% interval, which the study reports for its corrected correlations, includes zero. They describe groups and are weak for one person. "Helping and cooperation" is what the study calls contextual performance. <a href="https://terry.uga.edu/sites/default/files/inline-files/Judge_et_al._2013.pdf">Study</a></li>
     <li><strong>Descriptions:</strong> paraphrased from John A. Johnson's IPIP-NEO report text, with harsh wording softened and remarks on how others may see a person removed. They describe tendencies in groups, not you personally. In the average range you see a neutral definition from the same text, or, where it has none, one paraphrased from Judge et al. (2013), Table 1. Those describe the NEO facets, which are similar but not identical.</li>
@@ -143,8 +143,14 @@ function draw(foc){
 $('n').textContent='Statement '+(i+1)+' of '+Q.length;$('item').textContent=Q[i].t;
   $('bar').firstChild.style.width=ans.filter(Boolean).length/Q.length*100+'%';
   $('opts').innerHTML='<input id="rng" type="range" min="1" max="5" step="1" aria-labelledby="item"><div class="tk" aria-hidden="true">'+[1,2,3,4,5].map(n=>'<span>'+n+'</span>').join('')+'</div><div class="en" aria-hidden="true"><span>Far from me</span><span>Close to me</span></div><p id="lab" aria-hidden="true"></p>';
-  const r=$('rng');let set=!!ans[i];const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?LAB[v-1]:'Tap or move the slider to answer';r.setAttribute('aria-valuetext',set?LAB[v-1]:'Not answered yet. Press 1 to 5 to answer, or Space for 3');$('opts').style.setProperty('--c',['#cf1d13','#dd6a08','#c98a00','#6f8f1e','#1f8a3b'][v-1])};r.value=ans[i]||3;r.oninput=r.onclick=()=>{set=true;show()};let ty=0;r.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});r.addEventListener('touchend',e=>{if(Math.abs(e.changedTouches[0].clientY-ty)<12){set=true;show()}}); /* phones send no click for a tap on the current value; a scroll does not count */
-  show();
+  const r=$('rng');let set=!!ans[i];const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?LAB[v-1]:'Tap the line to answer';r.setAttribute('aria-valuetext',set?LAB[v-1]:'Not answered yet. Press 1 to 5 to answer, or Space for 3')};r.value=ans[i]||3;
+  /* No handle before the first answer. A tap or a sideways drag sets the nearest number; a vertical scroll does not count */
+  const yes=()=>{set=true;show()},at=x=>{const q=r.getBoundingClientRect();r.value=Math.min(5,Math.max(1,Math.round(1+4*(x-q.left-20)/(q.width-40))));yes()};let tx=0,ty=0,was=false,val=3,side=false;
+  r.oninput=r.onclick=yes;r.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;was=set;val=r.value;side=false},{passive:true});
+  r.addEventListener('touchmove',e=>{const p=e.touches[0];if(Math.abs(p.clientX-tx)>10&&Math.abs(p.clientX-tx)>Math.abs(p.clientY-ty))side=true;if(side)at(p.clientX)},{passive:true});
+  r.addEventListener('touchend',e=>{const p=e.changedTouches[0];if(side||Math.abs(p.clientY-ty)<12)at(p.clientX);else undo()});
+  const undo=()=>{if(!side){set=was;r.value=val;show()}};r.addEventListener('touchcancel',undo);
+  $('opts').querySelector('.tk').onclick=e=>at(e.clientX);show();
   $('prev').disabled=!i;$('next').textContent=back||i===Q.length-1?'Review my answers':'Next';
   if(foc){r.focus({preventScroll:true});const y=$('q').getBoundingClientRect().top;if(y<0)scrollTo(0,scrollY+y)}
 }
@@ -213,7 +219,7 @@ C3:['k',['strong on duty','have a strong sense of obligation'],['confined by rul
 C4:['k',['hard-working','work hard and have a clear direction'],['content with less effort','are content with less effort']],
 C5:['k',['persistent','persist with unpleasant tasks and resist distraction'],['inclined to put things off','tend to put things off']],
 C6:['k',['careful in decisions','think through your options before deciding'],['quick to decide','act on your first idea without weighing the consequences']]};
-/* Which side of a facet can appear under "Worth watching": those whose description names a difficulty */
+/* Which side of a facet can lead to the question at the end of the summary */
 const WATCH={N2:1,N4:1,N6:1,E5:1,E3:-1,O4:-1,A1:-1,A2:-1,A4:-1,C1:-1,C2:-1,C3:-1,C4:-1,C5:-1,C6:-1};
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 function brief(){
@@ -221,7 +227,7 @@ function brief(){
   const row=(t,g)=>{const all=a.filter(f=>S[f.c][0]===g),x=all.filter(f=>f!==w).slice(0,2);return[t,x.length?say(x):all.length?'nothing else stands out.':'close to the sample average.']};
   const top=a.slice(0,3).map(f=>p(f)[0]);
   return{head:!top.length?'You describe yourself as close to the sample average across the board.':'You describe yourself as '+and(top)+(a.length<4?', and close to the sample average elsewhere.':'.'),
-    rows:[row('With people','w'),row('At work','k'),row('Under pressure','p'),['Worth watching',w?say([w]):'no clear point in your answers.']],
+    rows:[row('With people','w'),row('At work','k'),row('Under pressure','p'),['A question for you',w?'when does being “'+p(w)[0]+'” help you, and when does it get in your way?':'which part of this profile does not sound like you?']],
     note:(R.bad?'Your answer check did not pass, so read this summary with caution. ':'')+'Compared with the US sample. It keeps only the facets furthest from the average; the details are below.'};
 }
 const cap=t=>t[0].toUpperCase()+t.slice(1);
@@ -244,7 +250,7 @@ const LIM=()=>[...$('src').children].map(x=>x.textContent);
 /* PDF report */
 function build(J){
   const d=new J({unit:'pt',format:'a4'}),L=44,W=507;let y=0;d.setProperties({title:'Detailed work profile'});
-  const fx=t=>t.replace(/\u2212/g,'-').replace(/[\u2018\u2019]/g,"'");
+  const fx=t=>t.replace(/[\u201c\u201d]/g,'"').replace(/\u2212/g,'-').replace(/[\u2018\u2019]/g,"'");
   const need=h=>{if(y+h>800){d.addPage();y=50}};
   const T=(t,z,b,c,g=6)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(fx(t),W)){need(z*1.35);d.setTextColor(c||'#111111');d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);d.text(l,L,y);y+=z*1.35}y+=g};
   d.setFillColor('#d5dbe0');d.rect(0,0,596,84,'F');y=52;T('Detailed work profile',24,true);y=108;

@@ -9,7 +9,7 @@ Tests in English and French, for reflection and team discussion, in an installab
 | Detailed work profile (`detailed.html`) | English | 104 statements, 26 facets, detailed report, answer check, PDF |
 | Profil au travail (`profil.html`) | French | The same statements, scoring and report, in a published French translation |
 | Management styles (`management.html`) | English and French | Leadership Style Survey (Clark, 1998): 30 statements, 3 styles, not validated. French translated for this app |
-| Interpersonal style (`circle.html`) | English and French | IPIP-IPC: 32 statements, 8 styles on a circle of dominance and warmth. 22 French statements were translated for this app |
+| Interpersonal style (`circle.html`) | English and French | IPIP-IPC: 32 statements, 8 styles on a circle of dominance and warmth. 24 French statements were translated or reworded for this app |
 | DISC (`disc.html`) | English and French | OSPP DISC Assessment Test 1.0: 16 statements, 4 types, little scientific support |
 
 ## Privacy
@@ -34,7 +34,29 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 - The comparison sample is made of US volunteers. It is not a French, European or workplace norm.
 - The French translation has not been validated, and French answers are compared with people who answered in English.
 - The answer labels, report and summary in French were translated for this project.
-- Answers are given on a coloured slider that starts at 3. The published test did not use one.
+- Answers are given on a slider with no handle until the first tap. The published tests did not use one.
+
+## French statements reworded for this app
+
+The published translation (Thiry and Piolti, 2023) was awkward in places or shifted the meaning.
+
+| Published | Used here |
+|---|---|
+| Je complète les tâches avec succès | Je mène mes tâches à bien |
+| Je me sens confortable avec les gens | Je me sens à l'aise avec les gens |
+| Je fais beaucoup de choses dans mes temps libres | Je fais beaucoup de choses pendant mon temps libre |
+| J'aime prendre ça mollo | J'aime prendre les choses tranquillement |
+| J'agis de manière effrénée | J'aime être imprudent |
+| J'éprouve de la difficulté à aborder les autres | J'ai du mal à aborder les autres |
+| J'ai peur d'attirer l'attention vers moi | J'ai peur d'attirer l'attention sur moi |
+| Je demeure calme sous pression | Je reste calme sous pression |
+| Je vois une beauté dans les choses que d'autres pourraient ne pas remarquer | Je vois de la beauté dans des choses que d'autres pourraient ne pas remarquer |
+| Je n'apprécie pas aller à des musées d'art | Je n'aime pas aller dans les musées d'art |
+| J'ai de la difficulté à comprendre les idées abstraites | J'ai du mal à comprendre les idées abstraites |
+| Je m'en prends aux autres | Je cherche à me venger des autres |
+| Je laisse traîner mes choses | Je laisse traîner mes affaires |
+| J'ai de la difficulté à commencer les tâches | J'ai du mal à commencer les tâches |
+| Je n'ai pas ma langue dans ma poche (interpersonal style only) | J'ai la langue acérée |
 
 ## How it works
 
