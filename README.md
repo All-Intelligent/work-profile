@@ -1,21 +1,22 @@
 # Work profile – All Intelligent
 
-Two questionnaires for reflection and team discussion, in one installable web app.
+One questionnaire in English and French, for reflection and team discussion, in an installable web app.
 
 **Pilot version,** shared by link with volunteers. Not for hiring, assessment or promotion. Search engines are asked not to list it.
 
 | Test | Language | Content |
 |---|---|---|
 | Detailed work profile (`detailed.html`) | English | 104 statements, 26 facets, detailed report, answer check, PDF |
-| Profil au travail (`profil.html`) | French | 77 homemade questions: personality, management style, motivations, PDF and image |
+| Profil au travail (`profil.html`) | French | The same statements, scoring and report, in a published French translation |
 
 ## Privacy
 
 Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Netlify hosts the pages and receives the usual technical data of any web visit, such as the IP address.
 
-## Sources of the English test
+## Sources
 
 - **Statements and scoring:** Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory. *Journal of Research in Personality, 51*, 78–89. Items from the public-domain [International Personality Item Pool](https://ipip.ori.org/).
+- **French statements and facet names:** Thiry, B., & Piolti, M. (2023, February 12). [IPIP NEO 300, adapation française européenne](https://benjaminthiry.netlify.app/posts/2023-02-12-ipipneo300fr/), adapted from Mathew Gravel's translation. [List on the IPIP site](https://ipip.ori.org/ipipneo_300fr.htm). That list repeats statement 170 and omits 174 ("Think highly of myself"), so that one comes from [Gravel's list](https://ipip.ori.org/FrenchCanadian300-Item-IPIP-NEO.htm). Neither page states conditions of use.
 - **Comparison sample:** Kajonius, P. J., & Johnson, J. A. (2019). [Assessing the structure of the Five Factor Model of Personality (IPIP-NEO-120) in the public domain](https://doi.org/10.5964/ejop.v15i2.1671). *Europe's Journal of Psychology, 15*(2), 260–275. CC BY 4.0.
 - **Job performance figures and some definitions (paraphrased):** Judge, T. A., et al. (2013). [Hierarchical representations of the five-factor model](https://doi.org/10.1037/a0033901). *Journal of Applied Psychology, 98*(6), 875–925.
 - **Facet descriptions:** paraphrased from John A. Johnson's IPIP-NEO report text.
@@ -25,7 +26,9 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 
 - Depression, Anxiety, Immoderation and Liberalism were removed, so this is an adapted version. It has not been validated.
 - The comparison sample is made of US volunteers. It is not a French, European or workplace norm.
-- The French test was written for this project. Its questions have not been tested on a population.
+- The French translation has not been validated, and French answers are compared with people who answered in English.
+- The answer labels, report and summary in French were translated for this project.
+- Answers are given on a coloured slider that starts at 3. The published test did not use one.
 
 ## How it works
 
