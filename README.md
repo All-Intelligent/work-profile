@@ -32,4 +32,4 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 
 ## How it works
 
-Plain HTML, no build step. `sw.js` provides offline use. GitHub Pages publishes the app after every change to `main` (see `.github/workflows/pages.yml`). PDF export uses [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 (MIT, see `LICENSE-jspdf.txt`).
+Plain HTML, no build step. `sw.js` provides offline use. GitHub Pages publishes the files of `main` after every change. Run `sh set-version.sh` before each commit, so that installed copies update. PDF export uses [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 (MIT, see `LICENSE-jspdf.txt`).
