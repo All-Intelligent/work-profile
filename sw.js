@@ -1,5 +1,5 @@
 /* Work profile: installable, offline, updates itself.
-   VERSION is replaced by the commit id when GitHub Pages publishes the app. */
+   VERSION is replaced by a fingerprint of the files when Netlify builds the app. */
 const VERSION = '__VERSION__';
 const CACHE = 'workprofile-' + VERSION;
 const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'manifest.webmanifest', 'jspdf.umd.min.js',

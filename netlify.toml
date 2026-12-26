@@ -1,6 +1,6 @@
-# Netlify: publishes the app after every change to main
+# Netlify: builds the app folder; the version number comes from the files themselves
 [build]
-  command = "mkdir -p _site && cp *.html *.js *.png *.webmanifest LICENSE-jspdf.txt _site/ && sed -i \"s/__VERSION__/$COMMIT_REF/\" _site/sw.js"
+  command = "mkdir -p _site && cp *.html *.js *.png *.webmanifest LICENSE-jspdf.txt _site/ && sed -i \"s/__VERSION__/$(cat *.html *.js *.png *.webmanifest | sha256sum | cut -c1-12)/\" _site/sw.js"
   publish = "_site"
 
 [[headers]]

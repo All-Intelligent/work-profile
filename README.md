@@ -29,4 +29,4 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 
 ## How it works
 
-Plain HTML, no build step. `sw.js` provides offline use. Netlify publishes the app after every change to `main` (see `netlify.toml`). PDF export uses [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 (MIT, see `LICENSE-jspdf.txt`).
+Plain HTML, no build step. `sw.js` provides offline use. The app is sent to Netlify by hand after a change; it does not update by itself (settings in `netlify.toml`). PDF export uses [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 (MIT, see `LICENSE-jspdf.txt`).
