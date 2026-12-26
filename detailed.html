@@ -11,7 +11,9 @@
 <link rel="apple-touch-icon" href="icon-wolf-192.png">
 <meta name="theme-color" content="#0a0f1c">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#aab3b9,#59636b);--red:light-dark(#cf1d13,#ff6a5e)}
+:root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--ink:#111;--soft:#4a5258;--line:#aab3b9;--red:#cf1d13}
+/* light colours above for phones that do not know light-dark() (before iOS 17.5) */
+@supports (color:light-dark(red,red)){:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#aab3b9,#59636b);--red:light-dark(#cf1d13,#ff6a5e)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -141,7 +143,7 @@ function draw(foc){
 $('n').textContent='Statement '+(i+1)+' of '+Q.length;$('item').textContent=Q[i].t;
   $('bar').firstChild.style.width=ans.filter(Boolean).length/Q.length*100+'%';
   $('opts').innerHTML='<input id="rng" type="range" min="1" max="5" step="1" aria-labelledby="item"><div class="tk" aria-hidden="true">'+[1,2,3,4,5].map(n=>'<span>'+n+'</span>').join('')+'</div><div class="en" aria-hidden="true"><span>Far from me</span><span>Close to me</span></div><p id="lab" aria-hidden="true"></p>';
-  const r=$('rng');let set=!!ans[i];const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?LAB[v-1]:'Tap or move the slider to answer';r.setAttribute('aria-valuetext',set?LAB[v-1]:'Not answered yet');$('opts').style.setProperty('--c',['#cf1d13','#dd6a08','#c98a00','#6f8f1e','#1f8a3b'][v-1])};r.value=ans[i]||3;r.oninput=r.onclick=()=>{set=true;show()};let ty=0;r.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});r.addEventListener('touchend',e=>{if(Math.abs(e.changedTouches[0].clientY-ty)<12){set=true;show()}}); /* phones send no click for a tap on the current value; a scroll does not count */
+  const r=$('rng');let set=!!ans[i];const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?LAB[v-1]:'Tap or move the slider to answer';r.setAttribute('aria-valuetext',set?LAB[v-1]:'Not answered yet. Press 1 to 5 to answer, or Space for 3');$('opts').style.setProperty('--c',['#cf1d13','#dd6a08','#c98a00','#6f8f1e','#1f8a3b'][v-1])};r.value=ans[i]||3;r.oninput=r.onclick=()=>{set=true;show()};let ty=0;r.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});r.addEventListener('touchend',e=>{if(Math.abs(e.changedTouches[0].clientY-ty)<12){set=true;show()}}); /* phones send no click for a tap on the current value; a scroll does not count */
   show();
   $('prev').disabled=!i;$('next').textContent=back||i===Q.length-1?'Review my answers':'Next';
   if(foc){r.focus({preventScroll:true});const y=$('q').getBoundingClientRect().top;if(y<0)scrollTo(0,scrollY+y)}
