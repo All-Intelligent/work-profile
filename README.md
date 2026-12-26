@@ -1,6 +1,6 @@
 # Work profile – All Intelligent
 
-One questionnaire in English and French, for reflection and team discussion, in an installable web app.
+Tests in English and French, for reflection and team discussion, in an installable web app.
 
 **Pilot version,** shared by link with volunteers. Not for hiring, assessment or promotion. Search engines are asked not to list it.
 
@@ -8,6 +8,7 @@ One questionnaire in English and French, for reflection and team discussion, in 
 |---|---|---|
 | Detailed work profile (`detailed.html`) | English | 104 statements, 26 facets, detailed report, answer check, PDF |
 | Profil au travail (`profil.html`) | French | The same statements, scoring and report, in a published French translation |
+| Management styles (`management.html`) | English and French | 8 homemade situations, 4 styles, not validated |
 
 ## Privacy
 

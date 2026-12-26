@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Management styles</title>
+<meta name="description" content="Eight everyday situations and four management styles, in English and French. Homemade, not validated. For reflection, not for hiring or evaluation.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-wolf-192.png">
+<link rel="apple-touch-icon" href="icon-wolf-192.png">
+<meta name="theme-color" content="#0a0f1c">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#aab3b9,#59636b);--red:light-dark(#cf1d13,#ff6a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:transparent;padding:8px 18px;border-radius:4px}
+.main{background:var(--ink);color:var(--bg);font-weight:600}button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{max-width:760px;margin-inline:auto;padding:22px 16px 48px}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(23px,3.4vw,30px)}h3{font-size:19px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.top a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+#bar{height:10px;background:var(--panel);margin:18px 0}#bar b{display:block;height:100%;width:0;background:var(--red)}
+#sit{min-height:2.4em;margin-top:6px}#opts{display:grid;gap:10px;margin:14px 0 18px}#opts button{text-align:left;padding:12px 16px;min-height:56px}#opts button:hover{background:var(--panel)}#opts .on{background:var(--ink);color:var(--bg)}
+.nav,.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#brief{margin-top:18px;padding:18px;background:var(--panel);border-left:6px solid var(--red)}#brief h2{font-size:18px}#brief .big{font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:700;margin-top:8px}#brief p+p{margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:12px}.row i{height:16px;background:var(--panel)}.row b{display:block;height:100%;background:var(--ink)}.row.top1 b{background:var(--red)}.row strong:last-child{text-align:right}
+section{margin-top:34px}section h3{margin-top:18px}section p{margin-top:6px}#yours{padding-left:1.2em}#yours li{margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./" id="home"></a><button id="lang"></button></div>
+<h1 id="h"></h1>
+<div id="test"><div id="intro"></div><div id="bar"><b></b></div><p id="n" class="soft"></p><h2 id="sit" tabindex="-1"></h2><div id="opts"></div><button id="prev"></button></div>
+<div id="res" hidden><div id="brief"></div><section id="bars"></section>
+<div class="btns"><button id="pdf" class="main"></button><button id="txt"></button></div><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p>
+<section id="det"></section><section><h2 id="yh"></h2><ol id="yours"></ol></section><section id="lim"></section>
+<div class="btns"><button id="edit"></button><button id="again"></button></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+/* D directing, K coaching, G participating, L delegating */
+const X={
+en:{lang:'en',other:'Français',home:'Home',h:'Management styles',
+ intro:['Eight everyday situations. Imagine you lead the team or the topic: what would you do first? There is no right answer.','<strong>Your answers stay on this screen.</strong> Nothing is saved or sent, and closing the page erases everything.'],
+ n:(a,b)=>'Situation '+a+' of '+b,back:'Back',brief:'In short',style:'Your styles',out:'Situations, out of 8, where you chose this style.',pdf:'Export (PDF)',txt:'Copy as text',yours:'Your eight answers',edit:'Change my answers',again:'Start again',file:'Management styles.pdf',
+ one:s=>'Your most frequent style: '+s+'.',two:s=>'You move mainly between two styles: '+s+'.',many:'You change style depending on the situation: none stands out.',tell:'Tell the team which mode you are in, for example "here I decide" or "here we decide together".',
+ low:s=>'You never chose: '+s+'.',lowEnd:' Is there a situation where it would help?',and:' and ',
+ lim:'About this test',limits:['Homemade: the eight situations were written for this app and have not been tested or validated. Read the result as a conversation starter.','The four styles are close to those of situational leadership (Hersey and Blanchard), but this is not their questionnaire.','Eight situations are few. A gap of one answer between two styles means nothing.','For reflection and discussion only. Do not use it to hire, assess or promote anyone.'],
+ ok:'Exported.',no:'The export did not work here. Copy the text instead.',copied:'Text copied.',nocopy:'The browser refused the copy.',
+ M:{D:['Directing','You set a clear course and give precise instructions.','Valuable in an emergency. Use it sparingly with experienced people, who need room.'],K:['Coaching','You help others grow through questions and feedback.','Very effective over time. When time is short, accept giving the answer yourself.'],G:['Participating','You build decisions with the group.','People feel involved. Say in advance who decides and when, so you do not go round in circles.'],L:['Delegating','You set a goal and leave others to choose how.','It gives people responsibility. Plan check-ins, so that autonomy does not turn into isolation.']},
+ G:[
+ ['There is more work than time this week.',{K:'I help each person see what they can postpone',D:'I decide what will wait',L:'I let each person organise their work',G:'We set the order of priorities together'}],
+ ['A deadline is close and the work is not finished.',{D:'I decide what we keep and what we drop',G:'I gather the group to review the scope',K:'I help each person get past their hardest point',L:'I ask the person in charge for their plan to make it'}],
+ ['Someone has not delivered what was agreed.',{L:'I let the person concerned follow up in their own way',K:'I help them prepare a clear follow-up',D:'I call and set a new date',G:'I bring everyone together to agree again'}],
+ ['An important tool breaks down.',{G:'We look for a workaround together',L:'I let the person closest to the topic choose',D:'I assign the tasks right away',K:'I guide the person through the diagnosis'}],
+ ['Someone seems overwhelmed.',{D:'I take a topic off their hands right away',K:'I help them spot what is overloading them',G:'We share out their workload as a team',L:'I ask them what they want to keep or hand over'}],
+ ['A task has no owner.',{G:'We clarify the roles all together',D:'I name someone',L:'I ask for a volunteer and leave them in charge',K:'I help each person say what they can take on'}],
+ ['A request changes at the last minute.',{L:'I let the project lead negotiate',D:'I set what is possible and what is not',G:'We assess the impact together before answering',K:'I help the project lead prepare their answer'}],
+ ['The same mistake keeps happening.',{K:'I help the team understand the cause',G:'I organise a review with the people concerned',L:'I hand the topic to someone, with a free hand',D:'I ask for a fix by a set date and follow it closely'}]]},
+fr:{lang:'fr',other:'English',home:'Accueil',h:'Styles de management',
+ intro:['Huit situations courantes. Imaginez que vous pilotez l\'équipe ou le sujet : que faites-vous en premier ? Il n\'y a pas de bonne réponse.','<strong>Vos réponses restent sur cet écran.</strong> Rien n\'est enregistré ni envoyé, et fermer la page efface tout.'],
+ n:(a,b)=>'Situation '+a+' sur '+b,back:'Retour',brief:'En bref',style:'Vos styles',out:'Nombre de situations, sur 8, où vous avez choisi ce style.',pdf:'Exporter (PDF)',txt:'Copier le texte',yours:'Vos huit réponses',edit:'Modifier mes réponses',again:'Recommencer',file:'Styles de management.pdf',
+ one:s=>'Votre style le plus fréquent : '+s+'.',two:s=>'Vous naviguez surtout entre deux styles : '+s+'.',many:'Vous changez de style selon la situation : aucun ne se détache.',tell:'Dites à l\'équipe quel mode vous adoptez, par exemple « là, je tranche » ou « là, on décide ensemble ».',
+ low:s=>'Vous n\'avez jamais choisi : '+s+'.',lowEnd:' Y a-t-il une situation où cela aiderait ?',and:' et ',
+ lim:'À propos de ce test',limits:['Fait maison : les huit situations ont été écrites pour cette appli et n\'ont été ni testées ni validées. À lire comme un point de départ pour échanger.','Les quatre styles sont proches de ceux du leadership situationnel (Hersey et Blanchard), mais ce n\'est pas leur questionnaire.','Huit situations, c\'est peu. Un écart d\'une réponse entre deux styles ne veut rien dire.','Uniquement pour réfléchir et échanger. Ne pas l\'utiliser pour recruter, évaluer ou promouvoir.'],
+ ok:'Fichier exporté.',no:'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.',copied:'Texte copié.',nocopy:'Le navigateur a refusé la copie.',
+ M:{
+D:['Directif','Vous donnez un cap net et des consignes claires.','Précieux dans l\'urgence. À doser avec des personnes expérimentées, qui ont besoin d\'espace.'],
+K:['Coach','Vous faites grandir les autres par les questions et le retour.','Très efficace dans la durée. Quand le temps manque, assumez de donner la réponse.'],
+G:['Participatif','Vous construisez les décisions avec le groupe.','L\'adhésion est forte. Annoncez à l\'avance qui tranche et quand, pour ne pas tourner en rond.'],
+L:['Délégatif','Vous confiez un objectif et laissez le choix des moyens.','Cela responsabilise. Prévoyez des points d\'étape, pour que l\'autonomie ne devienne pas de l\'isolement.']},
+ G:[
+['Il y a plus de travail que de temps cette semaine.',{K:'J\'aide chacun à voir ce qu\'il peut reporter',D:'Je décide de ce qui attendra',L:'Je laisse chacun s\'organiser',G:'On fixe l\'ordre des priorités ensemble'}],
+['Une échéance approche et le travail n\'est pas fini.',{D:'Je décide ce que l\'on garde et ce que l\'on laisse',G:'Je réunis le groupe pour revoir le périmètre',K:'J\'aide chacun à débloquer son point le plus dur',L:'Je demande au responsable son plan pour tenir'}],
+['Quelqu\'un n\'a pas rendu ce qui était convenu.',{L:'Je laisse la personne concernée relancer à sa façon',K:'Je l\'aide à préparer une relance claire',D:'J\'appelle et je fixe une nouvelle date',G:'Je réunis tout le monde pour se remettre d\'accord'}],
+['Un outil important tombe en panne.',{G:'On cherche une solution de secours ensemble',L:'Je laisse la personne la plus proche du sujet choisir',D:'Je répartis les tâches tout de suite',K:'Je guide la personne dans son diagnostic'}],
+['Quelqu\'un semble débordé.',{D:'Je lui retire un sujet tout de suite',K:'Je l\'aide à repérer ce qui le surcharge',G:'On répartit sa charge en équipe',L:'Je lui demande ce qu\'il veut garder ou céder'}],
+['Une tâche reste sans responsable.',{G:'On clarifie les rôles tous ensemble',D:'Je nomme un responsable',L:'Je demande un volontaire et je lui laisse la main',K:'J\'aide chacun à dire ce qu\'il peut prendre en charge'}],
+['Une demande change au dernier moment.',{L:'Je laisse le responsable du projet négocier',D:'Je fixe ce qui est possible et ce qui ne l\'est pas',G:'On évalue l\'impact ensemble avant de répondre',K:'J\'aide le responsable à préparer sa réponse'}],
+['La même erreur se répète.',{K:'J\'aide l\'équipe à en comprendre la cause',G:'J\'organise une analyse avec les personnes concernées',L:'Je confie le sujet à quelqu\'un, avec carte blanche',D:'Je demande une correction datée et je suis le dossier'}]]}};
+
+const N=8;let L=/^fr/i.test(new URLSearchParams(location.search).get('lang')||navigator.language)?'fr':'en',i=0,ans=Array(N).fill(null),done=false,rev=false; /* rev: going through the answers again */
+const low=s=>s[0].toLowerCase()+s.slice(1);
+function calc(){const t=X[L],c={D:0,K:0,G:0,L:0};ans.forEach(a=>c[a]++);const r=Object.entries(c).sort((a,b)=>b[1]-a[1]),top=r.filter(x=>x[1]>=r[0][1]-1),z=r.filter(x=>!x[1]),nm=a=>a.map(x=>low(t.M[x[0]][0])).join(t.and);
+  return{r,top,head:top.length>2?t.many:top.length>1?t.two(nm(top)):t.one(nm(top)),more:top.length>2?t.tell:top.map(x=>t.M[x[0]][1]+' '+t.M[x[0]][2]).join(' '),zero:z.length?t.low(z.map(x=>low(t.M[x[0]][0])).join(', '))+t.lowEnd:''}}
+function draw(foc){
+  const t=X[L];document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('lang').textContent=t.other;$('lang').lang=t.other==='English'?'en':'fr';
+  $('test').hidden=done;$('res').hidden=!done;
+  if(!done){$('intro').hidden=i>0;$('intro').innerHTML=t.intro.map(x=>'<p style="margin-top:12px">'+x+'</p>').join('');$('bar').firstChild.style.width=ans.filter(Boolean).length/N*100+'%';$('n').textContent=t.n(i+1,N);$('sit').textContent=t.G[i][0];
+    $('opts').replaceChildren(...Object.entries(t.G[i][1]).map(([k,x])=>{const b=el('button',ans[i]===k?'on':'',x);b.setAttribute('aria-pressed',ans[i]===k);b.onclick=()=>{ans[i]=k;if(ans.every(Boolean)&&!(rev&&i<N-1)){done=true;rev=false}else if(rev)i++;else i=ans.indexOf(null);draw(true)};return b}));
+    $('prev').textContent=t.back;$('prev').disabled=!i;if(foc){$('sit').focus({preventScroll:true});if($('n').getBoundingClientRect().top<0)scrollTo(0,0)}return}
+  const c=calc();$('brief').innerHTML=`<h2>${t.brief}</h2><p class="big" id="head" tabindex="-1">${c.head}</p><p>${c.more}</p>${c.zero?`<p>${c.zero}</p>`:''}`;
+  $('bars').innerHTML=`<h2>${t.style}</h2>`+c.r.map(([k,n])=>`<div class="row${c.top.length<3&&c.top.some(x=>x[0]===k)?' top1':''}"><strong>${t.M[k][0]}</strong><i><b style="width:${n/N*100}%"></b></i><strong>${n}/8</strong></div>`).join('')+`<p class="soft">${t.out}</p>`;
+  $('det').innerHTML=c.r.map(([k,n])=>`<h3>${t.M[k][0]} (${n}/8)</h3><p>${t.M[k][1]} ${t.M[k][2]}</p>`).join('');
+  $('yh').textContent=t.yours;$('yours').innerHTML=t.G.map((g,j)=>`<li>${g[0]}<br><strong>${g[1][ans[j]]}</strong> (${low(t.M[ans[j]][0])})</li>`).join('');
+  $('lim').innerHTML=`<h2>${t.lim}</h2>`+t.limits.map(x=>`<p>${x}</p>`).join('');
+  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('edit').textContent=t.edit;$('again').textContent=t.again;$('msg').textContent='';
+  if(foc){scrollTo(0,0);$('head').focus({preventScroll:true})}
+}
+$('lang').onclick=()=>{L=L==='en'?'fr':'en';draw()};
+$('prev').onclick=()=>{i=Math.max(0,i-1);draw(true)};
+$('edit').onclick=()=>{done=false;rev=true;i=0;draw(true);scrollTo(0,0)};
+$('again').onclick=()=>{ans=Array(N).fill(null);i=0;done=rev=false;draw(true);scrollTo(0,0)};
+const lines=()=>{const t=X[L],c=calc();return[[t.h,2],[t.brief,1],[c.head,1],[c.more,0],[c.zero,0],[t.style,1],...c.r.map(([k,n])=>[t.M[k][0]+' : '+n+'/8. '+t.M[k][1]+' '+t.M[k][2],0]),[t.yours,1],...t.G.map((g,j)=>[(j+1)+'. '+g[0]+' '+g[1][ans[j]]+' ('+low(t.M[ans[j]][0])+')',0]),[t.lim,1],...t.limits.map(x=>[x,0])].filter(x=>x[0]).map(x=>[L==='en'?x[0].replace(' : ',': '):x[0],x[1]])};
+$('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};
+let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));
+$('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
+  for(const [s,k] of lines()){const z=k===2?24:k?13:10.5;if(k===1)y+=10;d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/œ/g,'oe'),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=4}
+  const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.no}};
+draw();
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>

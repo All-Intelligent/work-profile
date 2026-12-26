@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Work profile",
   "short_name": "Work profile",
-  "description": "A work personality questionnaire in English and French, for reflection and team discussion. Answers stay on your device.",
+  "description": "Work personality and management style tests in English and French, for reflection and team discussion. Answers stay on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
