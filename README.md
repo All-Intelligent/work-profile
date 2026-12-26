@@ -8,7 +8,7 @@ Tests in English and French, for reflection and team discussion, in an installab
 |---|---|---|
 | Detailed work profile (`detailed.html`) | English | 104 statements, 26 facets, detailed report, answer check, PDF |
 | Profil au travail (`profil.html`) | French | The same statements, scoring and report, in a published French translation |
-| Management styles (`management.html`) | English and French | 8 homemade situations, 4 styles, not validated |
+| Management styles (`management.html`) | English and French | Leadership Style Survey (Clark, 1998): 30 statements, 3 styles, not validated. French translated for this app |
 | Interpersonal style (`circle.html`) | English and French | IPIP-IPC: 32 statements, 8 styles on a circle of dominance and warmth. 22 French statements were translated for this app |
 
 ## Privacy
@@ -19,6 +19,7 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 
 - **Statements and scoring:** Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory. *Journal of Research in Personality, 51*, 78–89. Items from the public-domain [International Personality Item Pool](https://ipip.ori.org/).
 - **French statements and facet names:** Thiry, B., & Piolti, M. (2023, February 12). [IPIP NEO 300, adapation française européenne](https://benjaminthiry.netlify.app/posts/2023-02-12-ipipneo300fr/), adapted from Mathew Gravel's translation. [List on the IPIP site](https://ipip.ori.org/ipipneo_300fr.htm). That list repeats statement 170 and omits 174 ("Think highly of myself"), so that one comes from [Gravel's list](https://ipip.ori.org/FrenchCanadian300-Item-IPIP-NEO.htm). Neither page states conditions of use. The facet they call "Témérité" is shown as "Goût de l'aventure".
+- **Management styles:** [Leadership Style Survey](https://www.knowledgejump.com/leader/survstyl.html) by Donald Clark (1998, updated 2015), under [CC BY-NC 2.0](https://creativecommons.org/licenses/by-nc/2.0/). **The survey and its French translation in `management.html` may only be reused for non-commercial purposes, with credit to Donald Clark.** Changes: French translation, slider, on-screen scoring and layout.
 - **Interpersonal style:** Markey, P. M., & Markey, C. N. (2009). [A brief assessment of the interpersonal circumplex: The IPIP-IPC](https://doi.org/10.1177/1073191109340382). *Assessment, 16*(4), 352–361. [Scoring key](https://ipip.ori.org/newIPIP-IPCScoringKey.htm). Averages from Study 1 (501 adults). The neutral style names and short descriptions were written for this app.
 - **Comparison sample:** Kajonius, P. J., & Johnson, J. A. (2019). [Assessing the structure of the Five Factor Model of Personality (IPIP-NEO-120) in the public domain](https://doi.org/10.5964/ejop.v15i2.1671). *Europe's Journal of Psychology, 15*(2), 260–275. CC BY 4.0.
 - **Job performance figures and some definitions (paraphrased):** Judge, T. A., et al. (2013). [Hierarchical representations of the five-factor model](https://doi.org/10.1037/a0033901). *Journal of Applied Psychology, 98*(6), 875–925.
