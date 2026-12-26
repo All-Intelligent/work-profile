@@ -1,0 +1,16 @@
+# Netlify: publishes the app after every change to main
+[build]
+  command = "mkdir -p _site && cp *.html *.js *.png *.webmanifest LICENSE-jspdf.txt _site/ && sed -i \"s/__VERSION__/$COMMIT_REF/\" _site/sw.js"
+  publish = "_site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

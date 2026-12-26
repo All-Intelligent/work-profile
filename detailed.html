@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Detailed work profile</title>
+<meta name="description" content="Personality questionnaire with 104 public-domain IPIP-NEO-120 statements and a detailed report. For reflection, not for hiring or evaluation.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-wolf-192.png">
+<link rel="apple-touch-icon" href="icon-wolf-192.png">
+<meta name="theme-color" content="#0a0f1c">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#aab3b9,#59636b);--red:light-dark(#cf1d13,#ff6a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:transparent;padding:8px 18px;border-radius:4px}
+.main{background:var(--ink);color:var(--bg);font-weight:600}button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#test{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:100vh}
+#side{background:var(--panel);padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:16px}#side h1{font-size:clamp(30px,5vw,50px)}
+#bar{height:10px;background:var(--bg);margin-top:auto}#bar b{display:block;height:100%;width:0;background:var(--red)}
+#q{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}#q h2{font-size:clamp(26px,3.6vw,38px);min-height:2.3em;display:flex;align-items:end}
+#opts{display:grid;border-top:1.5px solid var(--ink)}#opts button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;min-height:52px;padding:10px 12px}
+#opts button:hover{background:var(--panel)}#q.rev{justify-content:start}.rev #opts{max-height:52vh;overflow-y:auto}.rev #opts button{display:flex;justify-content:space-between;gap:14px;align-items:center}.rev #opts strong{flex:none;width:40%;text-align:right}
+#opts .on{background:var(--ink);color:var(--bg)}
+@media(max-width:680px){#test{grid-template-columns:minmax(0,1fr);min-height:0}#side{padding:18px 16px}#side h1{font-size:30px}#q{padding:20px 16px;justify-content:start}}
+</style>
+<main>
+<div id="test">
+  <section id="side"><h1>Detailed work profile</h1>
+    <div id="intro"><p style="margin-bottom:12px"><a href="./">All tests</a></p><p>104 short statements. Rate how accurately each one describes you as you generally are now, not as you wish to be.</p>
+      <p style="margin-top:12px"><strong>Your answers stay on this screen.</strong> Nothing is saved or sent, and closing the page erases everything. You can export your report at the end.</p></div>
+    <div id="bar"><b></b></div></section>
+  <section id="q"><p id="n" class="soft"></p><h2 id="item" tabindex="-1"></h2><div id="opts"></div>
+    <div style="display:flex;justify-content:space-between;gap:12px"><button id="prev">Back</button><button id="next" class="main">Next</button></div></section>
+</div>
+<style>
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1140px;margin-inline:auto}.steel{background:var(--panel)}
+#res h1{font-size:clamp(32px,5.4vw,52px)}#res h2{font-size:clamp(24px,3.4vw,34px)}#res h3{font-size:19px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 48px;align-items:center;margin-top:20px}.two.t{align-items:start}
+#radar{width:100%;max-width:520px;height:auto;display:block;margin-inline:auto}#radar text{font-size:15px;font-weight:600;fill:var(--ink)}
+#check{padding:14px 16px;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;max-width:none!important}#check.bad{border-color:var(--red);border-width:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#out ul{padding-left:1.1em;margin:10px 0 0}#out li{margin-bottom:8px}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 48px;margin-top:24px}
+.fs p{margin-top:8px}.hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.hd span{font-weight:600;text-align:right}
+.tr{position:relative;height:22px;background:var(--trk);margin:10px 0 2px}.tr *{position:absolute;top:0;bottom:0}.tr .av{background:var(--line)}.tr .me{width:6px;margin-left:-3px;background:var(--red);top:-5px;bottom:-5px}
+.band{--trk:var(--panel)}.steel{--trk:var(--bg)}.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
+#src li{margin-bottom:10px;max-width:72ch;overflow-wrap:anywhere}#src{padding-left:1.2em}
+</style>
+<div id="res" hidden>
+  <section class="band steel"><h1 id="head" tabindex="-1">Your detailed profile</h1>
+    <div class="two"><svg id="radar" viewBox="0 0 440 340" role="img"></svg>
+      <div><p>Red is you. The grey outline is the average of 320,128 US volunteers who took the published test online. The scale runs from 4 at the centre to 20 at the edge.</p>
+        <p style="margin-top:10px" class="soft">Neuroticism is the published name for sensitivity to stress and strong emotion. It is not a diagnosis.</p>
+        <div class="btns"><button id="pdf" class="main" hidden>Export the full report (PDF)</button><button id="txt">Copy as text</button></div><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p></div></div>
+    <div id="check"></div></section>
+  <section class="band"><h2>Where you differ most from the sample</h2><p style="margin-top:8px">These are differences, not strengths or weaknesses.</p><div id="out" class="two t"></div></section>
+  <div id="doms"></div>
+  <section class="band"><h2>How to read this, and its limits</h2><ul id="src">
+    <li><strong>Statements and scoring:</strong> IPIP-NEO-120 (Johnson, 2014), from the public-domain International Personality Item Pool. Depression, Anxiety, Immoderation and Liberalism were removed, so 104 of the 120 statements remain. <a href="https://www.ipip.ori.org/">ipip.ori.org</a></li>
+    <li><strong>Comparison sample:</strong> Kajonius and Johnson (2019), US volunteers aged 19 to 69, average age 28. The authors say it is probably not representative, and that Emotionality, Intellect and Altruism are likely too high in it. It is not a French, European or workplace norm, and IPIP itself warns that ready-made norms can mislead. The article describes a scale from "almost never" to "almost always"; this page uses IPIP's standard accuracy labels. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7871748/">Article</a></li>
+    <li><strong>Higher, average, lower:</strong> "average" is within half a standard deviation of the sample mean, one of the two methods IPIP describes. The margin (±) is one standard error of measurement, calculated from the published reliability.</li>
+    <li><strong>Neuroticism and Openness:</strong> facets were removed from both, so their published reliability and spread no longer apply. They are shown without a higher or lower label.</li>
+    <li><strong>Research lines:</strong> observed average correlations from Judge et al. (2013), Tables 3 and 5, for matching NEO facets, not for this questionnaire. "No clear link" means that the 95% interval, which the study reports for its corrected correlations, includes zero. They describe groups and are weak for one person. "Helping and cooperation" is what the study calls contextual performance. <a href="https://terry.uga.edu/sites/default/files/inline-files/Judge_et_al._2013.pdf">Study</a></li>
+    <li><strong>Descriptions:</strong> paraphrased from John A. Johnson's IPIP-NEO report text, with harsh wording softened and remarks on how others may see a person removed. They describe tendencies in groups, not you personally. In the average range you see a neutral definition from the same text, or, where it has none, one paraphrased from Judge et al. (2013), Table 1. Those describe the NEO facets, which are similar but not identical.</li>
+    <li><strong>If a result surprises you:</strong> Johnson's report suggests showing it to people who know you well. When facets within a trait disagree, it advises giving the facets more weight than the overall trait.</li>
+    <li><strong>Overlapping facets:</strong> in the comparison sample, four facets fitted another trait better than their own: Trust (Extraversion), Assertiveness and Activity level (Conscientiousness), and Emotionality (Neuroticism). Both that study and Johnson (2014) also show Self-consciousness more strongly tied to low Extraversion. Modesty was almost disconnected from Agreeableness, so it can distort that trait's score.</li>
+    <li><strong>Answer check:</strong> longest runs of one answer against the maxima reported by Costa and McCrae (6, 9, 10, 14 and 9), plus even-odd consistency with a 0.30 threshold. Huang et al. (2012) applied both to 150-statement halves of an IPIP questionnaire with these same five answers. This test has 104 statements, so some careless answers may be missed. No published limits were found for this length and answer scale. It can spot careless answering. It cannot prove that a profile is true.</li>
+    <li><strong>Use:</strong> for reflection and discussion. Johnson (2014) considers the facets reliable enough for research, but says they probably should not be used for important decisions about individuals. This adaptation has not been validated and should not be used to hire, assess or promote anyone.</li></ul>
+    <div class="btns"><button id="edit">Change my answers</button><a class="home" href="./">All tests</a> <button id="again">Start again</button></div></section>
+</div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+/* Facet: [code, name, mean, SD, alpha, statements ("-" = reverse-keyed), [observed r, 95% CI low, high (of the corrected r), samples, people; then the same five for contextual performance], high text, low text] */
+const D=[
+['Neuroticism',[
+['N2','Anger',11.51,4.11,.87,['Get angry easily','Get irritated easily','Lose my temper','-Am not easily annoyed'],[-0.05,-0.14,0.01,16,2619,-0.18,-0.31,-0.16,12,1729],'People who score high tend to feel angry and resentful when treated unfairly.','People who score low rarely get angry.'],
+['N4','Self-consciousness',11.69,3.64,.72,['Find it difficult to approach others','Am afraid to draw attention to myself','Only feel comfortable with friends','-Am not bothered by difficult social situations'],[0.02,-0.06,0.1,7,1531,-0.01,-0.08,0.07,3,1119],'People who score high worry about how others judge them and are easily embarrassed.','People who score low are not nervous in social situations.'],
+['N6','Vulnerability',10.07,3.63,.78,['Panic easily','Become overwhelmed by events','Feel that I\'m unable to deal with things','-Remain calm under pressure'],[0.01,-0.06,0.09,22,12154,-0.01,-0.09,0.08,16,11378],'People who score high can lose clear thinking under pressure.','People who score low stay calm and think clearly under stress.']]],
+['Extraversion',[
+['E1','Friendliness',14.48,3.60,.81,['Make friends easily','Feel comfortable around people','-Avoid contacts with others','-Keep others at a distance'],[0.03,-0.03,0.1,12,2402,0.06,0,0.14,11,2213],'People who score high genuinely like people and form close bonds easily.','People who score low reach out to others less. This does not mean cold.'],
+['E2','Gregariousness',12.36,4.02,.80,['Love large parties','Talk to a lot of different people at parties','-Prefer to be alone','-Avoid crowds'],[0.09,0.06,0.15,41,7108,0.08,0.02,0.19,21,3713],'People who score high enjoy company and crowds.','People who score low avoid large crowds and need more privacy.'],
+['E3','Assertiveness',14.56,3.43,.86,['Take charge','Try to lead others','Take control of things','-Wait for others to lead the way'],[0.09,0.09,0.14,45,15294,0.12,0.09,0.2,23,3864],'People who score high speak up, take charge and often lead groups.','People who score low talk less and let others direct activities.'],
+['E4','Activity level',12.84,3.15,.71,['Am always busy','Am always on the go','Do a lot in my spare time','-Like to take it easy'],[0.12,0.14,0.19,6,8831,0.06,-0.04,0.19,3,878],'People who score high lead fast-paced, busy lives with many activities.','People who score low prefer a slower, more relaxed pace.'],
+['E5','Excitement-seeking',12.52,3.32,.74,['Love excitement','Seek adventure','Enjoy being reckless','Act wild and crazy'],[-0.04,-0.12,0.01,6,1451,-0.05,-0.21,0.08,4,843],'People who score high get bored without stimulation and are drawn to thrills.','People who score low can be overwhelmed by noise and commotion, and avoid thrill-seeking.'],
+['E6','Cheerfulness',15.35,3.20,.80,['Radiate joy','Have a lot of fun','Love life','Look at the bright side of life'],[0.16,0.16,0.25,22,4530,0.22,0.16,0.39,7,2024],'People who score high are often happy, enthusiastic and optimistic.','People who score low are less prone to high spirits.']]],
+['Openness',[
+['O1','Imagination',14.60,3.41,.75,['Have a vivid imagination','Enjoy wild flights of fantasy','Love to daydream','Like to get lost in thought'],[-0.11,-0.27,-0.01,7,1196],'People who score high use fantasy to enrich a world that can seem plain.','People who score low focus on facts rather than fantasy.'],
+['O2','Artistic interests',14.67,3.58,.75,['Believe in the importance of art','See beauty in things that others might not notice','-Do not like poetry','-Do not enjoy going to art museums'],[-0.01,-0.08,0.06,7,1546,0,-0.1,0.1,3,780],'People who score high are easily absorbed by art and natural beauty.','People who score low have little interest in the arts.'],
+['O3','Emotionality',15.20,3.01,.66,['Experience my emotions intensely','Feel others\' emotions','-Rarely notice my emotional reactions','-Don\'t understand people who get emotional'],[0.07,-0.02,0.19,4,585,0.02,-0.1,0.17,2,341],'People who score high are aware of their feelings and express them.','People who score low are less aware of their feelings and tend not to show them.'],
+['O4','Adventurousness',12.28,3.26,.71,['Prefer variety to routine','-Prefer to stick with things that I know','-Dislike changes','-Am attached to conventional ways'],[-0.01,-0.08,0.06,25,4835,-0.05,-0.18,0.05,10,2113],'People who score high look for new experiences and find routine dull.','People who score low are uneasy with change and prefer familiar routines.'],
+['O5','Intellect',14.50,3.55,.74,['Love to read challenging material','-Avoid philosophical discussions','-Have difficulty understanding abstract ideas','-Am not interested in theoretical discussions'],[0.08,0.05,0.15,33,6367,0.05,0.01,0.11,19,4030],'People who score high enjoy debates, puzzles and new concepts. This is not a measure of intelligence.','People who score low prefer dealing with people or things rather than ideas. This is not a measure of intelligence.']]],
+['Agreeableness',[
+['A1','Trust',13.43,3.54,.86,['Trust others','Believe that others have good intentions','Trust what people say','-Distrust people'],[0.07,-0.01,0.18,11,1854,0.11,-0.04,0.3,4,903],'People who score high assume that most people are fair and mean well.','People who score low tend to see others as self-interested, and stay on their guard.'],
+['A2','Morality',16.63,2.88,.74,['-Use others for my own ends','-Cheat to get ahead','-Take advantage of others','-Obstruct others\' plans'],[0.04,-0.11,0.22,6,1182,0.01,-0.18,0.19,3,614],'People who score high are candid and sincere, and see no need to manipulate.','People who score low are more guarded about the whole truth. This does not mean unprincipled.'],
+['A3','Altruism',16.72,2.56,.73,['Love to help others','Am concerned about others','-Am indifferent to the feelings of others','-Take no time for others'],[0.06,0.01,0.15,14,2285,0.07,-0.01,0.19,7,1419],'People who score high find helping others rewarding.','People who score low can experience requests for help as an imposition.'],
+['A4','Cooperation',15.10,3.49,.69,['-Love a good fight','-Yell at people','-Insult people','-Get back at others'],[0.1,0.1,0.17,24,11788,0.14,0.09,0.28,12,2486],'People who score high avoid conflict and compromise readily.','People who score low are more willing to use confrontation to get their way.'],
+['A5','Modesty',12.34,3.35,.72,['-Believe that I am better than others','-Think highly of myself','-Have a high opinion of myself','-Boast about my virtues'],[0.02,0,0.06,7,903,0.03,-0.09,0.18,5,613],'People who score high avoid claiming to be better than others.','People who score low are comfortable rating themselves highly.'],
+['A6','Sympathy',15.03,3.10,.73,['Sympathize with the homeless','Feel sympathy for those who are worse off than myself','-Am not interested in other people\'s problems','-Try not to think about the needy'],[0.14,0.09,0.27,21,3967,0.07,0.01,0.18,11,2707],'People who score high are compassionate and easily moved by the pain of others.','People who score low are less affected by suffering and put reason and fairness before mercy.']]],
+['Conscientiousness',[
+['C1','Self-efficacy',16.32,2.40,.77,['Complete tasks successfully','Excel in what I do','Handle tasks smoothly','Know how to get things done'],[0.11,0.11,0.17,32,14203,0.12,0.06,0.26,15,4131],'People who score high are confident that they can succeed.','People who score low can feel ineffective or not in control.'],
+['C2','Orderliness',13.23,4.31,.85,['Like to tidy up','-Often forget to put things back in their proper place','-Leave a mess in my room','-Leave my belongings around'],[0.09,0.04,0.18,11,1225,0.14,0.09,0.26,7,942],'People who score high are organised and like routines, lists and plans.','People who score low tend to be disorganised and scattered.'],
+['C3','Dutifulness',16.32,2.57,.67,['Keep my promises','Tell the truth','-Break rules','-Break my promises'],[0.16,0.19,0.24,36,36260,0.21,0.23,0.33,22,21614],'People who score high have a strong sense of moral obligation.','People who score low find rules confining.'],
+['C4','Achievement-striving',16.06,3.09,.78,['Work hard','Do more than what\'s expected of me','-Do just enough work to get by','-Put little time and effort into my work'],[0.18,0.21,0.25,44,28166,0.22,0.26,0.32,19,19969],'People who score high work hard towards excellence and have a clear direction.','People who score low are content with less effort.'],
+['C5','Self-discipline',14.07,3.16,.72,['Am always prepared','Carry out my plans','-Waste my time','-Have difficulty starting tasks'],[0.15,0.09,0.28,22,3811,0.16,0.14,0.27,9,1788],'People who score high persist with unpleasant tasks and resist distraction.','People who score low tend to put things off and may not finish them.'],
+['C6','Cautiousness',13.68,4.09,.88,['-Jump into things without thinking','-Make rash decisions','-Rush into things','-Act without thinking'],[0.11,0.08,0.23,11,1959,0.11,0.12,0.18,3,818],'People who score high think through their options before deciding.','People who score low act on their first idea without weighing the consequences.']]]];
+const F=D.flatMap((d,k)=>d[1].map(f=>({d:k,c:f[0],n:f[1],m:f[2],sd:f[3],al:f[4],it:f[5],r:f[6],hi:f[7],lo:f[8]})));
+/* Published ordering principle: cycle through the five traits, one facet at a time, four rounds */
+const Q=[];for(let j=0;j<4;j++)for(let k=1;k<7;k++)for(const L of 'NEOAC'){const f=F.findIndex(x=>x.c===L+k);if(f>=0)Q.push({f,j,t:F[f].it[j].replace(/^-/,''),rev:F[f].it[j][0]==='-'})}
+const LAB=['Very inaccurate','Moderately inaccurate','Neither inaccurate nor accurate','Moderately accurate','Very accurate'];
+let i=0,ans=Q.map(()=>0),done=false,R=null;
+function draw(foc){
+  $('test').hidden=done;$('res').hidden=!done;if(done){report();if(foc){scrollTo(0,0);$('head').focus({preventScroll:true})}return}
+  const rev=i===Q.length;$('q').classList.toggle('rev',rev);$('intro').hidden=i>0;
+  if(rev){$('bar').firstChild.style.width='100%';$('n').textContent='All '+Q.length+' statements answered';$('item').textContent='Check your answers, then open your report';
+    $('opts').replaceChildren(...Q.map((q,k)=>{const b=el('button');b.append(el('span','',q.t),el('strong','',LAB[ans[k]-1]));b.setAttribute('aria-label','Change: '+q.t+', '+LAB[ans[k]-1]);b.onclick=()=>{i=k;back=true;draw(true)};return b}));
+    $('prev').disabled=$('next').disabled=false;$('next').textContent='See my report';if(foc){scrollTo(0,0);$('item').focus({preventScroll:true})}return}
+$('n').textContent='Statement '+(i+1)+' of '+Q.length;$('item').textContent=Q[i].t;
+  $('bar').firstChild.style.width=ans.filter(Boolean).length/Q.length*100+'%';
+  $('opts').replaceChildren(...LAB.map((t,k)=>{const b=el('button',ans[i]===k+1?'on':'',t);b.setAttribute('aria-pressed',ans[i]===k+1);b.onclick=()=>pick(k+1);return b}));
+  $('prev').disabled=!i;$('next').disabled=!ans[i];$('next').textContent=back||i===Q.length-1?'Review my answers':'Next';
+  if(foc){$('item').focus({preventScroll:true});const y=$('q').getBoundingClientRect().top;if(y<0)scrollTo(0,scrollY+y)}
+}
+let back=false; /* true when a statement was opened from the review list */
+const go=d=>{if(i===Q.length&&d>0)done=ans.every(Boolean);else if(back){i=Q.length;back=false}else i=Math.max(0,i+d);draw(true)};
+const pick=v=>{ans[i]=v;go(1)};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(!done&&i<Q.length&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key))pick(+e.key)});
+
+function calc(){
+  const key=F.map(()=>[]),raw=F.map(()=>[]);Q.forEach((q,k)=>{raw[q.f][q.j]=ans[k];key[q.f][q.j]=q.rev?6-ans[k]:ans[k]});
+  const fs=F.map((f,k)=>{const s=key[k].reduce((a,b)=>a+b),z=(s-f.m)/f.sd;return{...f,s,z,raw:raw[k],e:f.sd*Math.sqrt(1-f.al),lv:Math.abs(z)<=.5?0:Math.sign(z)}});
+  const avg=(a,g)=>a.reduce((x,y)=>x+g(y),0)/a.length;
+  const PUB={Extraversion:[13.69,2.36],Agreeableness:[14.87,2.01],Conscientiousness:[14.95,2.34]};
+  const ds=D.map((d,k)=>{const a=fs.filter(f=>f.d===k),s=avg(a,f=>f.s),p=PUB[d[0]],z=p?(s-p[0])/p[1]:null;return{n:d[0],s,m:p?p[0]:avg(a,f=>f.m),lv:p?(Math.abs(z)<=.5?0:Math.sign(z)):null,fs:a}});
+  const max=[0,0,0,0,0];let run=0;ans.forEach((a,k)=>{run=k&&a===ans[k-1]?run+1:1;max[a-1]=Math.max(max[a-1],run)});
+  const lim=[6,9,10,14,9],long=max.map((x,k)=>x>lim[k]?[LAB[k],x]:0).filter(Boolean);
+  const x=key.map(a=>a[0]+a[2]),y=key.map(a=>a[1]+a[3]),mx=avg(x,v=>v),my=avg(y,v=>v),cov=x.reduce((s,v,k)=>s+(v-mx)*(y[k]-my),0),vx=x.reduce((s,v)=>s+(v-mx)**2,0),vy=y.reduce((s,v)=>s+(v-my)**2,0);
+  const r=vx&&vy?cov/Math.sqrt(vx*vy):null,eo=r===null?null:r<0?-1:2*r/(1+r);
+  return{fs,ds,long,eo,bad:long.length>0||eo===null||eo<.3};
+}
+const num=v=>(v<0?'\u2212':'')+Math.abs(v).toFixed(2).replace(/^0/,'');
+const lvl=f=>f.lv===null?'No label':f.lv>0?'Higher than the sample':f.lv<0?'Lower than the sample':'Around the sample average';
+const link=(r,l,h,k,n)=>((l<=0&&h>=0)?'no clear link':(r>0?'a positive link':'a negative link')+' ('+num(r)+', explaining '+(r*r*100<.995?'less than 1':'about '+Math.round(r*r*100))+'% of differences)')+' [@] ['+k+' samples, '+n.toLocaleString('en-US')+' people]';
+const line=(a,w)=>{const [x,y]=link(...a).split(' [@] ');return x+' with '+w+' '+y};
+const research=f=>'Research on groups: '+line(f.r.slice(0,5),'overall job performance')+(f.r.length>5?'; '+line(f.r.slice(5),'helping and cooperation')+'.':'. For helping and cooperation there is only one sample (276 people), so no conclusion is shown.');
+/* Notes from the original papers, always shown with the facet */
+const HIGH='The sample average is probably too high here, because the authors believe many volunteers were interested in psychology. A lower score may not be unusual.';
+const NOTE={O3:HIGH,O5:HIGH,A3:HIGH,A5:'In the comparison study, Modesty was almost disconnected from Agreeableness. Read it on its own.',N4:'In both source studies, this facet was tied more closely to low Extraversion than to Neuroticism.'};
+/* Neutral definitions paraphrased from Johnson's report; the others from Judge et al. (2013), Table 1, labelled as NEO */
+const DEF={N2:'This facet measures how strongly you tend to feel anger.',N4:'This facet is about how sensitive you are to what others think of you.',E1:'This facet is about how much you genuinely like others and show warmth.',E2:'This facet is about how much you enjoy being in company.',E6:'This facet measures positive mood and feelings, separately from negative emotions.',O2:'This facet is about interest in beauty, in art and in nature.',O5:'This facet describes enjoying ideas. It is not a measure of intelligence.',C1:'This facet is about confidence in your ability to accomplish things.',C3:'This facet measures how strong your sense of duty and obligation is.',C5:'This facet is about persisting with difficult or unpleasant tasks until they are finished.',C6:'This facet is about thinking through possibilities before acting.'};
+const NEO={N6:['Vulnerability','being easily affected by stress'],E3:['Assertiveness','being forceful and socially able, and taking the lead'],E4:['Activity','high energy and a liking for a fast pace'],E5:['Excitement-seeking','wanting excitement and stimulation'],O1:['Fantasy','an active imagination and a tendency to daydream'],O3:['Feelings','being open to your own emotions, and empathy'],O4:['Actions','trying different activities and preferring variety to routine'],A1:['Trust','believing that others are honest and mean well'],A2:['Straightforwardness','being sincere, without flattery or deception'],A3:['Altruism','active concern for the welfare of others'],A4:['Compliance','cooperating, forgiving and holding back aggression'],A5:['Modesty','being humble'],A6:['Tender-mindedness','concern for others, including the human side of social policies'],C2:['Order','being neat, organised and methodical'],C4:['Achievement striving','aiming high and working hard to reach goals']};
+for(const k in NEO)DEF[k]='Definition of the matching NEO facet, '+NEO[k][0]+': '+NEO[k][1]+'.';
+const desc=f=>f.lv>0?f.hi:f.lv<0?f.lo:DEF[f.c];
+const score=f=>'You scored '+f.s+' out of 20 (margin ±'+f.e.toFixed(1)+'). The sample average is '+f.m.toFixed(1)+'.';
+const answers=f=>f.it.map((t,j)=>[t.replace(/^-/,''),LAB[f.raw[j]-1]]);
+const checkText=()=>R.bad?'Read this report with caution. '+(R.long.length?'You gave the same answer many times in a row ('+R.long.map(x=>x[0].toLowerCase()+': '+x[1]+' times').join('; ')+'). ':'')+(R.eo===null?'Your consistency could not be calculated. ':R.eo<0?'Your answers to similar statements tended to contradict each other, so no valid consistency score can be given. ':R.eo<.3?'Your answers to similar statements did not line up well (consistency '+num(R.eo)+', threshold .30). ':'')+'This can happen with fast answers, unfamiliar English or a mixed picture.'
+  :'Answer check passed. No unusually long run of identical answers, and similar statements were answered consistently ('+num(R.eo)+', threshold .30). This shows careful answering, not that the profile is true.';
+const diff=()=>{const s=[...R.fs].sort((a,b)=>b.z-a.z);return[s.filter(f=>f.lv>0).slice(0,5),s.filter(f=>f.lv<0).slice(-5).reverse()]};
+const pt=(k,r,cx,cy)=>[cx+r*Math.sin(k*2*Math.PI/5),cy-r*Math.cos(k*2*Math.PI/5)],pos=s=>(s-4)/16;
+function report(){
+  R=calc();const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
+  $('radar').setAttribute('aria-label','Five traits, you versus the sample average: '+R.ds.map(d=>d.n+' '+d.s.toFixed(1)+' versus '+d.m.toFixed(1)).join(', '));
+  $('radar').innerHTML=[1,.75,.5,.25].map(g=>`<polygon points="${poly(()=>g)}" fill="${g===1?'var(--bg)':'none'}" stroke="var(--line)" stroke-width=".8"/>`).join('')
+   +`<polygon points="${poly(d=>pos(d.s))}" fill="var(--red)" fill-opacity=".25" stroke="var(--red)" stroke-width="3"/><polygon points="${poly(d=>pos(d.m))}" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="6 4"/>`
+   +R.ds.map((d,k)=>{const q=pt(k,W+13,cx,cy),a=k===0?'middle':k===1?'end':k===4?'start':k<3?'middle':'middle',x=k===1?438:k===4?2:q[0],y=k===1||k===4?q[1]-38:q[1]+(k?16:-4);return`<text x="${x}" y="${y}" text-anchor="${a}">${d.n} ${d.s.toFixed(1)}</text>`}).join('');
+  $('check').textContent=checkText();$('check').className=R.bad?'bad':'';
+  const [hi,lo]=diff(),li=(h,a)=>`<div><h3>${h}</h3>${a.length?'<ul>'+a.map(f=>`<li><strong>${f.n}</strong>, ${f.s} versus ${f.m.toFixed(1)}. ${desc(f)}</li>`).join('')+'</ul>':'<p style="margin-top:8px">None: every facet is around or on the other side of the average.</p>'}</div>`;
+  $('out').innerHTML=li('Higher than the sample',hi)+li('Lower than the sample',lo);
+  $('doms').innerHTML=R.ds.map((d,k)=>`<section class="band${k%2?'':' steel'}"><h2>${d.n}</h2><p style="margin-top:8px">${d.s.toFixed(1)} out of 20, sample average ${d.m.toFixed(1)}. ${d.lv===null?'No higher or lower label, because facets were removed from this trait.':lvl(d)+'.'}</p><div class="fs">${d.fs.map(f=>`<article><div class="hd"><h3>${f.n}</h3><span>${lvl(f)}</span></div>
+    <div class="tr" role="img" aria-label="${f.s} on a scale of 4 to 20"><i class="av" style="left:${pos(f.m-f.sd/2)*100}%;width:${f.sd/16*100}%"></i><b class="me" style="left:${pos(f.s)*100}%"></b></div><div class="ends"><span>4</span><span>Grey: average range</span><span>20</span></div>
+    <p>${score(f)} ${desc(f)}</p>${NOTE[f.c]?`<p><strong>Note:</strong> ${NOTE[f.c]}</p>`:""}<p class="soft">${research(f)}</p><details><summary>Your four answers</summary><ul>${answers(f).map(a=>`<li>${a[0]}: <strong>${a[1].toLowerCase()}</strong></li>`).join('')}</ul></details></article>`).join('')}</div></section>`).join('');
+}
+const LIM=()=>[...$('src').children].map(x=>x.textContent);
+/* PDF report */
+function build(J){
+  const d=new J({unit:'pt',format:'a4'}),L=44,W=507;let y=0;d.setProperties({title:'Detailed work profile'});
+  const fx=t=>t.replace(/\u2212/g,'-').replace(/[\u2018\u2019]/g,"'");
+  const need=h=>{if(y+h>800){d.addPage();y=50}};
+  const T=(t,z,b,c,g=6)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(fx(t),W)){need(z*1.35);d.setTextColor(c||'#111111');d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);d.text(l,L,y);y+=z*1.35}y+=g};
+  d.setFillColor('#d5dbe0');d.rect(0,0,596,84,'F');y=52;T('Detailed work profile',24,true);y=108;
+  T(checkText(),10,R.bad,R.bad?'#cf1d13':'#111111',8);
+  const cx=298,cy=y+118,Z=84,pg=(g,c,w,dash)=>{const q=R.ds.map((x,k)=>pt(k,Z*g(x),cx,cy));d.setDrawColor(c);d.setLineWidth(w);d.setLineDashPattern(dash||[],0);d.lines(q.slice(1).map((a,k)=>[a[0]-q[k][0],a[1]-q[k][1]]),q[0][0],q[0][1],[1,1],'S',true);d.setLineDashPattern([],0)};
+  [1,.75,.5,.25].forEach(g=>pg(()=>g,'#aab3b9',.6));pg(x=>pos(x.m),'#4a5258',1.4,[4,3]);pg(x=>pos(x.s),'#cf1d13',2.2);
+  d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor('#111111');
+  R.ds.forEach((x,k)=>{const q=pt(k,Z+10,cx,cy);d.text(x.n+' '+x.s.toFixed(1),q[0],q[1]+(k===2||k===3?9:0),{align:['center','left','left','right','right'][k]})});
+  y=cy+Z+26;T('Red: you. Dashed grey: average of 320,128 US volunteers. Scale from 4 at the centre to 20 at the edge.',9,false,'#4a5258',10);
+  const [hi,lo]=diff();for(const [h,a] of [['Higher than the sample',hi],['Lower than the sample',lo]]){need(50);T(h,13,true,null,2);if(!a.length)T('None.',10);a.forEach(f=>T(f.n+', '+f.s+' versus '+f.m.toFixed(1)+'. '+desc(f),10,false,null,2));y+=8}
+  for(const x of R.ds){need(190);y+=8;T(x.n,18,true,null,0);T(x.s.toFixed(1)+' out of 20, sample average '+x.m.toFixed(1)+'. '+(x.lv===null?'No label, because facets were removed.':lvl(x)+'.'),10,false,null,8);
+    for(const f of x.fs){need(170);T(f.n+': '+lvl(f).toLowerCase(),12,true,null,-4);
+      d.setFillColor('#d5dbe0');d.rect(L,y,W,8,'F');d.setFillColor('#aab3b9');d.rect(L+W*pos(f.m-f.sd/2),y,W*f.sd/16,8,'F');d.setFillColor('#cf1d13');d.rect(L+W*pos(f.s)-2,y-3,4,14,'F');y+=24;
+      T(score(f)+' '+desc(f),10,false,null,1);if(NOTE[f.c])T('Note: '+NOTE[f.c],9.5,false,null,1);T(research(f),9,false,'#4a5258',1);T('Your answers: '+answers(f).map(a=>a[0]+' ('+a[1].toLowerCase()+')').join('; ')+'.',9,false,null,12)}}
+  need(120);T('How to read this, and its limits',16,true,null,4);LIM().forEach(t=>T(t,9,false,null,4));
+  const n=d.getNumberOfPages();for(let p=1;p<=n;p++){d.setPage(p);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor('#4a5258');d.text(p+' / '+n,L+W,826,{align:'right'})}
+  return d.output('blob');
+}
+const plain=()=>{const [hi,lo]=diff();return['DETAILED WORK PROFILE',checkText(),'','Higher than the sample: '+(hi.map(f=>f.n).join(', ')||'none'),'Lower than the sample: '+(lo.map(f=>f.n).join(', ')||'none'),...R.ds.flatMap(d=>['',d.n.toUpperCase()+' '+d.s.toFixed(1)+' (sample '+d.m.toFixed(1)+')',...d.fs.flatMap(f=>['- '+f.n+': '+lvl(f).toLowerCase()+'. '+score(f)+' '+desc(f),...(NOTE[f.c]?['  Note: '+NOTE[f.c]]:[]),'  '+research(f)])]),'','LIMITS',...LIM()].join('\n')};
+const say=t=>$('msg').textContent=t;let dl=null,lib=null;
+const load=()=>lib||(lib=new Promise((ok,no)=>{const e=document.createElement('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no({code:'lib'})};document.head.append(e)}));
+const ready=d=>{dl=d;$('pdf').hidden=!d;if(d)load().catch(()=>{})};
+/* Inside Claude: its own save. In a normal browser: a standard Blob download */
+if(window.claude?.use)window.claude.use('downloads').then(ready).catch(()=>{});
+else ready({save:async({filename,data})=>{const u=URL.createObjectURL(data),a=el('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}});
+$('pdf').onclick=async()=>{say('Preparing the report…');try{await dl.save({filename:'Detailed work profile.pdf',data:build(await load())});say('Report exported.')}catch(e){say(e?.code==='declined'?'Export cancelled.':e?.code==='lib'?'The PDF tool could not load. Reload the app and try again.':e?.code==='host_unavailable'?'This app cannot save files. Open the page in a browser, or copy the text.':'The export did not work here. Copy the text instead.')}};
+$('txt').onclick=async()=>{try{await navigator.clipboard.writeText(plain());say('Text copied.')}catch{say('The browser refused the copy.')}};
+$('edit').onclick=()=>{done=false;back=false;i=Q.length;draw(true)};
+let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Erase this report and start again?';return}sure=false;$('again').textContent='Start again';say('');ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({i,ans,done}));
+const start=d=>{if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;i=d.i|0;done=!!d.done&&ans.every(Boolean)}draw()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+<style>#side a,.home{color:inherit;text-underline-offset:3px}.home{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}</style>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>

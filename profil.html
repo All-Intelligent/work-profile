@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Profil au travail</title>
+<meta name="description" content="Questionnaire maison de 77 questions : personnalité au travail, style de management et motivations. Pour réfléchir, pas pour recruter ni évaluer.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-wolf-192.png">
+<link rel="apple-touch-icon" href="icon-wolf-192.png">
+<meta name="theme-color" content="#0a0f1c">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#b9c1c7,#444d54);--red:light-dark(#cf1d13,#ff6a5e);--on:light-dark(#fff,#16191c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:transparent;padding:8px 18px;border-radius:4px}
+button:focus-visible,h2:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h2:focus:not(:focus-visible){outline:none}
+button:disabled{opacity:.4;cursor:not-allowed}
+.main{background:var(--ink);color:var(--bg);font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#test{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:100vh}
+#side{background:var(--panel);padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:20px}
+#side h1{font-size:clamp(30px,5vw,52px)}
+#parts{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:14px}
+#parts li{font-weight:500}#parts span{display:flex;justify-content:space-between;gap:12px}
+#parts i{display:block;height:8px;background:var(--bg);margin-top:6px}#parts b{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+#q{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:20px;justify-content:center}
+#q h2{font-size:clamp(23px,3vw,32px)}
+#help{color:var(--soft)}
+#opts{display:grid;border-top:1.5px solid var(--ink)}
+.one{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:16px 12px;min-height:60px}
+.one:hover{background:var(--panel)}.one.on{background:var(--ink);color:var(--bg)}
+#nav{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:680px){#test{grid-template-columns:minmax(0,1fr);min-height:0}#side{gap:12px;padding:18px 16px}#side h1{font-size:30px}#parts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}#parts li{font-size:13px}#parts em{display:none}#q{padding:22px 16px;justify-content:flex-start}}
+#parts em{font-style:normal;color:var(--soft)}
+.duel{grid-template-columns:1fr 1fr;gap:12px;border:0!important;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .12s}
+.duel .one{border:1.5px solid var(--ink);border-radius:6px;min-height:clamp(170px,30vh,260px);padding:16px 14px;font-size:clamp(17px,2.2vw,22px);font-weight:500;line-height:1.3;text-align:center;overflow-wrap:break-word}
+.duel .one.aim{background:var(--red);border-color:var(--red);color:var(--on)}
+</style>
+<main>
+<div id="test">
+  <section id="side">
+    <h1>Profil au travail</h1>
+    <div id="intro"><p style="margin-bottom:12px"><a href="./">Tous les tests</a></p>
+      <p>Environ 10 minutes pour mettre des mots sur votre façon de travailler. Il n'y a ni bonne ni mauvaise réponse : répondez vite, selon ce que vous êtes vraiment.</p>
+      <p style="margin-top:12px"><strong>Vos réponses restent sur cet écran.</strong> Elles ne sont ni enregistrées ni envoyées, et disparaissent si vous fermez la page. Vous pourrez exporter votre profil à la fin.</p>
+    </div>
+    <ul id="parts"></ul>
+  </section>
+  <section id="q" aria-live="off">
+    <h2 id="title" tabindex="-1"></h2>
+    <p id="help"></p>
+    <div id="opts"></div>
+    <div id="nav"><button id="prev">Précédent</button><button id="next" class="main">Suivant</button></div>
+  </section>
+</div>
+
+<style>
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.band>*{max-width:1140px;margin-inline:auto}
+.steel{background:var(--panel)}
+#res h1{font-size:clamp(32px,5.5vw,52px)}#res h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:8px}
+#res h3{font-size:19px;margin-bottom:6px}
+#lead{margin-top:14px;font-size:17px}
+.bars{display:grid;gap:14px;margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.6em;gap:12px;align-items:center}
+.bar i{height:22px;background:var(--track);display:block}.bar b{display:block;height:100%;background:var(--ink)}.bar.top b{background:var(--red)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.band{--track:var(--panel)}.steel{--track:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:28px}
+.two article+article{margin-top:18px}
+.two h2{font-size:22px!important;margin-bottom:14px!important}
+.note{color:var(--soft);margin-top:8px}
+#top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px 48px;align-items:center;margin-top:20px}
+#radar{width:100%;max-width:520px;height:auto;margin-inline:auto;display:block}#radar text{font-size:16px;font-weight:600;fill:var(--ink)}
+#btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#msg{min-height:1.5em;margin-top:10px;font-weight:500}
+#b1{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px 48px;margin-top:24px}
+.trait ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.trait li{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.pips{display:flex;gap:4px;flex:none}.pips u{width:14px;height:14px;border:1.5px solid var(--ink)}.pips .y{background:var(--ink)}
+#card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 40px;margin-top:22px}
+#card label{display:block;font-weight:600;margin-bottom:6px}
+#card textarea,#card input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;padding:10px 12px;min-height:44px}#card textarea{min-height:104px;resize:vertical;display:block}
+#card :focus-visible{outline:3px solid var(--red);outline-offset:2px}#card ::placeholder{color:var(--soft);opacity:1}
+#up{margin-left:8px}
+#ask{padding-left:1.2em;margin-top:14px}#ask li{margin-bottom:12px;max-width:66ch}
+@media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr) 2.6em}.bar i{grid-column:1/-1;grid-row:2}}
+</style>
+<div id="res" hidden>
+  <section class="band steel"><h1 id="head" tabindex="-1"></h1><p id="lead"></p>
+    <div id="top"><svg id="radar" viewBox="0 0 440 310" role="img"></svg>
+      <div id="exp"><h2>Garder votre profil</h2><p>Le fichier contient votre profil et votre fiche « Travailler avec moi », plus bas. Il reste chez vous : rien n'est envoyé à votre responsable.</p>
+        <div id="btns"><button id="xpdf" class="main" hidden>Exporter en PDF</button><button id="xpng" hidden>Exporter en image</button><button id="xtxt">Copier le texte</button></div>
+        <p id="msg" role="status"></p></div></div>
+    <div id="b1"></div>
+    <p class="note">Barres : de 0 à 100, 50 étant le milieu. En rouge, les traits en tête, trop proches pour être départagés s'il y en a plusieurs. Carrés : nombre de duels gagnés sur 6 pour chaque facette, à lire comme une tendance. Vos qualités sont classées entre elles : un score bas veut dire « moins vous que le reste », pas « point faible ». Ne comparez pas vos scores à ceux d'un collègue.</p>
+  </section>
+  <section class="band"><div class="two" style="margin-top:0"><div><h2>Vos appuis</h2><div id="hi"></div></div><div><h2>Vos points de vigilance</h2><div id="lo"></div></div></div></section>
+  <section class="band steel"><h2 id="mh"></h2><p id="mt"></p><div class="bars" id="b2"></div><p class="note">Nombre de situations, sur 8, où vous avez choisi ce style.</p></section>
+  <section class="band"><h2 id="vh"></h2><p id="vt"></p><div class="bars" id="b3"></div><p class="note">Nombre de fois, sur 5 duels, où cette motivation l'a emporté.</p></section>
+  <section class="band"><h2>Travailler avec moi</h2><p>Une fiche à relire avec l'équipe. Les textes proposés viennent de vos réponses : corrigez ce qui sonne faux, videz ce que vous préférez taire. Elle s'ajoute à vos exports.</p>
+    <div id="card"></div><p class="note">Les boutons d'export sont en haut du profil. <button id="up">Aller à l'export</button></p></section>
+  <section class="band steel"><h2>Pour en parler, si vous le souhaitez</h2><ol id="ask"></ol>
+    <p>Le modèle reprend six traits étudiés en psychologie : les cinq du Big Five, plus l'humilité. Ce questionnaire maison n'est lui-même pas validé scientifiquement. Il sert à ouvrir une discussion, jamais à recruter, évaluer ou décider d'une évolution. Vous restez libre de partager votre profil ou non.</p>
+    <p style="margin-top:20px"><a class="home" href="./">Tous les tests</a> <button id="again">Recommencer le test</button></p>
+  </section>
+</div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* 6 traits × 3 facettes. Facette : [nom, si haut, si bas, six phrases] */
+const D=[
+['Extraversion',[
+ ['Affirmation','Vous prenez position et entraînez les autres.','Vos idées peuvent passer inaperçues : donnez votre avis tôt dans la réunion.',['Je prends vite la parole en réunion','Je défends mes idées avec conviction','Je prends la main quand personne ne se lance','Je sais dire non','Je pousse le groupe à trancher','Je suis à l\'aise pour représenter l\'équipe']],
+ ['Énergie','Vous donnez de l\'élan et du rythme à l\'équipe.','Vous avancez posément. Signalez votre intérêt pour un sujet, car il peut passer pour de la réserve.',['Je démarre la journée avec entrain','Mon enthousiasme se voit','J\'aime quand le rythme est soutenu','Je remets de l\'élan dans un groupe fatigué','J\'aime mener plusieurs sujets de front','Je passe vite de l\'idée à l\'action']],
+ ['Sociabilité','Vous créez le lien facilement et mettez à l\'aise.','Beaucoup d\'échanges peuvent vous fatiguer. Protégez des temps calmes et prévenez l\'équipe.',['Je vais facilement vers les inconnus','J\'aime travailler entouré','J\'engage volontiers la conversation','J\'aime les moments d\'équipe','Je crée vite un bon contact avec un client','Je préfère un appel à un long message']]]],
+['Agréabilité',[
+ ['Empathie','Vous repérez les difficultés des autres et vous aidez.','Vous allez droit au but. Reconnaissez le contexte de l\'autre avant d\'aborder le fond.',['Je remarque quand un collègue va moins bien','J\'aide sans attendre qu\'on me le demande','J\'écoute avant de conseiller','Je tiens compte de la charge des autres','Je prends du temps pour ceux qui débutent','Je me mets à la place du client']],
+ ['Respect','Vous gardez les échanges constructifs, même en désaccord.','Votre franchise peut surprendre. Critiquez l\'idée et dites ce qui est bon dans la proposition.',['Je reste courtois même en désaccord','Je laisse chacun finir sa phrase','Je critique une idée sans viser la personne','Je respecte les façons de faire différentes','Je soigne la forme de mes messages','Je préviens avant de changer ce qui touche les autres']],
+ ['Confiance','Vous partez du principe que les autres veulent bien faire.','Vous vérifiez avant de faire confiance. Convenez de points d\'étape pour lâcher prise sans inquiétude.',['Je fais confiance d\'emblée','Je pars du principe que chacun veut bien faire','Je délègue sans vérifier chaque détail','Je pardonne facilement une erreur','Je partage l\'information sans calcul','Je crois à la parole donnée']]]],
+['Humilité',[
+ ['Désintéressement','Statut et avantages pèsent peu dans vos choix.','Le statut et la récompense comptent pour vous. Parlez-en ouvertement plutôt que d\'attendre.',['Le titre sur ma carte compte peu pour moi','Je renonce à un avantage s\'il lèse l\'équipe','Je n\'ai pas besoin de signes de réussite','Je partage volontiers une prime ou un mérite','Je choisis un sujet utile plutôt que prestigieux','Je me contente de ce qui est juste']],
+ ['Modestie','Vous mettez le travail en avant plutôt que vous-même.','Vous savez valoriser vos réussites. Citez aussi ceux qui y ont contribué.',['Je cite ceux qui m\'ont aidé','Je reconnais volontiers mes erreurs','Je n\'aime pas me mettre en avant','Je demande conseil à plus jeune que moi','Je laisse mes résultats parler pour moi','J\'accepte que quelqu\'un sache mieux que moi']],
+ ['Sincérité','On sait à quoi s\'en tenir avec vous.','Vous adaptez votre discours. Dites clairement ce qui est certain et ce qui ne l\'est pas.',['Je dis la même chose devant et derrière','J\'annonce une mauvaise nouvelle sans la maquiller','Je ne flatte pas pour obtenir quelque chose','Je dis quand je ne sais pas','Je préfère perdre une vente que mentir','Mes intentions sont faciles à lire']]]],
+['Ouverture',[
+ ['Sens esthétique','Vous soignez la forme et l\'expérience de ceux qui utilisent votre travail.','Le fond passe avant la forme. Faites relire vos livrables les plus visibles.',['Je suis sensible à une belle présentation','Un outil bien dessiné me donne envie de l\'utiliser','Je retouche un document jusqu\'à ce qu\'il soit agréable','L\'art ou la musique m\'inspirent','Je remarque les détails de mise en forme','J\'aime les solutions élégantes']],
+ ['Imagination','Vous trouvez des pistes auxquelles les autres ne pensent pas.','Vous préférez l\'éprouvé. Quand une méthode plafonne, demandez-vous comment un autre métier ferait.',['J\'ai souvent des idées inattendues','J\'aime partir d\'une page blanche','Je détourne un outil pour un nouvel usage','J\'imagine plusieurs solutions avant de choisir','Je relie des sujets qui n\'ont rien à voir','J\'aime inventer une nouvelle façon de faire']],
+ ['Curiosité','Vous creusez, apprenez et posez les bonnes questions.','Vous allez à l\'essentiel. Gardez un court moment pour comprendre le pourquoi d\'une demande.',['J\'aime comprendre comment les choses marchent','J\'apprends pour le plaisir','Un problème complexe m\'attire','Je lis sur des sujets hors de mon métier','Je pose beaucoup de questions','J\'aime les débats d\'idées']]]],
+['Conscienciosité',[
+ ['Organisation','Votre travail est clair, rangé et facile à reprendre.','Le classement vous coûte. Adoptez un seul endroit et un modèle simple pour chaque projet.',['Je planifie avant de commencer','Mes dossiers sont faciles à reprendre','Je tiens ma liste de tâches à jour','Je prépare mes réunions','J\'aime que chaque chose ait sa place','Je découpe un gros projet en étapes']],
+ ['Efficacité','Vous vous y mettez vite et vous allez au bout.','Les tâches peu stimulantes traînent. Fixez une date et une version minimale de « terminé ».',['Je m\'y mets sans traîner','Je termine avant de passer à autre chose','Je reste concentré malgré les sollicitations','Je commence par la tâche la plus pénible','Je persévère quand cela devient ennuyeux','Je vais au bout de ma liste']],
+ ['Fiabilité','On peut compter sur vous et sur vos délais.','Vos engagements peuvent glisser. Promettez moins et prévenez dès le premier doute.',['Je tiens mes délais','Je préviens tôt en cas de retard','Je fais ce que j\'ai dit','Je vérifie mon travail avant de l\'envoyer','J\'assume quand quelque chose échoue','On me confie les sujets sensibles']]]],
+['Stabilité émotionnelle',[
+ ['Calme sous pression','Vous gardez la tête froide quand tout s\'accélère.','L\'urgence vous coûte. Demandez l\'ordre des priorités plutôt que de tout porter.',['Je garde mon calme dans l\'urgence','Une échéance proche ne me trouble pas','Je réfléchis clairement en situation tendue','Je m\'inquiète rarement à l\'avance','Un imprévu ne me déstabilise pas','Je dors bien avant une présentation importante']],
+ ['Recul','Critiques et revers ne vous arrêtent pas longtemps.','Les critiques peuvent rester en tête. Demandez des retours courts, précis et réguliers.',['J\'encaisse bien une critique','Je me remets vite d\'un échec','Je ne ressasse pas mes erreurs','Je garde confiance après un refus','Je vois ce qu\'un revers m\'apprend','Je ne prends pas les remarques pour moi']],
+ ['Constance','Votre humeur égale rassure ceux qui vous entourent.','Vos réactions sont vives. Laissez passer un moment avant de répondre à chaud.',['Je suis d\'humeur égale','Je ne réponds pas à chaud','Je m\'agace rarement','Mes collègues savent à quoi s\'attendre avec moi','Je laisse mes soucis hors des réunions','Je reste patient quand on me fait répéter']]]]];
+/* 54 duels : chaque facette paraît 6 fois (3 à gauche, 3 à droite), jamais contre une facette du même trait */
+const F=[...Array(18)].map((_,f)=>({t:f%6,f:D[f%6][1][f/6|0]})),cnt=F.map(()=>0);
+const T=[7,4,3].flatMap(d=>[...Array(18)].map((_,k)=>{const a=k*5%18,b=(a+d)%18;return[a,b].map(x=>['f'+x,F[x].f[3][cnt[x]++]])}));
+const M={
+D:['Directif','Vous donnez un cap net et des consignes claires.','Précieux dans l\'urgence. À doser avec des personnes expérimentées, qui ont besoin d\'espace.'],
+K:['Coach','Vous faites grandir les autres par les questions et le retour.','Très efficace dans la durée. Quand le temps manque, assumez de donner la réponse.'],
+G:['Participatif','Vous construisez les décisions avec le groupe.','L\'adhésion est forte. Annoncez à l\'avance qui tranche et quand, pour ne pas tourner en rond.'],
+L:['Délégatif','Vous confiez un objectif et laissez le choix des moyens.','Cela responsabilise. Prévoyez des points d\'étape, pour que l\'autonomie ne devienne pas de l\'isolement.']};
+const G=[
+['Il y a plus de travail que de temps cette semaine.',{K:'J\'aide chacun à voir ce qu\'il peut reporter',D:'Je décide de ce qui attendra',L:'Je laisse chacun s\'organiser',G:'On fixe l\'ordre des priorités ensemble'}],
+['Une échéance approche et le travail n\'est pas fini.',{D:'Je décide ce que l\'on garde et ce que l\'on laisse',G:'Je réunis le groupe pour revoir le périmètre',K:'J\'aide chacun à débloquer son point le plus dur',L:'Je demande au responsable son plan pour tenir'}],
+['Quelqu\'un n\'a pas rendu ce qui était convenu.',{L:'Je laisse la personne concernée relancer à sa façon',K:'Je l\'aide à préparer une relance claire',D:'J\'appelle et je fixe une nouvelle date',G:'Je réunis tout le monde pour se remettre d\'accord'}],
+['Un outil important tombe en panne.',{G:'On cherche une solution de secours ensemble',L:'Je laisse la personne la plus proche du sujet choisir',D:'Je répartis les tâches tout de suite',K:'Je guide la personne dans son diagnostic'}],
+['Quelqu\'un semble débordé.',{D:'Je lui retire un sujet tout de suite',K:'Je l\'aide à repérer ce qui le surcharge',G:'On répartit sa charge en équipe',L:'Je lui demande ce qu\'il veut garder ou céder'}],
+['Une tâche reste sans responsable.',{G:'On clarifie les rôles tous ensemble',D:'Je nomme un responsable',L:'Je demande un volontaire et je lui laisse la main',K:'J\'aide chacun à dire ce qu\'il peut prendre en charge'}],
+['Une demande change au dernier moment.',{L:'Je laisse le responsable du projet négocier',D:'Je fixe ce qui est possible et ce qui ne l\'est pas',G:'On évalue l\'impact ensemble avant de répondre',K:'J\'aide le responsable à préparer sa réponse'}],
+['La même erreur se répète.',{K:'J\'aide l\'équipe à en comprendre la cause',G:'J\'organise une analyse avec les personnes concernées',L:'Je confie le sujet à quelqu\'un, avec carte blanche',D:'Je demande une correction datée et je suis le dossier'}]];
+const V={
+d:['Le défi','les objectifs ambitieux et les résultats visibles','Quel objectif vous donnerait vraiment envie de vous dépasser cette année ?',['Relever un objectif difficile','Obtenir des résultats mesurables','Me dépasser','Gagner un dossier que l\'on disait perdu','Avoir des objectifs ambitieux']],
+x:['L\'expertise','apprendre et devenir une référence dans votre domaine','Quelle compétence aimeriez-vous que l\'on vienne vous demander dans un an ?',['Devenir une référence dans mon domaine','Apprendre sans cesse','Avoir du temps pour me former','Résoudre des problèmes pointus','Travailler avec des gens plus forts que moi']],
+u:['L\'utilité','voir l\'effet concret de votre travail pour les autres','Pour quel client ou collègue votre travail a-t-il le plus compté récemment ?',['Voir que mon travail aide quelqu\'un','Contribuer à une cause qui a du sens','Améliorer le quotidien des clients','Transmettre ce que je sais','Rendre service à l\'équipe']],
+r:['La reconnaissance','savoir que votre contribution est vue et valorisée','Quelle forme de reconnaissance vous touche le plus : publique, privée, évolution, salaire ?',['Voir mon travail reconnu','Être félicité pour une réussite','Évoluer vers plus de responsabilités','Avoir une rémunération à la hauteur','Être consulté sur les décisions importantes']],
+s:['La stabilité','un cadre clair, prévisible et durable','Qu\'est-ce qui, dans votre cadre actuel, manque de clarté ou change trop souvent ?',['Avoir un cadre de travail clair','Savoir où l\'on va à long terme','Travailler dans une entreprise solide','Avoir une charge de travail prévisible','Pouvoir m\'appuyer sur des règles stables']],
+e:['L\'équilibre de vie','du temps et de l\'énergie pour le reste','Quelle limite aimeriez-vous mieux protéger entre travail et vie personnelle ?',['Garder du temps pour ma vie personnelle','Organiser mes horaires librement','Pouvoir vraiment déconnecter','Travailler à un rythme soutenable','Choisir où je travaille']]};
+/* 15 duels : chaque motivation rencontre les cinq autres une fois */
+const pairs=['dx','us','re','du','xr','se','dr','ue','xs','ds','xe','ur','de','xu','rs'],seen={};
+const W=pairs.map((p,k)=>{const o=[...p].map(m=>[m,V[m][3][seen[m]=(seen[m]??-1)+1]]);return k%2?o.reverse():o});
+const Q=[...T.map(o=>({p:0,o})),...G.map(g=>({p:1,h:g[0],o:Object.entries(g[1])})),...W.map(o=>({p:2,o}))];
+const names=['Personnalité','Management','Motivations'];
+let i=0,ans=Q.map(()=>null),done=false;
+const ok=a=>typeof a==='string';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+$('parts').innerHTML=names.map(n=>`<li><span>${n}<em></em></span><i><b></b></i></li>`).join('');
+
+function draw(focus){
+  const q=Q[i],a=ans[i];
+  $('test').hidden=done;$('res').hidden=!done;
+  if(done){results();if(focus){scrollTo(0,0);$('head').focus({preventScroll:true})}return}
+  $('intro').hidden=i>0;
+  [...$('parts').children].forEach((li,p)=>{const all=Q.map((x,k)=>x.p===p?k:-1).filter(k=>k>=0),n=all.filter(k=>ok(ans[k])).length;
+    li.querySelector('b').style.width=n/all.length*100+'%';li.querySelector('em').textContent=n+' sur '+all.length});
+  $('title').textContent=q.p===0?'Laquelle vous ressemble le plus ?':q.p===1?q.h:'Qu\'est-ce qui compte le plus pour vous ?';
+  $('help').textContent='Question '+(i+1)+' sur '+Q.length+'. '+(q.p===1?'Imaginez que vous pilotez l\'équipe ou le sujet. Que faites-vous en premier ?':'Glissez vers la phrase choisie, ou touchez-la. Si vous hésitez, suivez votre première idée.');
+  $('opts').className=q.p===1?'':'duel';$('opts').style.transform='';
+  $('opts').replaceChildren(...q.o.map(([k,t])=>{const b=el('button','one'+(a===k?' on':''),t);b.setAttribute('aria-pressed',a===k);b.onclick=()=>{if(!moved)pick(k)};return b}));
+  $('prev').disabled=i===0;$('next').disabled=!ok(a);
+  $('next').textContent=i===Q.length-1?'Voir mon profil':'Suivant';
+  if(focus){$('title').focus({preventScroll:true});const y=$('q').getBoundingClientRect().top;if(y<0)scrollTo(0,Math.max(0,scrollY+y))}
+}
+function go(d){if(d>0&&i===Q.length-1){done=ans.every(ok)}else i=Math.max(0,i+d);draw(true)}
+function pick(k){ans[i]=k;go(1)}
+/* Balayage : le côté vers lequel on glisse est choisi */
+let x0=null,dx=0,moved=false;const box=$('opts');
+const side=()=>Math.abs(dx)>45?(dx<0?0:1):-1;
+const paint=s=>[...box.children].forEach((b,j)=>b.classList.toggle('aim',j===s));
+box.addEventListener('pointerdown',e=>{moved=false;dx=0;x0=Q[i].p===1?null:e.clientX});
+addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>8)moved=true;if(moved){box.style.transform=`translateX(${Math.max(-40,Math.min(40,dx/3))}px)`;paint(side())}});
+addEventListener('pointerup',()=>{if(x0===null)return;const s=side();x0=null;box.style.transform='';paint(-1);if(moved&&s>=0)pick(Q[i].o[s][0]);setTimeout(()=>moved=false,0)});
+addEventListener('pointercancel',()=>{x0=null;moved=false;box.style.transform='';paint(-1)});
+addEventListener('keydown',e=>{if(done||Q[i].p===1||e.repeat)return;const s={ArrowLeft:0,ArrowRight:1}[e.key];if(s!==undefined){e.preventDefault();pick(Q[i].o[s][0])}});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+
+function score(){
+  const f=F.map(()=>0),m={},v={};for(const k in M)m[k]=0;for(const k in V)v[k]=0;
+  Q.forEach((q,k)=>{const a=ans[k];if(q.p===0)f[+a.slice(1)]++;else if(q.p===1)m[a]++;else v[a]++});
+  const sort=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
+  return[f,sort(m),sort(v)];
+}
+const bars=(rows,N,w,l)=>rows.map(([k,n])=>`<div class="bar${n>=rows[0][1]-1?' top':''}"><span>${N[k][0]}</span><i><b style="width:${w(n)}%"></b></i><span>${l(n)}</span></div>`).join('');
+const et=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+const low=x=>x.charAt(0).toLowerCase()+x.slice(1);
+function results(){
+  const [f,m,v]=score();
+  const tr=D.map((d,t)=>({n:d[0],s:f.reduce((a,x,k)=>k%6===t?a+x:a,0),fs:[0,1,2].map(j=>[d[1][j][0],f[j*6+t]])})).sort((a,b)=>b.s-a.s);
+  const fr=f.map((n,k)=>[F[k].f,n]).sort((a,b)=>b[1]-a[1]),top=fr.slice(0,3),bot=fr.slice(-3).reverse(),pc=n=>Math.round(n/18*100);
+  P={tr,top,bot,m,v,by:D.map(d=>{const x=tr.find(y=>y.n===d[0]);return[x.n,pc(x.s)]})};
+  radar();card(f);
+  const lead=tr.filter(x=>x.s>=tr[0].s-2),back=tr.filter(x=>x.s<=tr[0].s-5).reverse(),nm=a=>et(a.map(x=>low(x.n)));
+  $('head').textContent=lead.length>3?'Un profil équilibré':lead.length===3?'Trois traits au coude à coude':lead.map((x,j)=>j?low(x.n):x.n).join(' et ')+' en tête';
+  $('lead').textContent=(lead.length===1?'Ce trait se détache nettement des autres.':lead.length>3?'Trop proches pour être départagés : '+nm(lead)+'.':'Trop '+'proches pour être départagés entre eux : '+nm(lead)+'.')+(back.length&&back.length<4?' En retrait : '+nm(back)+'.':'');
+  $('b1').innerHTML=tr.map((x,j)=>`<div class="trait"><div class="bar${x.s>=tr[0].s-2?' top':''}"><strong>${x.n}</strong><i><b style="width:${pc(x.s)}%"></b></i><span>${pc(x.s)}</span></div><ul>${x.fs.map(([n,c])=>`<li><span>${n}</span><span class="pips" role="img" aria-label="${c} sur 6">${[1,2,3,4,5,6].map(z=>`<u${z<=c?' class="y"':''}></u>`).join('')}</span></li>`).join('')}</ul></div>`).join('');
+  const art=(r,j)=>r.map(([k])=>`<article><h3>${k[0]}</h3><p>${k[j]}</p></article>`).join('');
+  $('hi').innerHTML=art(top,1);$('lo').innerHTML=art(bot,2);
+  const mt=m.filter(x=>x[1]>=m[0][1]-1);
+  $('mh').textContent=mt.length>2?'Style de management : pas de style dominant':'Style de management : '+et(mt.map(x=>low(M[x[0]][0])));
+  $('mt').textContent=mt.length>2?'Vous changez de style selon la situation. Dites à l\'équipe quel mode vous adoptez, par exemple « là, je tranche » ou « là, on décide ensemble ».':(mt.length>1?'Trop proches pour être départagés. ':'')+mt.map(x=>M[x[0]][1]+' '+M[x[0]][2]).join(' ');
+  $('b2').innerHTML=bars(m,M,n=>n/8*100,n=>n);
+  const vt=v.filter(x=>x[1]>=v[0][1]-1);
+  $('vh').textContent=vt.length>3?'Ce qui vous motive : plusieurs moteurs':'Ce qui vous motive : '+et(vt.map(x=>low(V[x[0]][0])));
+  $('vt').textContent=(vt.length>1?'Trop proches pour être départagés. ':'')+'Vous avez surtout besoin de ceci : '+vt.map(x=>V[x[0]][1]).join(' ; ')+'.';
+  $('b3').innerHTML=bars(v,V,n=>n/5*100,n=>n);
+  $('ask').innerHTML=[V[v[0][0]][2],'Racontez une situation récente où ce point d\'appui a servi l\'équipe : '+low(top[0][0][0])+'.','Avec qui pourriez-vous faire équipe pour compléter ce point : '+low(bot[0][0][0])+' ?','Qu\'est-ce qui, dans ce profil, ne vous ressemble pas ?'].map(x=>`<li>${x}</li>`).join('');
+}
+/* Fiche : textes proposés selon le profil, modifiables */
+const C=[['nom','Prénom (facultatif)'],['aide','Ce qui m\'aide à bien travailler'],['pese','Ce qui me pèse'],['retour','Comment me faire un retour'],['pression','Quand la pression monte'],['engage','Comment tenir nos engagements ensemble'],['essai','Ce que j\'essaie pendant deux semaines']];
+const AIDE={d:'Un objectif clair et ambitieux, avec de la latitude pour l\'atteindre.',x:'Du temps pour creuser un sujet et quelqu\'un avec qui en parler.',u:'Savoir à qui mon travail sert et ce qu\'il a changé.',r:'Un mot précis quand quelque chose est réussi.',s:'Des priorités stables et des changements annoncés tôt.',e:'Des horaires respectés et peu d\'urgences le soir.'};
+const PESE={'Extraversion':'Les réunions à la chaîne et les appels imprévus.','Agréabilité':'Les longs détours avant d\'arriver au sujet.','Humilité':'Un travail réussi dont personne ne cite l\'auteur.','Ouverture':'Les changements de méthode sans raison claire.','Conscienciosité':'Les tâches répétitives et le suivi administratif.','Stabilité émotionnelle':'Les urgences à répétition et les critiques à chaud.'};
+let note={},base={};
+const val=k=>note[k]??base[k]??'';
+function card(f){
+  const lv=(n,a,b,c)=>n>=4?a:n<=2?c:b;
+  base={aide:AIDE[P.v[0][0]],pese:PESE[P.tr[5].n],
+    retour:lv(f[11],'Directement, sans détour.','Assez vite, avec un exemple concret.','En tête-à-tête, avec un exemple précis et ce qui va bien.'),
+    pression:lv(f[5],'Je garde mon calme. Demandez-moi quand même si la charge est tenable : cela ne se voit pas toujours.','Prévenez-moi tôt et gardons un seul point de contact.','Dites-moi ce qui passe en premier et ce qui peut attendre.'),
+    engage:lv(f[16],'Je tiens mes délais. Prévenez-moi dès qu\'un engagement risque de glisser.','Notons qui fait quoi et pour quand, puis faisons un point à mi-parcours.','Fixons une date ensemble et demandez-moi un point à mi-parcours.')};
+  $('card').replaceChildren(...C.map(([k,t])=>{const d=el('div'),l=el('label','',t),e=el(k==='nom'?'input':'textarea');l.htmlFor=e.id='c-'+k;e.maxLength=k==='nom'?40:300;e.value=val(k);if(k==='nom')e.autocomplete='off';
+    if(k==='essai')e.placeholder='Une piste : '+P.bot[0][0][2];e.oninput=()=>{note[k]=e.value};d.append(l,e);return d}));
+}
+const lines=()=>C.slice(1).map(([k,t])=>[t,val(k).replace(/\s+/g,' ').trim()]).filter(x=>x[1]);
+const who=()=>'Travailler avec '+(val('nom').trim()||'moi');
+function page2(p){
+  p.rect(0,0,595,96,PAN);p.text('Profil au travail',40,34,11,true,SOFT);
+  p.text(p.fix(who()),40,68,24,true);let y=136;
+  for(const [t,x] of lines()){p.text(t,40,y,13,true);y=para(p,p.fix(x),40,y+18,515,11.5,INK)+18}
+}
+$('up').onclick=()=>$('exp').scrollIntoView({block:'center'});
+let P=null;
+const pt=(j,r,cx,cy)=>[cx+r*Math.sin(j*Math.PI/3),cy-r*Math.cos(j*Math.PI/3)];
+const ring=(r,cx,cy)=>P.by.map((_,j)=>pt(j,r,cx,cy));
+const shape=(R,cx,cy)=>P.by.map((x,j)=>pt(j,R*x[1]/100,cx,cy));
+const anch=j=>j%3===0?'middle':j<3?'start':'end';
+function radar(){
+  const cx=234,cy=172,R=98,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' ');
+  $('radar').setAttribute('aria-label','Toile des six traits : '+P.by.map(x=>x[0]+' '+x[1]).join(', ')+' sur 100');
+  $('radar').innerHTML=[25,50,75,100].map(g=>`<polygon points="${ps(ring(R*g/100,cx,cy))}" fill="${g===100?'var(--bg)':'none'}" stroke="var(--line)" stroke-width="${g===50?2.5:1}"/>`).reverse().join('')
+   +ring(R,cx,cy).map(q=>`<line x1="${cx}" y1="${cy}" x2="${q[0]}" y2="${q[1]}" stroke="var(--line)"/>`).join('')
+   +`<polygon points="${ps(shape(R,cx,cy))}" fill="var(--red)" fill-opacity=".28" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`
+   +shape(R,cx,cy).map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(--red)"/>`).join('')
+   +P.by.map((x,j)=>{const q=pt(j,R+12,cx,cy),w=x[0].split(' '),y=q[1]+(j===0?-4:j===3?16:0);
+      return `<text x="${q[0]}" y="${y}" text-anchor="${anch(j)}">${w.length>1?w.map((t,k)=>`<tspan x="${q[0]}" dy="${k?18:0}">${t}</tspan>`).join('')+' '+x[1]:x[0]+(j%3?`<tspan x="${q[0]}" dy="18">${x[1]}</tspan>`:' '+x[1])}</text>`}).join('');
+}
+/* Export : une même page A4 (595 × 842 pt) dessinée sur un canevas ou dans un PDF */
+const INK='#111111',RED='#cf1d13',SOFT='#4a5258',PAN='#d5dbe0',LIN='#aab3b9';
+function canvasPen(n){
+  const c=document.createElement('canvas'),k=3;c.width=595*k;c.height=842*k*n;const g=c.getContext('2d');g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,595,842*n);
+  const f=(z,b)=>g.font=(b?'700 ':'400 ')+z+'px Helvetica,Arial,sans-serif';
+  return{c,fix:t=>t,next:()=>g.translate(0,842),w:(t,z,b)=>{f(z,b);return g.measureText(t).width},
+    text:(t,x,y,z,b,col,al)=>{f(z,b);g.fillStyle=col||INK;g.textAlign=al||'left';g.fillText(t,x,y)},
+    rect:(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},
+    poly:(q,fill,line,lw)=>{g.beginPath();q.forEach((a,j)=>j?g.lineTo(...a):g.moveTo(...a));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(line){g.strokeStyle=line;g.lineWidth=lw;g.stroke()}}};
+}
+function pdfPen(J){
+  const d=new J({unit:'pt',format:[595,842]}),f=(z,b)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z)};
+  d.setProperties({title:'Profil au travail'});
+  return{d,fix:t=>t.replace(/œ/g,'oe').replace(/Œ/g,'OE').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[–—]/g,'-').replace(/[\u202f\u2009]/g,' ').replace(/[^\x20-\xff]/g,''),next:()=>d.addPage([595,842]),w:(t,z,b)=>{f(z,b);return d.getTextWidth(t)},
+    text:(t,x,y,z,b,col,al)=>{f(z,b);d.setTextColor(col||INK);d.text(t,x,y,{align:al||'left'})},
+    rect:(x,y,w,h,col)=>{d.setFillColor(col);d.rect(x,y,w,h,'F')},
+    poly:(q,fill,line,lw)=>{if(fill)d.setFillColor(fill);if(line){d.setDrawColor(line);d.setLineWidth(lw)}
+      d.lines(q.slice(1).map((a,j)=>[a[0]-q[j][0],a[1]-q[j][1]]),q[0][0],q[0][1],[1,1],fill&&line?'FD':fill?'F':'S',true)}};
+}
+function para(p,t,x,y,w,z,col,b){let l='';for(const o of t.split(' ')){const n=l?l+' '+o:o;if(l&&p.w(n,z,b)>w){p.text(l,x,y,z,b,col);y+=z*1.32;l=o}else l=n}p.text(l,x,y,z,b,col);return y+z*1.32}
+function page(p){
+  const L=40,M=312,W=243;
+  p.rect(0,0,595,96,PAN);
+  p.text('Profil au travail',L,34,11,true,SOFT);p.text(new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),555,34,10,false,SOFT,'right');
+  p.text($('head').textContent,L,68,p.w($('head').textContent,24,true)>515?18:24,true);
+  const cx=176,cy=218,R=72;
+  for(const g of [100,75,50,25])p.poly(ring(R*g/100,cx,cy),null,LIN,g===50?1.4:.6);
+  ring(R,cx,cy).forEach(q=>p.poly([[cx,cy],q],null,LIN,.6));
+  p.poly(shape(R,cx,cy),'#f3bdb9',RED,2);
+  P.by.forEach((x,j)=>{const q=pt(j,R+8,cx,cy),al={middle:'center',start:'left',end:'right'}[anch(j)];
+    if(j%3){const w=x[0].split(' ');w.forEach((t,k)=>p.text(t+(k===w.length-1&&w.length>1?' '+x[1]:''),q[0],q[1]+k*11,9,true,INK,al));if(w.length<2)p.text(String(x[1]),q[0],q[1]+11,9,true,INK,al)}
+    else p.text(x[0]+' '+x[1],q[0],q[1]+(j?9:-1),9,true,INK,al)});
+  let y=124;
+  for(const t of P.tr){p.text(t.n,M,y,10.5,true);p.text(String(Math.round(t.s/18*100)),555,y,10.5,true,INK,'right');p.rect(M,y+5,W,5,PAN);p.rect(M,y+5,W*t.s/18,5,t.s>=P.tr[0].s-2?RED:INK);
+    p.text(t.fs.map(a=>a[0]+' '+a[1]+'/6').join('  ·  '),M,y+20,t.fs.map(a=>a[0]).join('').length>40?7.4:8,false,SOFT);y+=33.5}
+  const col=(h,r,j,x)=>{let y=352;p.text(h,x,y,14,true);y+=20;for(const [k] of r){p.text(k[0],x,y,10,true);y=para(p,k[j],x,y+13,W,9.5,INK)+6}return y};
+  y=Math.max(col('Appuis',P.top,1,L),col('Points de vigilance',P.bot,2,M))+10;
+  const bar=(h,r,N,n,x)=>{let z=y+8;p.text(h,x,z,14,true);z+=20;for(const [k,c] of r){p.text(N[k][0],x,z,9.5,false);p.rect(x+100,z-7,120,8,PAN);if(c)p.rect(x+100,z-7,120*c/n,8,c>=r[0][1]-1?RED:INK);p.text(c+'/'+n,x+W,z,9.5,true,INK,'right');z+=17}return z};
+  y=Math.max(bar('Style de management',P.m,M_,8,L),bar('Motivations',P.v,V,5,M))+14;
+  p.text('Pour en parler',L,y,14,true);y+=19;
+  [...$('ask').children].forEach((q,j)=>{y=para(p,(j+1)+'. '+q.textContent,L,y,515,9.5,INK)+3});
+  para(p,'Questionnaire maison, non validé scientifiquement. Les scores classent vos qualités entre elles : ils ne se comparent pas à ceux d\'une autre personne et ne servent ni à recruter ni à évaluer.',L,806,515,8.5,SOFT);
+}
+const M_=M;
+const plain=()=>['PROFIL AU TRAVAIL',$('head').textContent,'',...P.tr.map(t=>t.n+' : '+Math.round(t.s/18*100)+'/100 ('+t.fs.map(a=>a[0]+' '+a[1]+'/6').join(', ')+')'),'','Appuis',...P.top.map(x=>'- '+x[0][0]+' : '+x[0][1]),'','Points de vigilance',...P.bot.map(x=>'- '+x[0][0]+' : '+x[0][2]),'','Style de management : '+P.m.map(x=>M[x[0]][0]+' '+x[1]+'/8').join(', '),'Motivations : '+P.v.map(x=>V[x[0]][0]+' '+x[1]+'/5').join(', '),'',who().toUpperCase(),...lines().map(x=>x[0]+' : '+x[1]),'','Questionnaire maison, non validé scientifiquement. Ne pas comparer entre personnes.'].join('\n');
+const say=t=>$('msg').textContent=t;
+let dl=null,lib=null;
+const loadPdf=()=>lib||(lib=new Promise((ok,no)=>{const e=document.createElement('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no({code:'lib'})};document.head.append(e)}));
+const ready=d=>{dl=d;$('xpdf').hidden=$('xpng').hidden=!d;if(d)loadPdf().catch(()=>{})};
+/* Dans Claude : son enregistrement. Dans un navigateur : un téléchargement Blob classique */
+if(window.claude?.use)window.claude.use('downloads').then(ready).catch(()=>{});
+else ready({save:async({filename,data})=>{const u=URL.createObjectURL(data),a=el('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}});
+async function save(name,make){
+  say('Préparation du fichier…');
+  try{await dl.save({filename:name,data:await make()});say('Fichier exporté.')}
+  catch(e){const c=e?.code;say(c==='declined'?'Export annulé.':c==='rate_limited'?'Une demande est déjà en cours. Réessayez dans un instant.':c==='host_unavailable'?'Cette application ne peut pas enregistrer de fichier. Ouvrez la page dans un navigateur, ou copiez le texte.':c==='lib'?'Le PDF n\'a pas pu être préparé. Essayez l\'image.':'L\'export n\'est pas disponible ici. Copiez le texte à la place.')}
+}
+$('xpdf').onclick=()=>save('Profil au travail.pdf',async()=>{const p=pdfPen(await loadPdf());page(p);if(lines().length){p.next();page2(p)}return p.d.output('blob')});
+$('xpng').onclick=()=>save('Profil au travail.png',()=>{const n=lines().length?2:1,p=canvasPen(n);page(p);if(n>1){p.next();page2(p)}return new Promise(r=>p.c.toBlob(r,'image/png'))});
+$('xtxt').onclick=async()=>{try{await navigator.clipboard.writeText(plain());say('Texte copié.')}catch{say('La copie a été refusée par le navigateur.')}};
+let sure=false;
+$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Effacer ce profil et recommencer ?';return}
+  sure=false;$('again').textContent='Recommencer le test';say('');note={};ans=Q.map(()=>null);i=0;done=false;draw(true);scrollTo(0,0)};
+/* Garde les réponses en cours si la page est mise à jour pendant le test */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({i,ans,done,note}));
+const start=d=>{if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;note=d.note||{};i=d.i|0;done=!!d.done&&ans.every(ok)}draw()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+<style>#side a,.home{color:inherit;text-underline-offset:3px}.home{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}</style>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>

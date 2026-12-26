@@ -1,0 +1,25 @@
+/* Work profile: installable, offline, updates itself.
+   VERSION is replaced by the commit id when GitHub Pages publishes the app. */
+const VERSION = '__VERSION__';
+const CACHE = 'workprofile-' + VERSION;
+const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'manifest.webmanifest', 'jspdf.umd.min.js',
+  'icon-wolf-192.png', 'icon-wolf-512.png', 'icon-wolf-maskable-512.png'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k.startsWith('workprofile-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== location.origin) return;
+  if (r.mode === 'navigate') {
+    /* pages: network first, so the latest version shows; saved copy when offline */
+    e.respondWith(fetch(r).catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(r).then(hit => hit || fetch(r)));
+});
