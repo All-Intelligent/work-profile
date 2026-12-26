@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
   <section id="side"><h1>Profil au travail</h1>
     <div id="intro"><p style="margin-bottom:12px"><a href="./">Accueil</a></p><p>104 phrases courtes. Indiquez à quel point chacune vous décrit tel que vous êtes en général aujourd'hui, pas tel que vous aimeriez être.</p>
       <p style="margin-top:12px">Touchez la ligne ou glissez dessus : à gauche si la phrase est loin de vous, à droite si elle est proche. Il n'y a pas de bonne ou de mauvaise réponse.</p>
-      <p style="margin-top:12px"><strong>Vos réponses restent sur cet écran.</strong> Rien n'est enregistré ni envoyé, et fermer la page efface tout. Vous pourrez exporter votre rapport à la fin.</p></div>
+      <p style="margin-top:12px"><strong>Vos réponses restent sur cet écran.</strong> Rien n'est envoyé. Vos scores, pas vos réponses, restent dans cet onglet pour la synthèse des tests, jusqu'à ce que vous le fermiez ou les effaciez. Vous pourrez exporter votre rapport à la fin.</p></div>
     <div id="bar"><b></b></div></section>
   <section id="q"><p id="n" class="soft"></p><h2 id="item" tabindex="-1"></h2><div id="opts"></div>
     <div style="display:flex;justify-content:space-between;gap:12px"><button id="prev">Retour</button><button id="next" class="main">Suivant</button></div></section>
@@ -94,6 +94,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
     <div class="btns"><button id="edit">Modifier mes réponses</button><a class="home" href="./">Accueil</a> <button id="again">Recommencer</button></div></section>
 </div>
 </main>
+<script src="store.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -235,7 +236,7 @@ function brief(){
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 const pt=(k,r,cx,cy)=>[cx+r*Math.sin(k*2*Math.PI/5),cy-r*Math.cos(k*2*Math.PI/5)],pos=s=>(s-4)/16;
 function report(){
-  R=calc();const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
+  R=calc();WP.save('wp_detailed',{bad:R.bad,fs:Object.fromEntries(R.fs.map(f=>[f.c,{s:f.s,z:+f.z.toFixed(2),lv:f.lv}]))});WP.link($('txt').parentNode,'fr');const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
   $('radar').setAttribute('aria-label','Cinq traits, vous et la moyenne de l\'échantillon : '+R.ds.map(d=>d.n+' '+d1(d.s)+' contre '+d1(d.m)).join(', '));
   $('radar').innerHTML=[1,.75,.5,.25].map(g=>`<polygon points="${poly(()=>g)}" fill="${g===1?'var(--bg)':'none'}" stroke="var(--line)" stroke-width=".8"/>`).join('')
    +`<polygon points="${poly(d=>pos(d.s))}" fill="var(--red)" fill-opacity=".25" stroke="var(--red)" stroke-width="3"/><polygon points="${poly(d=>pos(d.m))}" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="6 4"/>`
@@ -282,7 +283,7 @@ else ready({save:async({filename,data})=>{const u=URL.createObjectURL(data),a=el
 $('pdf').onclick=async()=>{say('Préparation du rapport…');try{await dl.save({filename:'Profil au travail.pdf',data:build(await load())});say('Rapport exporté.')}catch(e){say(e?.code==='declined'?'Export annulé.':e?.code==='lib'?'L\'outil PDF n\'a pas pu se charger. Rechargez l\'application et réessayez.':e?.code==='host_unavailable'?'Cette application ne peut pas enregistrer de fichier. Ouvrez la page dans un navigateur, ou copiez le texte.':'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.')}};
 $('txt').onclick=async()=>{try{await navigator.clipboard.writeText(plain());say('Texte copié.')}catch{say('Le navigateur a refusé la copie.')}};
 $('edit').onclick=()=>{done=false;back=false;i=Q.length;draw(true)};
-let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Effacer ce rapport et recommencer ?';return}sure=false;$('again').textContent='Recommencer';say('');ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
+let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Effacer ce rapport et recommencer ?';return}sure=false;$('again').textContent='Recommencer';say('');WP.drop('wp_detailed');ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({i,ans,done}));
 const start=d=>{if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;i=d.i|0;done=!!d.done&&ans.every(Boolean)}draw()};
 if(hot?.ready)hot.ready(start);else start(hot?.data);

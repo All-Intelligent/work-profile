@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
   <section id="side"><h1>Detailed work profile</h1>
     <div id="intro"><p style="margin-bottom:12px"><a href="./">Home</a></p><p>104 short statements. Rate how accurately each one describes you as you generally are now, not as you wish to be.</p>
       <p style="margin-top:12px">Tap the line or slide along it: left if a statement is far from you, right if it is close to you. There are no right or wrong answers.</p>
-      <p style="margin-top:12px"><strong>Your answers stay on this screen.</strong> Nothing is saved or sent, and closing the page erases everything. You can export your report at the end.</p></div>
+      <p style="margin-top:12px"><strong>Your answers stay on this screen.</strong> Nothing is sent. Your scores, not your answers, stay in this tab for the combined synthesis until you close it or erase them. You can export your report at the end.</p></div>
     <div id="bar"><b></b></div></section>
   <section id="q"><p id="n" class="soft"></p><h2 id="item" tabindex="-1"></h2><div id="opts"></div>
     <div style="display:flex;justify-content:space-between;gap:12px"><button id="prev">Back</button><button id="next" class="main">Next</button></div></section>
@@ -93,6 +93,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
     <div class="btns"><button id="edit">Change my answers</button><a class="home" href="./">Home</a> <button id="again">Start again</button></div></section>
 </div>
 </main>
+<script src="store.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -233,7 +234,7 @@ function brief(){
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 const pt=(k,r,cx,cy)=>[cx+r*Math.sin(k*2*Math.PI/5),cy-r*Math.cos(k*2*Math.PI/5)],pos=s=>(s-4)/16;
 function report(){
-  R=calc();const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
+  R=calc();WP.save('wp_detailed',{bad:R.bad,fs:Object.fromEntries(R.fs.map(f=>[f.c,{s:f.s,z:+f.z.toFixed(2),lv:f.lv}]))});WP.link($('txt').parentNode,'en');const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
   $('radar').setAttribute('aria-label','Five traits, you versus the sample average: '+R.ds.map(d=>d.n+' '+d.s.toFixed(1)+' versus '+d.m.toFixed(1)).join(', '));
   $('radar').innerHTML=[1,.75,.5,.25].map(g=>`<polygon points="${poly(()=>g)}" fill="${g===1?'var(--bg)':'none'}" stroke="var(--line)" stroke-width=".8"/>`).join('')
    +`<polygon points="${poly(d=>pos(d.s))}" fill="var(--red)" fill-opacity=".25" stroke="var(--red)" stroke-width="3"/><polygon points="${poly(d=>pos(d.m))}" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="6 4"/>`
@@ -280,7 +281,7 @@ else ready({save:async({filename,data})=>{const u=URL.createObjectURL(data),a=el
 $('pdf').onclick=async()=>{say('Preparing the report…');try{await dl.save({filename:'Detailed work profile.pdf',data:build(await load())});say('Report exported.')}catch(e){say(e?.code==='declined'?'Export cancelled.':e?.code==='lib'?'The PDF tool could not load. Reload the app and try again.':e?.code==='host_unavailable'?'This app cannot save files. Open the page in a browser, or copy the text.':'The export did not work here. Copy the text instead.')}};
 $('txt').onclick=async()=>{try{await navigator.clipboard.writeText(plain());say('Text copied.')}catch{say('The browser refused the copy.')}};
 $('edit').onclick=()=>{done=false;back=false;i=Q.length;draw(true)};
-let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Erase this report and start again?';return}sure=false;$('again').textContent='Start again';say('');ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
+let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Erase this report and start again?';return}sure=false;$('again').textContent='Start again';say('');WP.drop('wp_detailed');ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({i,ans,done}));
 const start=d=>{if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;i=d.i|0;done=!!d.done&&ans.every(Boolean)}draw()};
 if(hot?.ready)hot.ready(start);else start(hot?.data);

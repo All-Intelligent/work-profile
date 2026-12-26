@@ -11,10 +11,11 @@ Tests in English and French, for reflection and team discussion, in an installab
 | Management styles (`management.html`) | English and French | Leadership Style Survey (Clark, 1998): 30 statements, 3 styles, not validated. French translated for this app |
 | Interpersonal style (`circle.html`) | English and French | IPIP-IPC: 32 statements, 8 styles on a circle of dominance and warmth. 24 French statements were translated or reworded for this app |
 | DISC (`disc.html`) | English and French | OSPP DISC Assessment Test 1.0: 16 statements, 4 types, little scientific support |
+| Combined synthesis (`synthesis.html`) | English and French | Compares the results of at least two tests, with rules written for this app |
 
 ## Privacy
 
-Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
+Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores stay in the open tab (`sessionStorage`, see `store.js`) for the combined synthesis, until the tab is closed or they are erased. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
 
 ## Sources
 
@@ -35,6 +36,10 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 - The French translation has not been validated, and French answers are compared with people who answered in English.
 - The answer labels, report and summary in French were translated for this project.
 - Answers are given on a slider with no handle until the first tap. The published tests did not use one.
+
+## Combined synthesis
+
+The rules and sentences in `synthesis.html` were written for this app. They come from no published source and have not been tested. Each point shows the results it is based on and needs at least two tests. Four statements are identical in the work profile and interpersonal style tests, so part of their agreement is automatic.
 
 ## French statements reworded for this app
 

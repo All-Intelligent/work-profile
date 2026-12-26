@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Combined synthesis</title>
+<meta name="description" content="Combined synthesis of the tests taken in this tab, in English and French. The rules were written for this app and have not been tested.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-wolf-192.png">
+<link rel="apple-touch-icon" href="icon-wolf-192.png">
+<meta name="theme-color" content="#0a0f1c">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--ink:#111;--soft:#4a5258;--line:#aab3b9;--red:#cf1d13}
+/* light colours above for phones that do not know light-dark() (before iOS 17.5) */
+@supports (color:light-dark(red,red)){:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#aab3b9,#59636b);--red:light-dark(#cf1d13,#ff6a5e)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:transparent;padding:8px 18px;border-radius:4px}
+.main{background:var(--ink);color:var(--bg);font-weight:600}button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{max-width:760px;margin-inline:auto;padding:22px 16px 48px}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(23px,3.4vw,30px)}h3{font-size:19px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.top a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+#bar{height:10px;background:var(--panel);margin:18px 0}#bar b{display:block;height:100%;width:0;background:var(--red)}
+#sit{min-height:2.4em;margin-top:6px}#opts{display:grid;gap:10px;margin:14px 0 18px}#opts button{text-align:left;padding:12px 16px;min-height:56px}#opts button:hover{background:var(--panel)}#opts .on{background:var(--ink);color:var(--bg)}
+.nav,.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#brief{margin-top:18px;padding:18px;background:var(--panel);border-left:6px solid var(--red)}#brief h2{font-size:18px}#brief .big{font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:700;margin-top:8px}#brief p+p{margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:12px}.row i{height:16px;background:var(--panel)}.row b{display:block;height:100%;background:var(--ink)}.row.top1 b{background:var(--red)}.row strong:last-child{text-align:right}
+section{margin-top:34px}section h3{margin-top:18px}section p{margin-top:6px}#yours{padding-left:1.2em}#yours li{margin-top:12px}
+#opts.sl{border:0;gap:6px}#rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+#rng::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:var(--line)}#rng::-moz-range-track{height:18px;border-radius:9px;background:var(--line)}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}#rng::-moz-range-thumb{box-sizing:border-box;width:40px;height:40px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.wait #rng::-webkit-slider-thumb{opacity:0}.wait #rng::-moz-range-thumb{opacity:0}.tk span{cursor:pointer}.wait #lab{font-weight:400;font-size:16px;color:var(--soft)}#lab{min-height:1.6em}
+.tk{display:flex;justify-content:space-between}.tk span{width:40px;text-align:center;font-weight:600}.en{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}#lab{font-size:20px;font-weight:700;text-align:center;margin:8px auto 0}
+
+#item{min-height:5.4em;font-size:clamp(20px,3vw,26px);line-height:1.25;margin-top:6px}.nav{justify-content:space-between}#circ{width:100%;max-width:520px;height:auto;display:block;margin:20px auto 0}#circ text{font-size:13px;font-weight:600;fill:var(--ink)}#circ .ax{font-weight:400;fill:var(--soft)}
+#brief ul{margin:12px 0 0;padding-left:1.1em}.oct{padding:14px 0;border-top:1px solid var(--line)}.oct .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.oct .hd span{text-align:right;font-weight:600}
+.tr{position:relative;height:20px;background:var(--panel);margin:10px 0 2px}.tr *{position:absolute;top:0;bottom:0}.tr .av{background:var(--line)}.tr .me{width:6px;margin-left:-3px;background:var(--red);top:-5px;bottom:-5px}
+#yours{list-style:none;padding:0;border-top:1px solid var(--line)}#yours button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:8px 4px}#yours li{margin:0}#yours strong{flex:none;width:40%;text-align:right}#yours button:hover{background:var(--panel)}
+#lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
+.row{grid-template-columns:minmax(0,148px) minmax(0,1fr) 56px}.row i{background:var(--panel)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./" id="home"></a><button id="lang"></button></div>
+<h1 id="h"></h1><p id="intro" style="margin-top:12px"></p>
+<div id="out"></div>
+<div class="btns" id="act"><button id="pdf" class="main"></button><button id="txt"></button><button id="era"></button></div><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p>
+<section id="lim"></section>
+</main>
+<script src="store.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const FN={"en": {"N2": "Anger", "N4": "Self-consciousness", "N6": "Vulnerability", "E1": "Friendliness", "E2": "Gregariousness", "E3": "Assertiveness", "E4": "Activity level", "E5": "Excitement-seeking", "E6": "Cheerfulness", "O1": "Imagination", "O2": "Artistic interests", "O3": "Emotionality", "O4": "Adventurousness", "O5": "Intellect", "A1": "Trust", "A2": "Morality", "A3": "Altruism", "A4": "Cooperation", "A5": "Modesty", "A6": "Sympathy", "C1": "Self-efficacy", "C2": "Orderliness", "C3": "Dutifulness", "C4": "Achievement-striving", "C5": "Self-discipline", "C6": "Cautiousness"}, "fr": {"N2": "Colère", "N4": "Timidité", "N6": "Vulnérabilité", "E1": "Sympathie", "E2": "Sociabilité", "E3": "Assertivité", "E4": "Activité", "E5": "Recherche de sensations", "E6": "Enthousiasme", "O1": "Imagination", "O2": "Intérêt pour l'art", "O3": "Émotivité", "O4": "Goût de l'aventure", "O5": "Intellect", "A1": "Confiance", "A2": "Moralité", "A3": "Altruisme", "A4": "Coopération", "A5": "Modestie", "A6": "Compassion", "C1": "Auto-efficacité", "C2": "Ordre", "C3": "Sens du devoir", "C4": "Recherche de succès", "C5": "Auto-discipline", "C6": "Prudence"}};
+/* A rule applies when every group has at least one signal and the signals come from at least two tests.
+   Signals: f = work profile facet (1 higher, -1 lower than the sample), c = circle, m = management style, d = DISC type */
+const RULES={
+ lead:['same',[['f','E3',1]],[['c','dom',1],['m','A'],['d','D']]],
+ people:['same',[['f','E1',1],['f','A3',1]],[['c','war',1],['m','P'],['d','S']]],
+ structure:['same',[['f','C2',1],['f','C6',1]],[['d','C']]],
+ calm_space:['same',[['f','E2',-1],['f','E3',-1]],[['c','dom',-1],['m','D']]],
+ del_detail:['diff',[['m','D']],[['f','C2',1],['f','C6',1],['d','C']]],
+ auth_warm:['diff',[['m','A']],[['c','war',1],['f','E1',1],['f','A4',1]]],
+ part_direct:['diff',[['m','P']],[['c','BC'],['f','A4',-1]]],
+ assert_quiet:['diff',[['f','E3',1]],[['c','dom',-1],['f','E2',-1]]]};
+const X={
+en:{other:'Français',home:'Home',h:'Combined synthesis',intro:'This page compares the tests you have taken in this tab. It is a starting point for thinking and talking, not a measurement.',
+ few:'Take at least two tests to see a synthesis.',ex:s=>'Left out, because the answers were identical or did not pass the check: '+s+'.',
+ test:{detailed:'Work profile',circle:'Interpersonal style',management:'Management styles',disc:'DISC'},url:{detailed:'detailed.html',circle:'circle.html?lang=en',management:'management.html?lang=en',disc:'disc.html?lang=en'},
+ each:'What each test said',take:'Not taken yet',go:'Take it',same:'Where your answers agree',diff:'Contrasts worth thinking about',ask:'Questions to discuss with your team',
+ no:{same:'No clear agreement between your tests. That is common and not a problem.',diff:'No clear contrast between your tests.'},base:'Based on: ',
+ up:'higher',down:'lower',avg:'close to the sample average on every facet',none:'no style stands out',then:', then ',and:' and ',far:'Furthest from the average: ',
+ dom:'dominance',war:'warmth',C:{PA:'visible and assertive',BC:'direct and challenging',DE:'detached and factual',FG:'reserved and private',HI:'quiet and modest',JK:'easy-going and considerate',LM:'warm and caring',NO:'sociable and outgoing'},M:{A:'authoritarian',P:'participative',D:'delegative'},D:{D:'dominance',I:'influence',S:'steadiness',C:'conscientiousness'},
+ R:{lead:'Across tests, you describe yourself as comfortable taking the lead and setting direction.',people:'Your answers point towards warmth, involving others and valuing cooperation.',structure:'You describe a preference for order, care and attention to detail.',calm_space:'Across tests, you lean towards leaving space for others rather than being at the centre.',
+  del_detail:'You lean towards delegating, and you also value order or caution. How do you balance giving autonomy with checking details?',auth_warm:'You report a directive management style alongside a warm or cooperative way of relating. How do these two sides show up with your team?',part_direct:'You favour involving people in decisions, and you are also ready to confront. Do people know that disagreement is welcome?',assert_quiet:'You report taking charge easily, and also preferring quieter or less visible settings. In which settings do you lead most comfortably?'},
+ P:{lead:'When you step in to lead, what helps teammates feel heard rather than steered?',people:'How do you handle a disagreement when keeping harmony and making a tough call collide?',structure:'What level of detail do you need before you feel comfortable moving forward on a shared task?',del_detail:'When you delegate a task, how do you prefer to agree on checkpoints without micromanaging?'},
+ Q:['How do you prefer teammates to bring you a problem: early, to think together, or with a proposed solution?','What kind of feedback is easiest for you to act on: direct and brief, or with context and examples?','Under a tight deadline, what kind of support from your team helps you most?'],
+ pdf:'Export (PDF)',txt:'Copy as text',era:'Erase all results',sure:'Erase the results of all tests?',file:'Combined synthesis.pdf',lim:'How to read this, and its limits',
+ limits:['The rules and sentences on this page were written for this app. They come from no published source and have not been tested.','The tests overlap. Four statements are identical in the work profile and interpersonal style tests, so part of their agreement is automatic. Agreement shows that you answered in a similar way, not that the result is true.','The management and DISC tests are not validated. The tests also use different comparison groups, or none.','"Higher" and "lower" mean compared with the American groups used by the work profile and interpersonal style tests.','Your scores stay in this tab. Closing it or pressing "Erase all results" removes them. On a shared device, erase them yourself.','For reflection and discussion only. Do not use it to hire, assess or promote anyone.'],
+ ok:'Exported.',bad:'The export did not work here. Copy the text instead.',copied:'Text copied.',nocopy:'The browser refused the copy.',col:': ',sep:'; '},
+fr:{other:'English',home:'Accueil',h:'Synthèse des tests',intro:'Cette page compare les tests que vous avez passés dans cet onglet. C\'est un point de départ pour réfléchir et échanger, pas une mesure.',
+ few:'Passez au moins deux tests pour voir une synthèse.',ex:s=>'Laissé de côté, car les réponses étaient identiques ou n\'ont pas passé la vérification : '+s+'.',
+ test:{detailed:'Profil au travail',circle:'Style relationnel',management:'Styles de management',disc:'DISC'},url:{detailed:'profil.html',circle:'circle.html?lang=fr',management:'management.html?lang=fr',disc:'disc.html?lang=fr'},
+ each:'Ce que dit chaque test',take:'Pas encore passé',go:'Le passer',same:'Là où vos réponses se rejoignent',diff:'Des contrastes à explorer',ask:'Questions pour échanger avec l\'équipe',
+ no:{same:'Pas de point commun net entre vos tests. C\'est courant et sans gravité.',diff:'Pas de contraste net entre vos tests.'},base:'D\'après : ',
+ up:'plus haut',down:'plus bas',avg:'proche de la moyenne sur toutes les facettes',none:'aucun style ne se détache',then:', puis ',and:' et ',far:'Le plus loin de la moyenne : ',
+ dom:'dominance',war:'chaleur',C:{PA:'visible et affirmé',BC:'direct et critique',DE:'détaché et factuel',FG:'réservé et discret',HI:'calme et modeste',JK:'conciliant et attentionné',LM:'chaleureux et bienveillant',NO:'sociable et ouvert'},M:{A:'autoritaire',P:'participatif',D:'délégatif'},D:{D:'dominance',I:'influence',S:'stabilité',C:'conformité'},
+ R:{lead:'D\'un test à l\'autre, vous vous décrivez comme à l\'aise pour prendre les devants et fixer le cap.',people:'Vos réponses vont vers la chaleur, l\'implication des autres et la coopération.',structure:'Vous décrivez une préférence pour l\'ordre, le soin et l\'attention aux détails.',calm_space:'D\'un test à l\'autre, vous tendez à laisser de la place aux autres plutôt qu\'à être au centre.',
+  del_detail:'Vous tendez à déléguer, et vous valorisez aussi l\'ordre ou la prudence. Comment équilibrez-vous autonomie et suivi des détails ?',auth_warm:'Vous indiquez un management directif et, en parallèle, une relation aux autres chaleureuse ou coopérative. Comment ces deux côtés se voient-ils dans votre équipe ?',part_direct:'Vous aimez associer les autres aux décisions, et vous acceptez aussi l\'affrontement. Les autres savent-ils que le désaccord est bienvenu ?',assert_quiet:'Vous indiquez prendre facilement les choses en main, et préférer aussi le calme ou la discrétion. Dans quels contextes dirigez-vous avec le plus d\'aisance ?'},
+ P:{lead:'Quand vous prenez les devants, qu\'est-ce qui aide vos collègues à se sentir écoutés plutôt que dirigés ?',people:'Comment gérez-vous un désaccord quand préserver l\'harmonie et trancher une décision difficile s\'opposent ?',structure:'De quel niveau de détail avez-vous besoin pour avancer sereinement sur une tâche commune ?',del_detail:'Quand vous déléguez une tâche, comment préférez-vous fixer les points d\'étape sans tout contrôler ?'},
+ Q:['Comment préférez-vous qu\'on vous soumette un problème : tôt, pour réfléchir ensemble, ou avec une solution déjà proposée ?','Quel type de retour vous aide le plus à avancer : direct et bref, ou avec du contexte et des exemples ?','Quand l\'échéance est serrée, quel soutien de l\'équipe vous aide le plus ?'],
+ pdf:'Exporter (PDF)',txt:'Copier le texte',era:'Effacer tous les résultats',sure:'Effacer les résultats de tous les tests ?',file:'Synthèse des tests.pdf',lim:'Comment lire cette synthèse, et ses limites',
+ limits:['Les règles et les phrases de cette page ont été écrites pour cette appli. Elles ne viennent d\'aucune source publiée et n\'ont pas été testées.','Les tests se recoupent. Quatre phrases sont identiques dans le profil au travail et le style relationnel : une partie de leur accord est donc automatique. Un accord montre que vous avez répondu de façon semblable, pas que le résultat est vrai.','Les tests de management et DISC ne sont pas validés. Les tests utilisent aussi des groupes de comparaison différents, ou aucun.','« Plus haut » et « plus bas » se lisent par rapport aux groupes américains du profil au travail et du style relationnel.','Vos scores restent dans cet onglet. Le fermer ou toucher « Effacer tous les résultats » les supprime. Sur un appareil partagé, effacez-les vous-même.','Uniquement pour réfléchir et échanger. Ne pas l\'utiliser pour recruter, évaluer ou promouvoir.'],
+ ok:'Fichier exporté.',bad:'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.',copied:'Texte copié.',nocopy:'Le navigateur a refusé la copie.',col:' : ',sep:' ; '}};
+let L=/^fr/i.test(new URLSearchParams(location.search).get('lang')||navigator.language)?'fr':'en',sure=false;
+const T=['detailed','circle','management','disc'];
+function calc(){
+  const t=X[L],A=WP.load(),bad=T.filter(k=>A[k]&&(k==='detailed'?A[k].bad:A[k].flat)),ok=T.filter(k=>A[k]&&!bad.includes(k)),g=k=>ok.includes(k)?A[k]:null,d=g('detailed'),c=g('circle'),m=g('management'),i=g('disc');
+  const hit=([k,a,s])=>k==='f'?(d&&d.fs[a]&&d.fs[a].lv===s?['detailed',FN[L][a]+' ('+(s>0?t.up:t.down)+')']:null):k==='c'?(!c?null:a==='BC'?(c.len>.5&&c.near==='BC'?['circle',t.C.BC]:null):c[a]*s>.5?['circle',t[a]+' ('+(s>0?t.up:t.down)+')']:null):k==='m'?(m&&m.top.includes(a)?['management',t.M[a]]:null):i&&i.top.includes(a)?['disc',t.D[a]]:null;
+  const found={same:[],diff:[]};
+  for(const id in RULES){const [type,...groups]=RULES[id],h=groups.map(x=>x.map(hit).filter(Boolean));if(h.every(x=>x.length)){const all=h.flat();if(new Set(all.map(x=>x[0])).size>1&&found[type].length<2)found[type].push([id,T.filter(k=>all.some(x=>x[0]===k)).map(k=>t.test[k]+t.col+all.filter(x=>x[0]===k).map(x=>x[1]).join(', ')).join(t.sep)])}}
+  const say={detailed:d&&(()=>{const f=Object.entries(d.fs).filter(x=>x[1].lv).sort((a,b)=>Math.abs(b[1].z)-Math.abs(a[1].z)).slice(0,3);return f.length?t.far+f.map(([k,x])=>FN[L][k]+' ('+(x.lv>0?t.up:t.down)+')').join(', '):t.avg})(),
+    circle:c&&(c.len>.5?t.C[c.near]+t.then+t.C[c.next]:t.none),management:m&&(m.top.length?m.top.map(k=>t.M[k]).join(t.and):t.none),disc:i&&(i.top.length?i.top.map(k=>t.D[k]).join(t.and):t.none)};
+  const ids=[...found.same,...found.diff].map(x=>x[0]),ask=[...ids.filter(k=>t.P[k]).map(k=>t.P[k]),...t.Q].slice(0,3);
+  return{t,A,bad,ok,found,say,ask}}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function draw(){
+  const c=calc(),t=c.t,go=c.ok.length>1;document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';$('intro').textContent=t.intro;
+  const list=k=>`<section><h2>${t[k]}</h2>${c.found[k].length?c.found[k].map(([id,b])=>`<div class="oct"><p style="font-weight:600">${t.R[id]}</p><p class="soft">${t.base}${b}</p></div>`).join(''):`<p>${t.no[k]}</p>`}</section>`;
+  $('out').innerHTML=(c.bad.length?`<p style="margin-top:18px;padding:14px 16px;border:2px solid var(--red);border-radius:4px;max-width:none">${t.ex(c.bad.map(k=>t.test[k]).join(', '))}</p>`:'')+(go?list('same')+list('diff')+`<section><h2>${t.ask}</h2><ol style="padding-left:1.2em;margin:12px 0 0">${c.ask.map(x=>`<li style="margin-bottom:10px">${x}</li>`).join('')}</ol></section>`:`<p class="big" style="font-size:22px;font-weight:700;margin-top:24px">${t.few}</p>`)
+   +`<section><h2>${t.each}</h2>${T.map(k=>`<div class="oct"><div class="hd"><h3 style="margin:0">${t.test[k]}</h3>${c.A[k]?'':`<a href="${t.url[k]}" style="color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center">${t.go}</a>`}</div><p>${c.say[k]?cap(c.say[k])+'.':c.A[k]?'–':t.take+'.'}</p></div>`).join('')}</section>`;
+  $('lim').innerHTML=`<h2>${t.lim}</h2><ul style="margin-top:12px">`+t.limits.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('era').textContent=t.era;sure=false;$('pdf').hidden=$('txt').hidden=!go;$('era').hidden=!WP.count();$('msg').textContent=''}
+const lines=()=>{const c=calc(),t=c.t,f=k=>[[t[k],1],...(c.found[k].length?c.found[k].map(([id,b])=>[t.R[id]+' ('+t.base+b+')',0]):[[t.no[k],0]])];return[[t.h,2],[t.intro,0],...(c.bad.length?[[t.ex(c.bad.map(k=>t.test[k]).join(', ')),0]]:[]),...f('same'),...f('diff'),[t.ask,1],...c.ask.map((x,k)=>[(k+1)+'. '+x,0]),[t.each,1],...T.map(k=>[t.test[k]+t.col+(c.say[k]||(c.A[k]?'-':t.take))+'.',0]),[t.lim,1],...t.limits.map(x=>[x,0])]};
+$('lang').onclick=()=>{L=L==='en'?'fr':'en';draw()};
+$('era').onclick=()=>{if(!sure){sure=true;$('era').textContent=X[L].sure;return}WP.clear();draw();scrollTo(0,0)};
+$('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};
+let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));
+$('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
+  for(const [s,k] of lines()){
+    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe'),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+  const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.bad}};
+addEventListener('pageshow',e=>{if(e.persisted)draw()});
+draw();
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
