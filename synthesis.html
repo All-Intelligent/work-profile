@@ -38,7 +38,7 @@ section{margin-top:34px}section h3{margin-top:14px}section p{margin-top:6px}
 .ax-split{position:absolute;top:0;bottom:0;left:22%;right:22%;border:2px solid var(--ink);border-radius:9px;background:transparent}
 .pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border:1.5px solid var(--ink);border-radius:4px}
 .pill.none{border-color:var(--line);color:var(--soft);font-weight:600}
-details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.priv{border-left:4px solid var(--ink);padding-left:10px;font-weight:600;margin-top:10px!important}details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
 </style>
 </head>
@@ -105,6 +105,7 @@ en:{
     pace:['Decision pace','Quick & spontaneous','Structured & cautious'],
     friction:['Under tension','On guard or quick to react','Steady & trusting']
   },
+  priv:'Think before sharing this part. It is personal, and you do not have to show it to anyone.',
   toward:'towards ',axState:{one:'One side',split:'Both sides',none:'Not covered by the tests you took'},
   same:'What repeats across your tests, and its overuse trap',
   diff:'Contrasts worth exploring',
@@ -189,7 +190,7 @@ fr:{
     pace:['Rythme de décision','Rapide et spontané','Structuré et prudent'],
     friction:['Sous tension','Sur ses gardes ou vite touché','Posé et confiant']
   },
-  toward:'plutôt ',axState:{one:'Un seul côté',split:'Des deux côtés',none:'Non couvert par les tests passés'},
+  priv:'Réfléchissez avant de partager cette partie. Elle est personnelle, et rien ne vous oblige à la montrer.',toward:'plutôt ',axState:{one:'Un seul côté',split:'Des deux côtés',none:'Non couvert par les tests passés'},
   same:'Ce qui revient d\'un test à l\'autre, et son revers',
   diff:'Des contrastes à explorer',
   strH:'Pistes pour progresser',
@@ -321,12 +322,12 @@ function draw(){
     const [name,lLab,rLab]=t.ax[a.id];
     const bar=a.state==='none'?'':a.state==='split'?'<i class="ax-split"></i>':`<b class="ax-dot" style="left:${a.state==='left'?25:75}%"></b>`;
     const st=a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):t.axState[a.state],cls=a.state==='split'?' split':a.state==='none'?' none':'';
-    return`<div class="axis"><div class="hd"><h3 style="margin:0">${name}</h3><span class="pill${cls}">${a.state==='left'||a.state==='right'?t.axState.one:t.axState[a.state]}</span></div><div class="ax-tr" role="img" aria-label="${name}: ${st}"><i class="ax-mid"></i>${bar}</div><div class="ax-ends"><span${a.state==='left'?' class="on"':''}>${lLab}</span><span${a.state==='right'?' class="on"':''}>${rLab}</span></div>${a.base?`<p class="soft" style="font-size:14px">${t.base}${a.base}</p>`:''}</div>`;
+    return`<div class="axis"><div class="hd"><h3 style="margin:0">${name}</h3><span class="pill${cls}">${a.state==='left'||a.state==='right'?t.axState.one:t.axState[a.state]}</span></div><div class="ax-tr" role="img" aria-label="${name}: ${st}"><i class="ax-mid"></i>${bar}</div><div class="ax-ends"><span${a.state==='left'?' class="on"':''}>${lLab}</span><span${a.state==='right'?' class="on"':''}>${rLab}</span></div>${a.base?`<p class="soft" style="font-size:14px">${t.base}${a.base}</p>`:''}${a.id==='friction'&&a.base?`<p class="priv">${t.priv}</p>`:''}</div>`;
   };
 
   const cardSame=([id,b])=>{const ch=t.CH[id];return`<div class="oct"><p style="font-weight:700">${t.R[id]}</p>${ch?`<p><strong>${t.overL}</strong>${ch[0]}</p><p><strong>${t.tryL}</strong>${ch[1]}</p>`:''}<p class="soft">${t.base}${b}</p></div>`};
   const cardDiff=([id,b])=>`<div class="oct"><p style="font-weight:700">${t.R[id]}</p><p class="soft">${t.base}${b}</p></div>`;
-  const cardStretch=([id,b])=>{const st=t.ST[id];return`<div class="oct"><p style="font-weight:700">${st[0]}</p><p><strong>${t.protL}</strong>${st[1]}</p><p><strong>${t.tryL}</strong>${st[2]}</p><p class="soft">${t.base}${b}</p></div>`};
+  const cardStretch=([id,b])=>{const st=t.ST[id];return`<div class="oct"><p style="font-weight:700">${st[0]}</p><p><strong>${t.protL}</strong>${st[1]}</p><p><strong>${t.tryL}</strong>${st[2]}</p><p class="soft">${t.base}${b}</p>${id==='stress_load'?`<p class="priv">${t.priv}</p>`:''}</div>`};
 
   const withMore=(arr,fn,emptyTxt)=>{
     if(!arr.length)return`<p>${emptyTxt}</p>`;
@@ -354,7 +355,7 @@ const lines=()=>{
   const out=[[t.h,2],[t.intro,0]];
   if(c.bad.length)out.push([t.ex(c.bad.map(k=>t.test[k]).join(', ')),0]);
   out.push([t.posH,1]);
-  c.axes.forEach(a=>{const [name,lLab,rLab]=t.ax[a.id];out.push([name+' ('+lLab+' / '+rLab+')'+t.col+(a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):t.axState[a.state])+(a.base?' ['+t.base+a.base+']':''),0])});
+  c.axes.forEach(a=>{const [name,lLab,rLab]=t.ax[a.id];out.push([name+' ('+lLab+' / '+rLab+')'+t.col+(a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):t.axState[a.state])+(a.base?' ['+t.base+a.base+']'+(a.id==='friction'?' '+t.priv:''):''),0])});
   out.push([t.same,1]);
   if(c.found.same.length)c.found.same.forEach(([id,b])=>{const ch=t.CH[id];out.push([t.R[id]+(ch?' '+t.overL+ch[0]+' '+t.tryL+ch[1]:'')+' ('+t.base+b+')',0])});
   else out.push([t.no.same,0]);
@@ -362,7 +363,7 @@ const lines=()=>{
   if(c.found.diff.length)c.found.diff.forEach(([id,b])=>out.push([t.R[id]+' ('+t.base+b+')',0]));
   else out.push([t.no.diff,0]);
   out.push([t.strH,1]);
-  if(c.stretch.length)c.stretch.forEach(([id,b])=>{const st=t.ST[id];out.push([st[0]+' '+t.protL+st[1]+' '+t.tryL+st[2]+' ('+t.base+b+')',0])});
+  if(c.stretch.length)c.stretch.forEach(([id,b])=>{const st=t.ST[id];out.push([st[0]+' '+t.protL+st[1]+' '+t.tryL+st[2]+' ('+t.base+b+')'+(id==='stress_load'?' '+t.priv:''),0])});
   else out.push([t.no.str,0]);
   out.push([t.ask,1],...c.ask.map((x,k)=>[(k+1)+'. '+x,0]));
   out.push([t.each,1],...T.map(k=>[t.test[k]+t.col+(c.say[k]||(c.A[k]?'-':t.take))+'.',0]));

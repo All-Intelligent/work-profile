@@ -49,6 +49,7 @@ Everything in `synthesis.html` beyond the test results was written for this app,
 - **Agreements, with an overuse trap, and contrasts:** each needs results from at least two tests. Those supported by the most tests come first, and any beyond two can be opened below.
 - **Stretch zones:** each needs at least two results, which can come from the same test. The one about seeking agreement is left out when the matching agreement is already shown.
 - Every point shows the results it is based on.
+- The "under tension" axis and the stretch zone on pressure use the anger and vulnerability facets. Both carry a reminder to think before sharing them, on screen and in the exports.
 
 Four statements are identical in the work profile and interpersonal style tests, so part of their agreement is automatic.
 
