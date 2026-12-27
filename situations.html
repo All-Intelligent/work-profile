@@ -62,7 +62,7 @@ section{margin-top:32px}section h3{margin-top:16px}section p{margin-top:6px}
   <section id="det"></section>
   <section id="plan"></section>
   <section id="lim"></section>
-  <div class="btns"><button id="again"></button></div>
+  <div class="btns"><button id="edit"></button><button id="again"></button></div>
 </div>
 </main>
 <script>
@@ -88,7 +88,7 @@ en:{
   triggerL:'Trigger to watch for: ',habitL:'Micro-habit: ',checkL:'Friday 1-minute check-in: ',
   checkQ:'Did I catch myself in this moment once this week? What happened when I tried the habit—or what stopped me?',
   rated:b=>'You rated yourself '+b+'/5 on: ',chose:'You chose: ',cost:'Trade-off: ',match:'Does this choice fit how you rated yourself? Only you can judge.',
-  pdf:'Export (PDF)',txt:'Copy as text',file:'Work situations reflection.pdf',again:'Start again',sure:'Erase this reflection and start again?',
+  pdf:'Export (PDF)',txt:'Copy as text',file:'Work situations reflection.pdf',again:'Start again',edit:'Change my answers',sure:'Erase this reflection and start again?',
   lim:'How to read this, and its limits',
   limits:[
     '<strong>In-house exercise:</strong> the situations, options, trade-offs and habits were written for this app. They come from no published test and have not been validated.',
@@ -114,7 +114,7 @@ en:{
      ctx:'A usually reliable teammate has been noticeably quiet all week. On Friday at 4:00 PM, they message you: "Sorry, I\'m completely swamped and won\'t finish my section before Monday." Their delay directly blocks your Monday 9:00 AM client presentation.',
      cue:'When someone else’s delay threatens your deadline or personal time.',
      opts:[
-       {t:'"No worries at all—send me what you have and I\'ll finish it over the weekend."',to:'Saves the deadline and feels kind, but breeds quiet resentment and hides chronic workload issues.',h:'Offer to co-work for 30 minutes instead of absorbing the entire task yourself.'},
+       {t:'"No worries at all—send me what you have and I\'ll finish it over the weekend."',to:'Saves the deadline and feels kind, but can breed quiet resentment over time and hide chronic workload issues.',h:'Offer to co-work for 30 minutes instead of absorbing the entire task yourself.'},
        {t:'"I hear you\'re swamped, but I need this for Monday at 9 AM. What can you drop to get it done?"',to:'Protects your boundaries and deliverables, but can land as cold if they are dealing with a personal crisis.',h:'Pair firmness with curiosity: "What’s the biggest blocker right now, and how can we clear it?"'},
        {t:'Call them immediately to ask if everything is okay personally before bringing up the deadline.',to:'Deepens human connection, but delays solving an urgent operational bottleneck.',h:'Check in for two minutes, then pivot clearly: "I\'m glad you told me—now let\'s figure out Monday together."'},
        {t:'Message your manager and the teammate together to ask if the Monday presentation should be pushed back.',to:'Protects the deliverable and keeps leadership informed, but can feel like throwing a peer under the bus.',h:'Give your teammate a 5-minute heads-up before looping in a manager.'}
@@ -147,7 +147,7 @@ fr:{
   triggerL:'Déclencheur à repérer : ',habitL:'Micro-habitude : ',checkL:'Point rapide du vendredi (1 min) : ',
   checkQ:'Est-ce que je me suis surpris dans ce moment cette semaine ? Que s\'est-il passé en essayant l\'habitude — ou qu\'est-ce qui m\'a retenu ?',
   rated:b=>'Vous vous êtes noté '+b+'/5 sur : ',chose:'Vous avez choisi : ',cost:'Compromis : ',match:'Ce choix correspond-il à votre auto-évaluation ? Vous seul pouvez en juger.',
-  pdf:'Exporter (PDF)',txt:'Copier le texte',file:'Situations de travail.pdf',again:'Recommencer',sure:'Effacer cette réflexion et recommencer ?',
+  pdf:'Exporter (PDF)',txt:'Copier le texte',file:'Situations de travail.pdf',again:'Recommencer',edit:'Modifier mes réponses',sure:'Effacer cette réflexion et recommencer ?',
   lim:'Comment lire cette réflexion, et ses limites',
   limits:[
     '<strong>Exercice maison :</strong> les situations, les options, les compromis et les habitudes ont été écrits pour cette appli. Ils ne viennent d\'aucun test publié et n\'ont pas été validés.',
@@ -173,7 +173,7 @@ fr:{
      ctx:'Un collègue d\'habitude fiable est très silencieux depuis le début de la semaine. Vendredi à 16 h, il vous écrit : « Désolé, je suis complètement débordé, je ne finirai pas ma partie avant lundi. » Son retard bloque directement votre présentation client de lundi à 9 h.',
      cue:'Quand le retard d\'un autre menace votre échéance ou votre temps personnel.',
      opts:[
-       {t:'« Pas de souci, envoie-moi ce que tu as et je le finirai ce week-end. »',to:'Sauve l\'échéance et semble gentil, mais nourrit un ressentiment silencieux et masque les soucis de charge.',h:'Proposer de travailler ensemble 30 minutes au lieu d\'absorber toute la tâche seul.'},
+       {t:'« Pas de souci, envoie-moi ce que tu as et je le finirai ce week-end. »',to:'Sauve l\'échéance et semble gentil, mais peut nourrir un ressentiment silencieux à la longue et masquer les soucis de charge.',h:'Proposer de travailler ensemble 30 minutes au lieu d\'absorber toute la tâche seul.'},
        {t:'« Je comprends que tu sois débordé, mais j\'en ai besoin lundi à 9 h. Qu\'est-ce que tu peux décaler pour le faire ? »',to:'Protège vos limites et le livrable, mais peut paraître froid si la personne traverse une crise personnelle.',h:'Associer fermeté et curiosité : « Quel est le plus gros blocage là tout de suite, et comment on le lève ? »'},
        {t:'L\'appeler tout de suite pour demander si tout va bien sur le plan personnel avant de parler du délai.',to:'Renforce le lien humain, mais retarde la résolution d\'un blocage opérationnel urgent.',h:'Prendre deux minutes pour écouter, puis pivoter clairement : « Merci de me l\'avoir dit — voyons maintenant comment gérer lundi ensemble. »'},
        {t:'Écrire ensemble à votre manager et au collègue pour demander s\'il faut décaler la présentation de lundi.',to:'Protège le livrable et informe la hiérarchie, mais peut être vécu comme une mise en cause publique.',h:'Prévenir votre collègue 5 minutes avant d\'inclure un manager dans la boucle.'}
@@ -198,7 +198,7 @@ let step=0,base=[0,0,0],pickIdx=[-1,-1,-1],done=false,sure=false;
 const calc=()=>X[L].S.map((s,k)=>({s,b:base[k],o:s.opts[pickIdx[k]]}));
 
 function draw(foc){
-  const t=X[L];document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';
+  const t=X[L];document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('home').href='./?lang='+L;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';
   $('test').hidden=done;$('res').hidden=!done;
   if(!done){
     const sIdx=Math.floor(step/2),isSit=step%2===1,s=t.S[sIdx];
@@ -236,13 +236,14 @@ function draw(foc){
   $('det').innerHTML=`<h2>${t.detH}</h2>`+c.map(r=>`<div class="oct"><h3>${r.s.skill}</h3><p class="soft">${t.rated(r.b)}${q(r.s.base)}</p><p><strong>${t.chose}</strong>${r.o.t}</p><p><strong>${t.cost}</strong>${r.o.to}</p><p><strong>${t.triggerL}</strong>${r.s.cue}</p><p><strong>${t.habitL}</strong>${r.o.h}</p><p class="soft">${t.match}</p></div>`).join('');
   $('plan').innerHTML=`<h2>${t.planH}</h2><p>${t.pickL}</p><p><strong>${t.checkL}</strong>${t.checkQ}</p>`;
   $('lim').innerHTML=`<h2>${t.lim}</h2><ul style="margin-top:12px">`+t.limits.map(x=>`<li>${x}</li>`).join('')+'</ul>';
-  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('again').textContent=t.again;sure=false;$('msg').textContent='';
+  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('again').textContent=t.again;$('edit').textContent=t.edit;sure=false;$('msg').textContent='';
   if(foc){scrollTo(0,0);$('head').focus({preventScroll:true})}
 }
 
 $('next').onclick=()=>{if(step===5)done=true;else step++;draw(true)};
 $('prev').onclick=()=>{step=Math.max(0,step-1);draw(true)};
 $('lang').onclick=()=>{L=L==='en'?'fr':'en';draw(false)};
+$('edit').onclick=()=>{done=false;step=0;draw(true);scrollTo(0,0)};
 $('again').onclick=()=>{if(!sure){sure=true;$('again').textContent=X[L].sure;return}step=0;base=[0,0,0];pickIdx=[-1,-1,-1];done=false;draw(true);scrollTo(0,0)};
 addEventListener('keydown',e=>{if(done||step%2||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-5]$/.test(e.key)){base[step/2]=+e.key;step++;draw(true)}else if(e.target.id==='rng'){if(e.key==='Enter')$('next').click();else if(e.key===' '){e.preventDefault();e.target.click()}}});
 
@@ -257,7 +258,7 @@ let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script')
 $('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
   for(const [s,k] of lines()){
     const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);
-    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/—/g,'-'),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' ').replace(/—/g,'-'),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
   const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.no}};
 draw(false);
 }

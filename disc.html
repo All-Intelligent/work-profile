@@ -97,7 +97,7 @@ function calc(){const t=X[L],r=[...ORD].map(k=>[k,ans.filter((_,j)=>ORD[j%4]===k
   const n=flat?0:r.filter(x=>r[0][1]-x[1]<=1).length,top=n===1||n===2?r.slice(0,n):[],pts=top.map(x=>t.S[x[0]][1]);
   return{r,top,pts,head:!n?t.flat:n>2?t.mid:n===2?t.two(nm(top)):t.one(nm(top))}}
 function draw(foc){
-  const t=X[L];document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';
+  const t=X[L];document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('home').href='./?lang='+L;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';
   $('test').hidden=done;$('res').hidden=!done;
   if(!done){
     $('intro').hidden=i>0||one;$('intro').innerHTML=t.intro.map(x=>'<p style="margin-top:12px">'+x+'</p>').join('');$('bar').firstChild.style.width=ans.filter(Boolean).length/N*100+'%';$('n').textContent=t.n(i+1,N)+(PUBFR.has(i+1)?'':t.mine);$('item').textContent=t.T[i];
@@ -133,7 +133,7 @@ $('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(
 let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));
 $('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
   for(const [s,k] of lines()){
-    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe'),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' '),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
   const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.no}};
 draw();
 }
