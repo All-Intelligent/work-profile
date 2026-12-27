@@ -1,8 +1,8 @@
 /* Work profile: installable, offline, updates itself.
    VERSION is set by set-version.sh before each commit. */
-const VERSION = 'c7925b3da603';
+const VERSION = '898d1532ed31';
 const CACHE = 'workprofile-' + VERSION;
-const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'synthesis.html', 'store.js', 'manifest.webmanifest', 'jspdf.umd.min.js',
+const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'decision.html', 'synthesis.html', 'store.js', 'manifest.webmanifest', 'jspdf.umd.min.js',
   'icon-wolf-192.png', 'icon-wolf-512.png', 'icon-wolf-maskable-512.png'];
 
 self.addEventListener('install', e => {
