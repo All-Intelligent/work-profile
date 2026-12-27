@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-wolf-black-192.png">
-<link rel="apple-touch-icon" href="icon-wolf-black-192.png">
+<link rel="icon" href="icon-wolf-color-192.png">
+<link rel="apple-touch-icon" href="icon-wolf-color-192.png">
 <meta name="theme-color" content="#0a0f1c">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
@@ -20,6 +20,7 @@ h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 12px}h2{font-size:
 .pilot{display:inline-block;margin-top:14px;border:1.5px solid #5fd6e8;color:#9be9f5;border-radius:4px;padding:4px 10px;font-weight:600}
 .t{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin:clamp(24px,4vw,44px) 0}
 article{background:#121a2b;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px}
+article a.dn{background:transparent;color:#9be9f5;box-shadow:inset 0 0 0 1.5px #5fd6e8}
 article a{margin-top:auto;align-self:start;background:#5fd6e8;color:#050812;font-weight:700;text-decoration:none;border-radius:4px;padding:11px 18px;min-height:46px}
 .s{color:#b7c3cf}button{font:inherit;font-weight:600;min-height:46px;color:inherit;background:transparent;border:1.5px solid #b7c3cf;border-radius:4px;padding:8px 18px;cursor:pointer;margin-top:12px}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden],html[lang=en] .fr,html[lang=fr] .en{display:none!important}.top{display:flex;justify-content:flex-end;margin-bottom:8px}.top button{margin:0}#go a{display:inline-block}
@@ -30,10 +31,10 @@ footer{display:grid;gap:12px;color:#b7c3cf;font-size:16px}
 <body>
 <main>
 <div class="top"><button id="lang"></button></div>
-<header><img src="icon-wolf-black-512.png" width="512" height="512" alt="All Intelligent">
+<header><img src="icon-wolf-color-512.png" width="512" height="512" alt="All Intelligent">
 <div><h1><span class="en">Work profile</span><span class="fr">Profil au travail</span></h1><p class="en">Short tests to think and talk about how you work.</p><p class="fr">Des tests courts pour réfléchir et échanger sur votre façon de travailler.</p><p class="pilot"><span class="en">Pilot version</span><span class="fr">Version pilote</span></p></div></header>
 <section class="t">
-<article id="syn" style="grid-column:1/-1"><h2><span class="en">Combined synthesis</span><span class="fr">Synthèse des tests</span></h2><p class="en">Compares the five tests. Take at least two to see where your answers agree or contrast.</p><p class="fr">Compare les cinq tests. Passez-en au moins deux pour voir où vos réponses se rejoignent ou contrastent.</p><p><strong><span id="cnt"></span> <span class="en">tests taken</span><span class="fr">tests passés</span></strong></p><p id="go" hidden><a class="en" href="synthesis.html?lang=en">See the synthesis</a><a class="fr" href="synthesis.html?lang=fr">Voir la synthèse</a></p><div><button id="era" hidden style="margin:0"><span class="en">Erase all results</span><span class="fr">Effacer tous les résultats</span></button></div></article>
+<article id="syn" style="grid-column:1/-1"><h2><span class="en">Combined synthesis</span><span class="fr">Synthèse des tests</span></h2><p class="en">Compares the five tests. Take at least two to see where your answers agree or contrast.</p><p class="fr">Compare les cinq tests. Passez-en au moins deux pour voir où vos réponses se rejoignent ou contrastent.</p><p><strong><span id="cnt"></span> <span class="en">scores ready for the synthesis</span><span class="fr">scores disponibles pour la synthèse</span></strong></p><p id="lost" class="s" hidden><span class="en">Completed tests stay marked, but their scores were erased when the tab closed or the test was restarted. Take them again to include them.</span><span class="fr">Les tests terminés restent marqués, mais leurs scores ont été effacés à la fermeture de l'onglet ou au redémarrage du test. Refaites-les pour les inclure.</span></p><p id="go" hidden><a class="en" href="synthesis.html?lang=en">See the synthesis</a><a class="fr" href="synthesis.html?lang=fr">Voir la synthèse</a></p><div><button id="era" hidden style="margin:0"><span class="en">Reset</span><span class="fr">Réinitialiser</span></button></div></article>
 <article class="en"><h2>Detailed work profile</h2><p>104 short statements from a published, public-domain questionnaire (IPIP-NEO-120), with a detailed report on 26 facets.</p><p class="s">This shortened version has not been validated.</p><a href="detailed.html">Start</a></article>
 <article class="fr" lang="fr"><h2>Profil au travail</h2><p>104 phrases courtes tirées d'un questionnaire publié du domaine public (IPIP-NEO-120), dans une traduction publiée, avec un rapport détaillé sur 26 facettes.</p><p class="s">Ni cette version raccourcie ni la traduction ne sont validées.</p><a href="profil.html">Commencer</a></article>
 <article class="en"><h2>Management styles</h2><p>30 statements, three styles: authoritarian, participative, delegative. Leadership Style Survey by Donald Clark. About four minutes.</p><p class="s">A training tool, not validated.</p><a href="management.html?lang=en">Start</a></article>
@@ -48,8 +49,8 @@ footer{display:grid;gap:12px;color:#b7c3cf;font-size:16px}
 <article class="fr" lang="fr"><h2>Sous pression : situations de travail</h2><p>Trois situations de travail tendues. Évaluez-vous d'abord, puis choisissez ce que vous feriez vraiment. Environ trois minutes.</p><p class="s">Exercice de réflexion écrit pour cette appli. Sans score, ni publié, ni validé, et hors synthèse.</p><a href="situations.html?lang=fr">Commencer</a></article>
 </section>
 <footer>
-<p class="en"><strong>Your answers stay on your device.</strong> The app has no account, no tracking and no database. Closing a test erases its answers. Scores stay in the open tab for the combined synthesis, until you close it or erase them. Do not use the results to hire, assess or promote anyone.</p>
-<p class="fr"><strong>Vos réponses restent sur votre appareil.</strong> Pas de compte, pas de suivi, pas de base de données. Fermer un test efface ses réponses. Les scores restent dans l'onglet ouvert pour la synthèse, jusqu'à ce que vous le fermiez ou les effaciez. Ne pas utiliser les résultats pour recruter, évaluer ou promouvoir.</p>
+<p class="en"><strong>Your answers stay on your device.</strong> The app has no account, no tracking and no database. Closing a test erases its answers. Scores stay in the open tab for the combined synthesis, until you close it. The list of completed tests, without scores, stays on this device until you press "Reset", which erases both. Do not use the results to hire, assess or promote anyone.</p>
+<p class="fr"><strong>Vos réponses restent sur votre appareil.</strong> Pas de compte, pas de suivi, pas de base de données. Fermer un test efface ses réponses. Les scores restent dans l'onglet ouvert pour la synthèse, jusqu'à sa fermeture. La liste des tests terminés, sans les scores, reste sur cet appareil jusqu'à ce que vous touchiez « Réinitialiser », qui efface les deux. Ne pas utiliser les résultats pour recruter, évaluer ou promouvoir.</p>
 <p id="how"><span class="en">To install it: open your browser's menu, then "Add to Home Screen" or "Install app".</span><span class="fr">Pour l'installer : menu du navigateur, puis « Ajouter à l'écran d'accueil ».</span></p>
 <div><button id="ins" hidden><span class="en">Install the app</span><span class="fr">Installer l'appli</span></button></div>
 </footer>
@@ -59,7 +60,10 @@ footer{display:grid;gap:12px;color:#b7c3cf;font-size:16px}
 {const H=document.documentElement,b=document.getElementById('lang'),set=l=>{H.lang=l;document.title=l==='fr'?'Profil au travail':'Work profile';b.textContent=l==='fr'?'English':'Français';b.lang=l==='fr'?'en':'fr'};
 set(/^fr/i.test(new URLSearchParams(location.search).get('lang')||navigator.language)?'fr':'en');
 b.onclick=()=>{const l=H.lang==='fr'?'en':'fr';set(l);try{history.replaceState(null,'','./?lang='+l)}catch{}}}
-{const $=i=>document.getElementById(i),show=()=>{const n=WP.count();$('cnt').textContent=n+' / 5';$('go').hidden=n<2;$('era').hidden=!n};show();addEventListener('pageshow',show);$('era').onclick=()=>{WP.clear();show()}}
+{const $=i=>document.getElementById(i),T={detailed:'detailed',profil:'detailed',circle:'circle',management:'management',disc:'disc',decision:'decision'},
+show=()=>{const n=WP.count(),D=WP.done();
+document.querySelectorAll('article:not(#syn) a').forEach(a=>{const k=T[a.getAttribute('href').split('.')[0]];if(!k)return;const fr=!!a.closest('.fr'),d=D.includes('wp_'+k);a.classList.toggle('dn',d);a.textContent=d?(fr?'✓ Terminé':'✓ Completed'):(fr?'Commencer':'Start');if(d)a.setAttribute('aria-label',fr?'Terminé, refaire le test':'Completed, take the test again');else a.removeAttribute('aria-label')});
+$('lost').hidden=D.length<=n;$('cnt').textContent=n+' / 5';$('go').hidden=n<2;$('era').hidden=!D.length};show();addEventListener('pageshow',show);addEventListener('storage',show);$('era').onclick=()=>{WP.clear();show()}}
 {const b=document.getElementById('ins'),h=document.getElementById('how');let ev;
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)h.hidden=true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});

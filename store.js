@@ -1,11 +1,14 @@
 /* Keeps computed scores (never the answers) in this browser tab, for the combined synthesis. Nothing is sent.
-   sessionStorage is emptied when the tab or the app is closed; "Erase" empties it at once. */
+   sessionStorage is emptied when the tab or the app is closed.
+   The list of completed tests, without any score, is kept in localStorage until "Reset", which empties both. */
 const WP = (() => {
   const K = ['wp_detailed', 'wp_circle', 'wp_management', 'wp_disc', 'wp_decision'];
   const get = k => { try { const x = JSON.parse(sessionStorage.getItem(k)); return x && x.v === 1 ? x : null; } catch { return null; } };
   const drop = k => { try { sessionStorage.removeItem(k); } catch {} };
   const load = () => ({ detailed: get(K[0]), circle: get(K[1]), management: get(K[2]), disc: get(K[3]), decision: get(K[4]) });
   const count = () => Object.values(load()).filter(Boolean).length;
+  const DONE = 'wp_done';
+  const done = () => { let a = []; try { const x = JSON.parse(localStorage.getItem(DONE)); if (x && x.v === 1 && Array.isArray(x.done)) a = x.done; } catch {} return K.filter(k => a.includes(k) || get(k)); };
   /* Speed check: average time to the first answer of each statement. Times stay in memory; only yes or no is saved */
   const FAST = { en: 'You answered quickly: under 1.5 seconds per statement on average. If you did not read everything, take this result with care, or start again.', fr: 'Vous avez répondu vite : moins de 1,5 seconde par phrase en moyenne. Si vous n\'avez pas tout lu, prenez ce résultat avec prudence, ou recommencez.' };
   const timer = () => {
@@ -18,8 +21,12 @@ const WP = (() => {
     };
   };
   return {
-    timer, FAST, load, count, drop, clear: () => K.forEach(drop),
-    save: (k, x) => { try { sessionStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch {} },
+    timer, FAST, load, count, drop, done,
+    clear: () => { K.forEach(drop); try { localStorage.removeItem(DONE); } catch {} },
+    save: (k, x) => {
+      try { sessionStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch {}
+      try { localStorage.setItem(DONE, JSON.stringify({ v: 1, done: [...new Set([...done(), k])] })); } catch {}
+    },
     /* adds the link to the synthesis under a result, once two tests are done */
     link: (box, lang) => {
       let a = box.querySelector('.syn');

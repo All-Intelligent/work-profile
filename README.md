@@ -17,7 +17,7 @@ Tests in English and French, for reflection and team discussion, in an installab
 
 ## Privacy
 
-Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores stay in the open tab (`sessionStorage`, see `store.js`) for the combined synthesis, until the tab is closed or they are erased. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
+Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores stay in the open tab (`sessionStorage`, see `store.js`) for the combined synthesis, until the tab is closed or "Reset" is pressed. The list of completed tests, without any score, stays on the device (`localStorage`) until "Reset" is pressed. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
 
 ## Sources
 
