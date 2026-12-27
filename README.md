@@ -17,7 +17,7 @@ Tests in English and French, for reflection and team discussion, in an installab
 
 ## Privacy
 
-Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores stay in the open tab (`sessionStorage`, see `store.js`) for the combined synthesis, until the tab is closed or "Reset" is pressed. The list of completed tests, without any score, stays on the device (`localStorage`) until "Reset" is pressed. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
+Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores and the list of completed tests stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
 
 ## Sources
 
@@ -43,7 +43,7 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 
 ## Speed check
 
-The five tests show a note when the average time to the first answer is under 1.5 seconds per statement, a limit suggested for short statements in the [SIOP white paper on insufficient effort responding](https://www.siop.org/wp-content/uploads/2025/07/Insufficient-Effort-Responding-to-Psychological-Assessments.pdf). A pause counts as 10 seconds at most, which is our own rule. The note never blocks a result. Times stay in memory; only whether the note applies is kept in the tab, for the synthesis.
+The five tests show a note when the average time to the first answer is under 1.5 seconds per statement, a limit suggested for short statements in the [SIOP white paper on insufficient effort responding](https://www.siop.org/wp-content/uploads/2025/07/Insufficient-Effort-Responding-to-Psychological-Assessments.pdf). A pause counts as 10 seconds at most, which is our own rule. The note never blocks a result. Times stay in memory; only whether the note applies is kept with the scores, for the synthesis.
 
 ## Combined synthesis
 

@@ -1,12 +1,13 @@
-/* Keeps computed scores (never the answers) in this browser tab, for the combined synthesis. Nothing is sent.
-   sessionStorage is emptied when the tab or the app is closed.
-   The list of completed tests, without any score, is kept in localStorage until "Reset", which empties both. */
+/* Keeps computed scores (never the answers) and the list of completed tests on this device, for the combined synthesis.
+   Nothing is sent. Both stay in localStorage until "Reset". */
 const WP = (() => {
   const K = ['wp_detailed', 'wp_circle', 'wp_management', 'wp_disc', 'wp_decision'];
-  const get = k => { try { const x = JSON.parse(sessionStorage.getItem(k)); return x && x.v === 1 ? x : null; } catch { return null; } };
-  const drop = k => { try { sessionStorage.removeItem(k); } catch {} };
+  const get = k => { try { const x = JSON.parse(localStorage.getItem(k)); return x && x.v === 1 ? x : null; } catch { return null; } };
+  const drop = k => { try { localStorage.removeItem(k); } catch {} };
   const load = () => ({ detailed: get(K[0]), circle: get(K[1]), management: get(K[2]), disc: get(K[3]), decision: get(K[4]) });
   const count = () => Object.values(load()).filter(Boolean).length;
+  /* scores saved by the previous version, in the tab only */
+  try { K.forEach(k => { const x = sessionStorage.getItem(k); if (x && !localStorage.getItem(k)) localStorage.setItem(k, x); sessionStorage.removeItem(k); }); } catch {}
   const DONE = 'wp_done';
   const done = () => { let a = []; try { const x = JSON.parse(localStorage.getItem(DONE)); if (x && x.v === 1 && Array.isArray(x.done)) a = x.done; } catch {} return K.filter(k => a.includes(k) || get(k)); };
   /* Speed check: average time to the first answer of each statement. Times stay in memory; only yes or no is saved */
@@ -24,7 +25,7 @@ const WP = (() => {
     timer, FAST, load, count, drop, done,
     clear: () => { K.forEach(drop); try { localStorage.removeItem(DONE); } catch {} },
     save: (k, x) => {
-      try { sessionStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch {}
+      try { localStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch {}
       try { localStorage.setItem(DONE, JSON.stringify({ v: 1, done: [...new Set([...done(), k])] })); } catch {}
     },
     /* adds the link to the synthesis under a result, once two tests are done */
