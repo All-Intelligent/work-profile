@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Combined synthesis</title>
-<meta name="description" content="Combined synthesis of the tests taken in this tab, in English and French. The rules were written for this app and have not been tested.">
+<meta name="description" content="Combined synthesis of the tests taken in this tab, in English and French. The rules, axes and suggestions were written for this app and have not been tested.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -27,24 +27,19 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
 
 main{max-width:760px;margin-inline:auto;padding:22px 16px 48px}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(23px,3.4vw,30px)}h3{font-size:19px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.top a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
-#bar{height:10px;background:var(--panel);margin:18px 0}#bar b{display:block;height:100%;width:0;background:var(--red)}
-#sit{min-height:2.4em;margin-top:6px}#opts{display:grid;gap:10px;margin:14px 0 18px}#opts button{text-align:left;padding:12px 16px;min-height:56px}#opts button:hover{background:var(--panel)}#opts .on{background:var(--ink);color:var(--bg)}
-.nav,.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-#brief{margin-top:18px;padding:18px;background:var(--panel);border-left:6px solid var(--red)}#brief h2{font-size:18px}#brief .big{font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:700;margin-top:8px}#brief p+p{margin-top:10px}
-.row{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:12px}.row i{height:16px;background:var(--panel)}.row b{display:block;height:100%;background:var(--ink)}.row.top1 b{background:var(--red)}.row strong:last-child{text-align:right}
-section{margin-top:34px}section h3{margin-top:18px}section p{margin-top:6px}#yours{padding-left:1.2em}#yours li{margin-top:12px}
-#opts.sl{border:0;gap:6px}#rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
-#rng::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:var(--line)}#rng::-moz-range-track{height:18px;border-radius:9px;background:var(--line)}
-#rng::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}#rng::-moz-range-thumb{box-sizing:border-box;width:40px;height:40px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
-.wait #rng::-webkit-slider-thumb{opacity:0}.wait #rng::-moz-range-thumb{opacity:0}.tk span{cursor:pointer}.wait #lab{font-weight:400;font-size:16px;color:var(--soft)}#lab{min-height:1.6em}
-.tk{display:flex;justify-content:space-between}.tk span{width:40px;text-align:center;font-weight:600}.en{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}#lab{font-size:20px;font-weight:700;text-align:center;margin:8px auto 0}
-
-#item{min-height:5.4em;font-size:clamp(20px,3vw,26px);line-height:1.25;margin-top:6px}.nav{justify-content:space-between}#circ{width:100%;max-width:520px;height:auto;display:block;margin:20px auto 0}#circ text{font-size:13px;font-weight:600;fill:var(--ink)}#circ .ax{font-weight:400;fill:var(--soft)}
-#brief ul{margin:12px 0 0;padding-left:1.1em}.oct{padding:14px 0;border-top:1px solid var(--line)}.oct .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.oct .hd span{text-align:right;font-weight:600}
-.tr{position:relative;height:20px;background:var(--panel);margin:10px 0 2px}.tr *{position:absolute;top:0;bottom:0}.tr .av{background:var(--line)}.tr .me{width:6px;margin-left:-3px;background:var(--red);top:-5px;bottom:-5px}
-#yours{list-style:none;padding:0;border-top:1px solid var(--line)}#yours button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:8px 4px}#yours li{margin:0}#yours strong{flex:none;width:40%;text-align:right}#yours button:hover{background:var(--panel)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+section{margin-top:34px}section h3{margin-top:14px}section p{margin-top:6px}
+.oct{padding:16px 0;border-top:1px solid var(--line)}.oct .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.oct .hd span{text-align:right;font-weight:600;font-size:14px}
+.axis{padding:14px 0;border-top:1px solid var(--line)}
+.axis .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.ax-ends .on{color:var(--ink);font-weight:700}.ax-ends span+span{text-align:right}.ax-ends{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);margin-top:6px}
+.ax-tr{position:relative;height:18px;background:var(--panel);border-radius:9px;margin:8px 0 4px}
+.ax-mid{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.ax-dot{position:absolute;top:-3px;width:12px;height:24px;margin-left:-6px;border-radius:4px;background:var(--ink)}
+.ax-split{position:absolute;top:0;bottom:0;left:22%;right:22%;border:2px solid var(--ink);border-radius:9px;background:transparent}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border:1.5px solid var(--ink);border-radius:4px}
+.pill.none{border-color:var(--line);color:var(--soft);font-weight:600}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
-.row{grid-template-columns:minmax(0,148px) minmax(0,1fr) 56px}.row i{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -60,80 +55,329 @@ section{margin-top:34px}section h3{margin-top:18px}section p{margin-top:6px}#you
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const FN={"en": {"N2": "Anger", "N4": "Self-consciousness", "N6": "Vulnerability", "E1": "Friendliness", "E2": "Gregariousness", "E3": "Assertiveness", "E4": "Activity level", "E5": "Excitement-seeking", "E6": "Cheerfulness", "O1": "Imagination", "O2": "Artistic interests", "O3": "Emotionality", "O4": "Adventurousness", "O5": "Intellect", "A1": "Trust", "A2": "Morality", "A3": "Altruism", "A4": "Cooperation", "A5": "Modesty", "A6": "Sympathy", "C1": "Self-efficacy", "C2": "Orderliness", "C3": "Dutifulness", "C4": "Achievement-striving", "C5": "Self-discipline", "C6": "Cautiousness"}, "fr": {"N2": "Colère", "N4": "Timidité", "N6": "Vulnérabilité", "E1": "Sympathie", "E2": "Sociabilité", "E3": "Assertivité", "E4": "Activité", "E5": "Recherche de sensations", "E6": "Enthousiasme", "O1": "Imagination", "O2": "Intérêt pour l'art", "O3": "Émotivité", "O4": "Goût de l'aventure", "O5": "Intellect", "A1": "Confiance", "A2": "Moralité", "A3": "Altruisme", "A4": "Coopération", "A5": "Modestie", "A6": "Compassion", "C1": "Auto-efficacité", "C2": "Ordre", "C3": "Sens du devoir", "C4": "Recherche de succès", "C5": "Auto-discipline", "C6": "Prudence"}};
-/* A rule applies when every group has at least one signal and the signals come from at least two tests.
-   Signals: f = work profile facet (1 higher, -1 lower than the sample), c = circle, m = management style, d = DISC type,
-   dec = decision-making style */
+
+/* 4 workplace positioning axes: [id, leftSignals, rightSignals]
+   Signals: f = work profile facet (1 higher, -1 lower), c = circle, m = management style, d = DISC type, dec = decision-making style */
+const AXES=[
+  ['direction',[['f','E3',1],['c','dom',1],['m','A'],['d','D']],[['f','E3',-1],['c','dom',-1],['m','D']]],
+  ['connection',[['f','A4',-1],['f','E1',-1],['c','war',-1],['c','BC']],[['f','E1',1],['f','A4',1],['c','war',1],['m','P'],['d','S']]],
+  ['pace',[['f','C6',-1],['dec','S']],[['f','C2',1],['f','C6',1],['dec','R'],['d','C']]],
+  ['friction',[['f','N2',1],['f','N6',1],['f','A1',-1],['dec','A']],[['f','N2',-1],['f','N6',-1],['f','A1',1],['f','C1',1]]]
+];
+
+/* Cross-test rules: every group needs >=1 signal, and signals must come from >=2 distinct tests */
 const RULES={
- lead:['same',[['f','E3',1]],[['c','dom',1],['m','A'],['d','D']]],
- people:['same',[['f','E1',1],['f','A3',1]],[['c','war',1],['m','P'],['d','S']]],
- structure:['same',[['f','C2',1],['f','C6',1]],[['d','C'],['dec','R']]],
- quick_action:['same',[['f','C6',-1]],[['dec','S']]],
- calm_space:['same',[['f','E2',-1],['f','E3',-1]],[['c','dom',-1],['m','D']]],
- del_detail:['diff',[['m','D']],[['f','C2',1],['f','C6',1],['d','C']]],
- auth_warm:['diff',[['m','A']],[['c','war',1],['f','E1',1],['f','A4',1]]],
- part_direct:['diff',[['m','P']],[['c','BC'],['f','A4',-1]]],
- assert_quiet:['diff',[['f','E3',1]],[['c','dom',-1],['f','E2',-1]]],
- careful_delay:['diff',[['dec','R']],[['dec','A'],['f','C5',-1]]]};
+  lead:['same',[['f','E3',1]],[['c','dom',1],['m','A'],['d','D']]],
+  people:['same',[['f','E1',1],['f','A3',1]],[['c','war',1],['m','P'],['d','S']]],
+  structure:['same',[['f','C2',1],['f','C6',1]],[['d','C'],['dec','R']]],
+  quick_action:['same',[['f','C6',-1]],[['dec','S']]],
+  calm_space:['same',[['f','E2',-1],['f','E3',-1]],[['c','dom',-1],['m','D']]],
+  consensus:['same',[['dec','D']],[['m','P'],['f','A4',1]]],
+  calm_fast:['same',[['f','N6',-1]],[['dec','S']]],
+  del_detail:['diff',[['m','D']],[['f','C2',1],['f','C6',1],['d','C']]],
+  auth_warm:['diff',[['m','A']],[['c','war',1],['f','E1',1],['f','A4',1]]],
+  part_direct:['diff',[['m','P']],[['c','BC'],['f','A4',-1]]],
+  assert_quiet:['diff',[['f','E3',1]],[['c','dom',-1],['f','E2',-1]]],
+  careful_delay:['diff',[['dec','R']],[['dec','A'],['f','C5',-1]]],
+  intuition_facts:['diff',[['dec','I']],[['f','C6',1]]]
+};
+
+/* Stretch zones: require >=2 matching signals so a single isolated score never overreaches */
+const STRETCH={
+  delay_friction:[['dec','A'],['f','C5',-1]],
+  stress_load:[['f','N6',1],['f','N2',1]],
+  holding_back:[['f','E3',-1],['f','N4',1],['c','dom',-1]],
+  consensus_pull:[['dec','D'],['m','P'],['f','A4',1]]
+};
+
 const X={
-en:{other:'Français',home:'Home',h:'Combined synthesis',intro:'This page compares the tests you have taken in this tab. It is a starting point for thinking and talking, not a measurement.',
- few:'Take at least two tests to see a synthesis.',ex:s=>'Left out, because the answers were identical or did not pass the check: '+s+'.',
- test:{detailed:'Work profile',circle:'Interpersonal style',management:'Management styles',disc:'DISC',decision:'Decision-making style'},url:{detailed:'detailed.html',circle:'circle.html?lang=en',management:'management.html?lang=en',disc:'disc.html?lang=en',decision:'decision.html?lang=en'},
- each:'What each test said',take:'Not taken yet',go:'Take it',same:'Where your answers agree',diff:'Contrasts worth thinking about',ask:'Questions to discuss with your team',
- no:{same:'No clear agreement between your tests. That is common and not a problem.',diff:'No clear contrast between your tests.'},base:'Based on: ',
- up:'higher',down:'lower',avg:'close to the sample average on every facet',none:'no style stands out',then:', then ',and:' and ',far:'Furthest from the average: ',
- dom:'dominance',war:'warmth',C:{PA:'visible and assertive',BC:'direct and challenging',DE:'detached and factual',FG:'reserved and private',HI:'quiet and modest',JK:'easy-going and considerate',LM:'warm and caring',NO:'sociable and outgoing'},M:{A:'authoritarian',P:'participative',D:'delegative'},D:{D:'dominance',I:'influence',S:'steadiness',C:'conscientiousness'},E:{R:'rational',I:'intuitive',D:'dependent',A:'avoidant',S:'spontaneous'},
- R:{lead:'Across tests, you describe yourself as comfortable taking the lead and setting direction.',people:'Your answers point towards warmth, involving others and valuing cooperation.',structure:'You describe a preference for order, care and attention to detail.',calm_space:'Across tests, you lean towards leaving space for others rather than being at the centre.',
-  del_detail:'You lean towards delegating, and you also value order or caution. How do you balance giving autonomy with checking details?',auth_warm:'You report a directive management style alongside a warm or cooperative way of relating. How do these two sides show up with your team?',part_direct:'You favour involving people in decisions, and you are also ready to confront. Do people know that disagreement is welcome?',assert_quiet:'You report taking charge easily, and also preferring quieter or less visible settings. In which settings do you lead most comfortably?',
-  quick_action:'Your answers point towards deciding and acting quickly.',careful_delay:'You describe weighing decisions carefully, and also some difficulty getting started. When does careful thinking help you, and when does it become a delay?',careful_delay_a:'You describe weighing decisions carefully, and also some difficulty getting started or deciding in time. When does careful thinking help you, and when does it become a delay?'},
- P:{lead:'When you step in to lead, what helps teammates feel heard rather than steered?',people:'How do you handle a disagreement when keeping harmony and making a tough call collide?',structure:'What level of detail do you need before you feel comfortable moving forward on a shared task?',del_detail:'When you delegate a task, how do you prefer to agree on checkpoints without micromanaging?'},
- Q:['How do you prefer teammates to bring you a problem: early, to think together, or with a proposed solution?','What kind of feedback is easiest for you to act on: direct and brief, or with context and examples?','Under a tight deadline, what kind of support from your team helps you most?'],
- pdf:'Export (PDF)',txt:'Copy as text',era:'Erase all results',sure:'Erase the results of all tests?',file:'Combined synthesis.pdf',lim:'How to read this, and its limits',
- limits:['The rules and sentences on this page were written for this app. They come from no published source and have not been tested.','The tests overlap. Four statements are identical in the work profile and interpersonal style tests, so part of their agreement is automatic. Agreement shows that you answered in a similar way, not that the result is true.','The management and DISC tests are not validated. The tests also use different comparison groups, or none.','"Higher" and "lower" mean compared with the American groups used by the work profile and interpersonal style tests.','Your scores stay in this tab. Closing it or pressing "Erase all results" removes them. On a shared device, erase them yourself.','For reflection and discussion only. Do not use it to hire, assess or promote anyone.'],
- ok:'Exported.',bad:'The export did not work here. Copy the text instead.',copied:'Text copied.',nocopy:'The browser refused the copy.',col:': ',sep:'; '},
-fr:{other:'English',home:'Accueil',h:'Synthèse des tests',intro:'Cette page compare les tests que vous avez passés dans cet onglet. C\'est un point de départ pour réfléchir et échanger, pas une mesure.',
- few:'Passez au moins deux tests pour voir une synthèse.',ex:s=>'Laissé de côté, car les réponses étaient identiques ou n\'ont pas passé la vérification : '+s+'.',
- test:{detailed:'Profil au travail',circle:'Style relationnel',management:'Styles de management',disc:'DISC',decision:'Style de décision'},url:{detailed:'profil.html',circle:'circle.html?lang=fr',management:'management.html?lang=fr',disc:'disc.html?lang=fr',decision:'decision.html?lang=fr'},
- each:'Ce que dit chaque test',take:'Pas encore passé',go:'Le passer',same:'Là où vos réponses se rejoignent',diff:'Des contrastes à explorer',ask:'Questions pour échanger avec l\'équipe',
- no:{same:'Pas de point commun net entre vos tests. C\'est courant et sans gravité.',diff:'Pas de contraste net entre vos tests.'},base:'D\'après : ',
- up:'plus haut',down:'plus bas',avg:'proche de la moyenne sur toutes les facettes',none:'aucun style ne se détache',then:', puis ',and:' et ',far:'Le plus loin de la moyenne : ',
- dom:'dominance',war:'chaleur',C:{PA:'visible et affirmé',BC:'direct et critique',DE:'détaché et factuel',FG:'réservé et discret',HI:'calme et modeste',JK:'conciliant et attentionné',LM:'chaleureux et bienveillant',NO:'sociable et ouvert'},M:{A:'autoritaire',P:'participatif',D:'délégatif'},D:{D:'dominance',I:'influence',S:'stabilité',C:'conformité'},E:{R:'rationnel',I:'intuitif',D:'dépendant',A:'évitant',S:'spontané'},
- R:{lead:'D\'un test à l\'autre, vous vous décrivez comme à l\'aise pour prendre les devants et fixer le cap.',people:'Vos réponses vont vers la chaleur, l\'implication des autres et la coopération.',structure:'Vous décrivez une préférence pour l\'ordre, le soin et l\'attention aux détails.',calm_space:'D\'un test à l\'autre, vous tendez à laisser de la place aux autres plutôt qu\'à être au centre.',
-  del_detail:'Vous tendez à déléguer, et vous valorisez aussi l\'ordre ou la prudence. Comment équilibrez-vous autonomie et suivi des détails ?',auth_warm:'Vous indiquez un management directif et, en parallèle, une relation aux autres chaleureuse ou coopérative. Comment ces deux côtés se voient-ils dans votre équipe ?',part_direct:'Vous aimez associer les autres aux décisions, et vous acceptez aussi l\'affrontement. Les autres savent-ils que le désaccord est bienvenu ?',assert_quiet:'Vous indiquez prendre facilement les choses en main, et préférer aussi le calme ou la discrétion. Dans quels contextes dirigez-vous avec le plus d\'aisance ?',
-  quick_action:'Vos réponses vont vers des décisions et des actions rapides.',careful_delay:'Vous dites peser vos décisions avec soin, et aussi avoir parfois du mal à vous lancer. Quand la réflexion vous aide-t-elle, et quand devient-elle un retard ?',careful_delay_a:'Vous dites peser vos décisions avec soin, et aussi avoir parfois du mal à vous lancer ou à décider à temps. Quand la réflexion vous aide-t-elle, et quand devient-elle un retard ?'},
- P:{lead:'Quand vous prenez les devants, qu\'est-ce qui aide vos collègues à se sentir écoutés plutôt que dirigés ?',people:'Comment gérez-vous un désaccord quand préserver l\'harmonie et trancher une décision difficile s\'opposent ?',structure:'De quel niveau de détail avez-vous besoin pour avancer sereinement sur une tâche commune ?',del_detail:'Quand vous déléguez une tâche, comment préférez-vous fixer les points d\'étape sans tout contrôler ?'},
- Q:['Comment préférez-vous qu\'on vous soumette un problème : tôt, pour réfléchir ensemble, ou avec une solution déjà proposée ?','Quel type de retour vous aide le plus à avancer : direct et bref, ou avec du contexte et des exemples ?','Quand l\'échéance est serrée, quel soutien de l\'équipe vous aide le plus ?'],
- pdf:'Exporter (PDF)',txt:'Copier le texte',era:'Effacer tous les résultats',sure:'Effacer les résultats de tous les tests ?',file:'Synthèse des tests.pdf',lim:'Comment lire cette synthèse, et ses limites',
- limits:['Les règles et les phrases de cette page ont été écrites pour cette appli. Elles ne viennent d\'aucune source publiée et n\'ont pas été testées.','Les tests se recoupent. Quatre phrases sont identiques dans le profil au travail et le style relationnel : une partie de leur accord est donc automatique. Un accord montre que vous avez répondu de façon semblable, pas que le résultat est vrai.','Les tests de management et DISC ne sont pas validés. Les tests utilisent aussi des groupes de comparaison différents, ou aucun.','« Plus haut » et « plus bas » se lisent par rapport aux groupes américains du profil au travail et du style relationnel.','Vos scores restent dans cet onglet. Le fermer ou toucher « Effacer tous les résultats » les supprime. Sur un appareil partagé, effacez-les vous-même.','Uniquement pour réfléchir et échanger. Ne pas l\'utiliser pour recruter, évaluer ou promouvoir.'],
- ok:'Fichier exporté.',bad:'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.',copied:'Texte copié.',nocopy:'Le navigateur a refusé la copie.',col:' : ',sep:' ; '}};
+en:{
+  other:'Français',home:'Home',h:'Combined synthesis',
+  intro:'This page combines the tests you have taken in this tab to help you think about where you stand, what you may overdo and what you could try. It is a starting point for thinking and talking, not a measurement.',
+  few:'Take at least two tests to see a synthesis.',
+  ex:s=>'Left out, because the answers were identical or did not pass the check: '+s+'.',
+  test:{detailed:'Work profile',circle:'Interpersonal style',management:'Management styles',disc:'DISC',decision:'Decision-making style'},
+  url:{detailed:'detailed.html',circle:'circle.html?lang=en',management:'management.html?lang=en',disc:'disc.html?lang=en',decision:'decision.html?lang=en'},
+  posH:'Where you stand on four axes',posSub:'The marker shows which side your results point to, not how strongly. "Both sides" means they point in both directions, which may depend on the situation.',
+  ax:{
+    direction:['Direction','Stepping in & steering','Leaving space & delegating'],
+    connection:['Connection','Task & directness first','Warmth & harmony first'],
+    pace:['Decision pace','Quick & spontaneous','Structured & cautious'],
+    friction:['Under tension','On guard or quick to react','Steady & trusting']
+  },
+  toward:'towards ',axState:{one:'One side',split:'Both sides',none:'Not covered by the tests you took'},
+  same:'What repeats across your tests, and its overuse trap',
+  diff:'Contrasts worth exploring',
+  strH:'Possible stretch zones',
+  strSub:'These are not weaknesses. Each one rests on at least two results, may protect something useful, and comes with one small thing to try.',
+  each:'What each test said',take:'Not taken yet',go:'Take it',ask:'Questions to discuss with your team',
+  no:{same:'No clear agreement between your tests. That is common and not a problem.',diff:'No sharp contrast between your tests.',str:'No stretch zone stands out from the tests you took.'},
+  more:n=>'See '+n+' more',
+  base:'Based on: ',overL:'When overused: ',tryL:'One thing to try: ',protL:'What it may protect: ',
+  up:'higher',down:'lower',avg:'close to the sample average on every facet',none:'no style stands out',then:', then ',and:' and ',far:'Furthest from the average: ',
+  dom:'dominance',war:'warmth',
+  C:{PA:'visible and assertive',BC:'direct and challenging',DE:'detached and factual',FG:'reserved and private',HI:'quiet and modest',JK:'easy-going and considerate',LM:'warm and caring',NO:'sociable and outgoing'},
+  M:{A:'authoritarian',P:'participative',D:'delegative'},
+  D:{D:'dominance',I:'influence',S:'steadiness',C:'conscientiousness'},
+  E:{R:'rational',I:'intuitive',D:'dependent',A:'avoidant',S:'spontaneous'},
+  R:{
+    lead:'Across tests, you describe yourself as comfortable taking the lead and setting direction.',
+    people:'Your answers point towards warmth, involving others and valuing cooperation.',
+    structure:'You describe a preference for order, care and attention to detail.',
+    quick_action:'Your answers point towards deciding and acting quickly.',
+    calm_space:'Across tests, you lean towards leaving space for others rather than being at the centre.',
+    consensus:'Your answers point towards valuing other people\'s input and making decisions together.',
+    calm_fast:'You describe staying steady under pressure while deciding quickly.',
+    del_detail:'You lean towards delegating, and you also value order or caution. How do you balance giving autonomy with checking details?',
+    auth_warm:'You report a directive management style alongside a warm or cooperative way of relating. How do these two sides show up with your team?',
+    part_direct:'You favour involving people in decisions, and you are also ready to confront. Do people know that disagreement is welcome?',
+    assert_quiet:'You report taking charge easily, and also preferring quieter or less visible settings. In which settings do you lead most comfortably?',
+    careful_delay:'You describe weighing decisions carefully, and also some difficulty getting started. When does careful thinking help you, and when does it become a delay?',careful_delay_a:'You describe weighing decisions carefully, and also some difficulty getting started or deciding in time. When does careful thinking help you, and when does it become a delay?',
+    intuition_facts:'You describe trusting your intuition in decisions, and also being careful before acting. Which one wins when time is tight?'
+  },
+  CH:{
+    lead:['Stepping in quickly can lead quieter teammates to wait for your cue instead of owning the problem.','In one meeting this week, let two other people propose a direction before you share yours.'],
+    people:['Protecting harmony can delay difficult feedback or leave expectations unclear.','In your next supportive conversation, add one clear expectation or limit.'],
+    structure:['A taste for order and caution can slow the team down when a "good enough" decision would do.','On one small, reversible decision this week, give yourself 10 minutes and decide with what you know.'],
+    quick_action:['Speed can miss exceptions or leave more cautious colleagues feeling rushed.','Before your next quick decision, ask a teammate: "What is the main risk I might be missing?"'],
+    calm_space:['Leaving space can be read as a lack of interest when the group needs a clear direction.','Once this week, give your view first instead of waiting for others to take a position.'],
+    consensus:['Looking for wide agreement can become a way of avoiding an unpopular decision.','On one decision that is yours to make this week, decide, then explain why.'],
+    calm_fast:['Acting fast and calmly in an emergency can leave no time to think about longer-term effects.','After your next quick fix, take five minutes to note one change that would stop it happening again.']
+  },
+  ST:{
+    delay_friction:['Your answers point towards some difficulty getting started or making difficult decisions in time.','Not committing before you feel ready.','Pick one task you keep putting off and spend 10 minutes on a rough first draft.'],
+    stress_load:['Your answers suggest that you react strongly to pressure or irritation.','Noticing early that something is wrong.','Before you answer a tense message, wait 10 minutes. In a meeting, take three seconds.'],
+    holding_back:['Your answers lean towards staying in the background or hesitating before you speak.','Room for others, and time to listen.','Prepare one short point for your next meeting and share it in the first 10 minutes.'],
+    consensus_pull:['Your answers point towards looking for agreement or advice before moving forward.','Shared decisions that people support.','Make one small, reversible decision by yourself this week before asking for a second opinion.']
+  },
+  P:{
+    lead:'When you step in to lead, what helps teammates feel heard rather than steered?',
+    people:'How do you handle a disagreement when keeping harmony and making a tough call collide?',
+    structure:'What level of detail do you need before you feel comfortable moving forward on a shared task?',
+    del_detail:'When you delegate a task, how do you prefer to agree on checkpoints without micromanaging?',
+    careful_delay:'What helps you decide that you have "enough" information to move forward?',
+    intuition_facts:'When your instinct and the data pull in different directions, how do you test which one is right?'
+  },
+  Q:[
+    'How do you prefer teammates to bring you a problem: early, to think together, or with a proposed solution?',
+    'What kind of feedback is easiest for you to act on: direct and brief, or with context and examples?',
+    'Under a tight deadline, what kind of support from your team helps you most?'
+  ],
+  pdf:'Export (PDF)',txt:'Copy as text',era:'Erase all results',sure:'Erase the results of all tests?',file:'Combined synthesis.pdf',
+  lim:'How to read this, and its limits',
+  limits:[
+    'The four axes, rules, overuse traps, stretch zones and suggestions on this page were written for this app. They come from no published source and have not been tested.',
+    'The tests overlap. Four statements are identical in the work profile and interpersonal style tests, so part of their agreement is automatic. Agreement shows that you answered in a similar way, not that the result is true.',
+    'The management and DISC tests are not validated. The tests also use different comparison groups, or none.',
+    '"Higher" and "lower" mean compared with the American groups used by the work profile and interpersonal style tests.',
+    'Your scores stay in this tab. Closing it or pressing "Erase all results" removes them. On a shared device, erase them yourself.',
+    'For reflection and discussion only. Do not use it to hire, assess or promote anyone.'
+  ],
+  ok:'Exported.',bad:'The export did not work here. Copy the text instead.',copied:'Text copied.',nocopy:'The browser refused the copy.',col:': ',sep:'; '
+},
+fr:{
+  other:'English',home:'Accueil',h:'Synthèse des tests',
+  intro:'Cette page croise les tests passés dans cet onglet pour vous aider à vous situer, à voir ce que vous poussez peut-être trop loin et à choisir quoi essayer. C\'est un point de départ pour réfléchir et échanger, pas une mesure.',
+  few:'Passez au moins deux tests pour voir une synthèse.',
+  ex:s=>'Laissé de côté, car les réponses étaient identiques ou n\'ont pas passé la vérification : '+s+'.',
+  test:{detailed:'Profil au travail',circle:'Style relationnel',management:'Styles de management',disc:'DISC',decision:'Style de décision'},
+  url:{detailed:'profil.html',circle:'circle.html?lang=fr',management:'management.html?lang=fr',disc:'disc.html?lang=fr',decision:'decision.html?lang=fr'},
+  posH:'Où vous vous situez sur quatre axes',posSub:'Le repère montre de quel côté vont vos résultats, pas avec quelle force. « Des deux côtés » signifie qu\'ils vont dans les deux sens, peut-être selon la situation.',
+  ax:{
+    direction:['Direction','Prendre la main et cadrer','Laisser de la place et déléguer'],
+    connection:['Relation','Tâche et parler direct d\'abord','Chaleur et harmonie d\'abord'],
+    pace:['Rythme de décision','Rapide et spontané','Structuré et prudent'],
+    friction:['Sous tension','Sur ses gardes ou vite touché','Posé et confiant']
+  },
+  toward:'plutôt ',axState:{one:'Un seul côté',split:'Des deux côtés',none:'Non couvert par les tests passés'},
+  same:'Ce qui revient d\'un test à l\'autre, et son revers',
+  diff:'Des contrastes à explorer',
+  strH:'Pistes pour progresser',
+  strSub:'Ce ne sont pas des défauts. Chaque piste repose sur au moins deux résultats, protège peut-être quelque chose d\'utile et propose un petit essai sans enjeu.',
+  each:'Ce que dit chaque test',take:'Pas encore passé',go:'Le passer',ask:'Questions pour échanger avec l\'équipe',
+  no:{same:'Pas de point commun net entre vos tests. C\'est courant et sans gravité.',diff:'Pas de contraste net entre vos tests.',str:'Aucune piste ne ressort des tests passés.'},
+  more:n=>'Voir '+n+' de plus',
+  base:'D\'après : ',overL:'Poussé trop loin : ',tryL:'À essayer : ',protL:'Ce que cela protège peut-être : ',
+  up:'plus haut',down:'plus bas',avg:'proche de la moyenne sur toutes les facettes',none:'aucun style ne se détache',then:', puis ',and:' et ',far:'Le plus loin de la moyenne : ',
+  dom:'dominance',war:'chaleur',
+  C:{PA:'visible et affirmé',BC:'direct et critique',DE:'détaché et factuel',FG:'réservé et discret',HI:'calme et modeste',JK:'conciliant et attentionné',LM:'chaleureux et bienveillant',NO:'sociable et ouvert'},
+  M:{A:'autoritaire',P:'participatif',D:'délégatif'},
+  D:{D:'dominance',I:'influence',S:'stabilité',C:'conformité'},
+  E:{R:'rationnel',I:'intuitif',D:'dépendant',A:'évitant',S:'spontané'},
+  R:{
+    lead:'D\'un test à l\'autre, vous vous décrivez comme à l\'aise pour prendre les devants et fixer le cap.',
+    people:'Vos réponses vont vers la chaleur, l\'implication des autres et la coopération.',
+    structure:'Vous décrivez une préférence pour l\'ordre, le soin et l\'attention aux détails.',
+    quick_action:'Vos réponses vont vers des décisions et des actions rapides.',
+    calm_space:'D\'un test à l\'autre, vous tendez à laisser de la place aux autres plutôt qu\'à être au centre.',
+    consensus:'Vos réponses vont vers l\'écoute de l\'avis des autres et les décisions prises ensemble.',
+    calm_fast:'Vous dites rester calme sous pression et décider vite.',
+    del_detail:'Vous tendez à déléguer, et vous valorisez aussi l\'ordre ou la prudence. Comment équilibrez-vous autonomie et suivi des détails ?',
+    auth_warm:'Vous indiquez un management directif et, en parallèle, une relation aux autres chaleureuse ou coopérative. Comment ces deux côtés se voient-ils dans votre équipe ?',
+    part_direct:'Vous aimez associer les autres aux décisions, et vous acceptez aussi l\'affrontement. Les autres savent-ils que le désaccord est bienvenu ?',
+    assert_quiet:'Vous indiquez prendre facilement les choses en main, et préférer aussi le calme ou la discrétion. Dans quels contextes dirigez-vous avec le plus d\'aisance ?',
+    careful_delay:'Vous dites peser vos décisions avec soin, et aussi avoir parfois du mal à vous lancer. Quand la réflexion vous aide-t-elle, et quand devient-elle un retard ?',careful_delay_a:'Vous dites peser vos décisions avec soin, et aussi avoir parfois du mal à vous lancer ou à décider à temps. Quand la réflexion vous aide-t-elle, et quand devient-elle un retard ?',
+    intuition_facts:'Vous dites vous fier à votre intuition pour décider, et aussi être prudent avant d\'agir. Qu\'est-ce qui l\'emporte quand le temps manque ?'
+  },
+  CH:{
+    lead:['Prendre vite les devants peut habituer les collègues plus discrets à attendre votre signal au lieu de s\'emparer du sujet.','Dans une réunion cette semaine, laissez deux autres personnes proposer une piste avant de donner la vôtre.'],
+    people:['Préserver l\'harmonie peut retarder un retour difficile ou laisser des attentes floues.','Lors de votre prochain échange de soutien, ajoutez une attente ou une limite claire.'],
+    structure:['Le goût de l\'ordre et de la prudence peut ralentir l\'équipe quand une décision « assez bonne » suffirait.','Sur une petite décision réversible cette semaine, donnez-vous 10 minutes et décidez avec ce que vous savez.'],
+    quick_action:['La vitesse peut faire manquer des exceptions ou bousculer les collègues plus prudents.','Avant votre prochaine décision rapide, demandez à un collègue : « Quel est le principal risque que je ne vois pas ? »'],
+    calm_space:['Laisser de la place peut passer pour un manque d\'intérêt quand le groupe a besoin d\'une direction claire.','Une fois cette semaine, donnez votre avis en premier, sans attendre que les autres se positionnent.'],
+    consensus:['Chercher un large accord peut devenir une façon d\'éviter une décision impopulaire.','Sur une décision qui vous revient cette semaine, tranchez, puis expliquez pourquoi.'],
+    calm_fast:['Agir vite et avec calme dans l\'urgence peut ne pas laisser le temps de penser aux effets à plus long terme.','Après votre prochain dépannage rapide, prenez cinq minutes pour noter un changement qui éviterait que cela se reproduise.']
+  },
+  ST:{
+    delay_friction:['Vos réponses vont vers une certaine difficulté à vous lancer ou à trancher à temps.','Ne pas s\'engager avant de se sentir prêt.','Choisissez une tâche que vous repoussez et consacrez 10 minutes à un premier brouillon, même imparfait.'],
+    stress_load:['Vos réponses suggèrent que vous réagissez fortement à la pression ou à l\'agacement.','Remarquer tôt que quelque chose ne va pas.','Avant de répondre à un message tendu, attendez 10 minutes. En réunion, prenez trois secondes.'],
+    holding_back:['Vos réponses vont vers la discrétion ou l\'hésitation avant de prendre la parole.','De la place pour les autres, et du temps pour écouter.','Préparez un point court pour votre prochaine réunion et partagez-le dans les 10 premières minutes.'],
+    consensus_pull:['Vos réponses vont vers la recherche d\'un accord ou d\'un avis avant d\'avancer.','Des décisions partagées et soutenues par les autres.','Prenez par vous-même une petite décision réversible cette semaine, avant de demander un second avis.']
+  },
+  P:{
+    lead:'Quand vous prenez les devants, qu\'est-ce qui aide vos collègues à se sentir écoutés plutôt que dirigés ?',
+    people:'Comment gérez-vous un désaccord quand préserver l\'harmonie et trancher une décision difficile s\'opposent ?',
+    structure:'De quel niveau de détail avez-vous besoin pour avancer sereinement sur une tâche commune ?',
+    del_detail:'Quand vous déléguez une tâche, comment préférez-vous fixer les points d\'étape sans tout contrôler ?',
+    careful_delay:'Qu\'est-ce qui vous aide à juger que vous avez « assez » d\'informations pour avancer ?',
+    intuition_facts:'Quand votre intuition et les données tirent dans deux sens opposés, comment vérifiez-vous laquelle a raison ?'
+  },
+  Q:[
+    'Comment préférez-vous qu\'on vous soumette un problème : tôt, pour réfléchir ensemble, ou avec une solution déjà proposée ?',
+    'Quel type de retour vous aide le plus à avancer : direct et bref, ou avec du contexte et des exemples ?',
+    'Quand l\'échéance est serrée, quel soutien de l\'équipe vous aide le plus ?'
+  ],
+  pdf:'Exporter (PDF)',txt:'Copier le texte',era:'Effacer tous les résultats',sure:'Effacer les résultats de tous les tests ?',file:'Synthèse des tests.pdf',
+  lim:'Comment lire cette synthèse, et ses limites',
+  limits:[
+    'Les quatre axes, les règles, les revers, les pistes et les suggestions de cette page ont été écrits pour cette appli. Ils ne viennent d\'aucune source publiée et n\'ont pas été testés.',
+    'Les tests se recoupent. Quatre phrases sont identiques dans le profil au travail et le style relationnel : une partie de leur accord est donc automatique. Un accord montre que vous avez répondu de façon semblable, pas que le résultat est vrai.',
+    'Les tests de management et DISC ne sont pas validés. Les tests utilisent aussi des groupes de comparaison différents, ou aucun.',
+    '« Plus haut » et « plus bas » se lisent par rapport aux groupes américains du profil au travail et du style relationnel.',
+    'Vos scores restent dans cet onglet. Le fermer ou toucher « Effacer tous les résultats » les supprime. Sur un appareil partagé, effacez-les vous-même.',
+    'Uniquement pour réfléchir et échanger. Ne pas l\'utiliser pour recruter, évaluer ou promouvoir.'
+  ],
+  ok:'Fichier exporté.',bad:'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.',copied:'Texte copié.',nocopy:'Le navigateur a refusé la copie.',col:' : ',sep:' ; '
+}};
+
 let L=/^fr/i.test(new URLSearchParams(location.search).get('lang')||navigator.language)?'fr':'en',sure=false;
 const T=['detailed','circle','management','disc','decision'];
+
 function calc(){
   const t=X[L],A=WP.load(),bad=T.filter(k=>A[k]&&(k==='detailed'?A[k].bad:A[k].flat)),ok=T.filter(k=>A[k]&&!bad.includes(k)),g=k=>ok.includes(k)?A[k]:null,d=g('detailed'),c=g('circle'),m=g('management'),i=g('disc'),dc=g('decision');
   const hit=([k,a,s])=>k==='f'?(d&&d.fs[a]&&d.fs[a].lv===s?['detailed',FN[L][a]+' ('+(s>0?t.up:t.down)+')']:null):k==='c'?(!c?null:a==='BC'?(c.len>.5&&c.near==='BC'?['circle',t.C.BC]:null):c[a]*s>.5?['circle',t[a]+' ('+(s>0?t.up:t.down)+')']:null):k==='m'?(m&&m.top.includes(a)?['management',t.M[a]]:null):k==='dec'?(dc&&dc.top.includes(a)?['decision',t.E[a]]:null):i&&i.top.includes(a)?['disc',t.D[a]]:null;
+  const fmtBase=all=>T.filter(k=>all.some(x=>x[0]===k)).map(k=>t.test[k]+t.col+all.filter(x=>x[0]===k).map(x=>x[1]).join(', ')).join(t.sep);
+
+  /* 4-axis positioning (uncovered axes show 'none', never a misleading middle dot; friction requires detailed) */
+  const axes=AXES.map(([id,lSigs,rSigs])=>{
+    if(id==='friction'&&!d)return{id,state:'none',base:''};
+    const lh=lSigs.map(hit).filter(Boolean),rh=rSigs.map(hit).filter(Boolean);
+    const all=[...lh,...rh];
+    if(!all.length)return{id,state:'none',base:''};
+    /* The side only. The marker has two fixed places: counting signals would measure how many tests were taken */
+    const state=lh.length&&rh.length?'split':lh.length?'left':'right';
+    return{id,state,base:fmtBase(all)};
+  });
+
+  /* Cross-test agreements & contrasts (no silent truncation; sorted by distinct test count) */
   const found={same:[],diff:[]};
-  for(const id in RULES){const [type,...groups]=RULES[id],h=groups.map(x=>x.map(hit).filter(Boolean));if(h.every(x=>x.length)){const all=h.flat();const n=new Set(all.map(x=>x[0])).size;if(n>1)found[type].push([id==='careful_delay'&&all.some(x=>x[1]===t.E.A)?'careful_delay_a':id,T.filter(k=>all.some(x=>x[0]===k)).map(k=>t.test[k]+t.col+all.filter(x=>x[0]===k).map(x=>x[1]).join(', ')).join(t.sep),n])}}
-  /* the two points supported by the most tests; ties keep the order above */
-  for(const k in found)found[k]=found[k].sort((a,b)=>b[2]-a[2]).slice(0,2);
-  const say={detailed:d&&(()=>{const f=Object.entries(d.fs).filter(x=>x[1].lv).sort((a,b)=>Math.abs(b[1].z)-Math.abs(a[1].z)).slice(0,3);return f.length?t.far+f.map(([k,x])=>FN[L][k]+' ('+(x.lv>0?t.up:t.down)+')').join(', '):t.avg})(),
-    circle:c&&(c.len>.5?t.C[c.near]+t.then+t.C[c.next]:t.none),management:m&&(m.top.length?m.top.map(k=>t.M[k]).join(t.and):t.none),disc:i&&(i.top.length?i.top.map(k=>t.D[k]).join(t.and):t.none),decision:dc&&(dc.top.length?dc.top.map(k=>t.E[k]).join(t.and):t.none)};
-  const ids=[...found.same,...found.diff].map(x=>x[0]),ask=[...ids.filter(k=>t.P[k]).map(k=>t.P[k]),...t.Q].slice(0,3);
-  return{t,A,bad,ok,found,say,ask}}
-const cap=s=>s[0].toUpperCase()+s.slice(1);
+  for(const id in RULES){
+    const [type,...groups]=RULES[id],h=groups.map(x=>x.map(hit).filter(Boolean));
+    if(h.every(x=>x.length)){
+      const all=h.flat(),n=new Set(all.map(x=>x[0])).size;
+      if(n>1)found[type].push([id==='careful_delay'&&all.some(x=>x[1]===t.E.A)?'careful_delay_a':id,fmtBase(all),n]);
+    }
+  }
+  for(const k in found)found[k].sort((a,b)=>b[2]-a[2]);
+
+  /* Stretch zones: require >=2 matching signals */
+  const stretch=[];
+  for(const id in STRETCH){
+    const h=STRETCH[id].map(hit).filter(Boolean);
+    if(h.length>=2)stretch.push([id,fmtBase(h),h.length]);
+  }
+  /* seeking agreement is left out when the 'consensus' agreement already says it */
+  if(found.same.some(x=>x[0]==='consensus')){const n=stretch.findIndex(x=>x[0]==='consensus_pull');if(n>=0)stretch.splice(n,1)}
+  stretch.sort((a,b)=>b[2]-a[2]);
+
+  const say={
+    detailed:d&&(()=>{const f=Object.entries(d.fs).filter(x=>x[1].lv).sort((a,b)=>Math.abs(b[1].z)-Math.abs(a[1].z)).slice(0,3);return f.length?t.far+f.map(([k,x])=>FN[L][k]+' ('+(x.lv>0?t.up:t.down)+')').join(', '):t.avg})(),
+    circle:c&&(c.len>.5?t.C[c.near]+t.then+t.C[c.next]:t.none),
+    management:m&&(m.top.length?m.top.map(k=>t.M[k]).join(t.and):t.none),
+    disc:i&&(i.top.length?i.top.map(k=>t.D[k]).join(t.and):t.none),
+    decision:dc&&(dc.top.length?dc.top.map(k=>t.E[k]).join(t.and):t.none)
+  };
+  const ids=[...found.same,...found.diff].map(x=>x[0].replace(/_a$/,'')),ask=[...ids.filter(k=>t.P[k]).map(k=>t.P[k]),...t.Q].slice(0,3);
+  return{t,A,bad,ok,axes,found,stretch,say,ask};
+}
+
+const cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1);
+
 function draw(){
-  const c=calc(),t=c.t,go=c.ok.length>1;document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('home').href='./?lang='+L;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';$('intro').textContent=t.intro;
-  const list=k=>`<section><h2>${t[k]}</h2>${c.found[k].length?c.found[k].map(([id,b])=>`<div class="oct"><p style="font-weight:600">${t.R[id]}</p><p class="soft">${t.base}${b}</p></div>`).join(''):`<p>${t.no[k]}</p>`}</section>`;
-  $('out').innerHTML=(c.bad.length?`<p style="margin-top:18px;padding:14px 16px;border:2px solid var(--red);border-radius:4px;max-width:none">${t.ex(c.bad.map(k=>t.test[k]).join(', '))}</p>`:'')+(go?list('same')+list('diff')+`<section><h2>${t.ask}</h2><ol style="padding-left:1.2em;margin:12px 0 0">${c.ask.map(x=>`<li style="margin-bottom:10px">${x}</li>`).join('')}</ol></section>`:`<p class="big" style="font-size:22px;font-weight:700;margin-top:24px">${t.few}</p>`)
+  const c=calc(),t=c.t,go=c.ok.length>1;
+  document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('home').href='./?lang='+L;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';$('intro').textContent=t.intro;
+
+  const renderAxis=a=>{
+    const [name,lLab,rLab]=t.ax[a.id];
+    const bar=a.state==='none'?'':a.state==='split'?'<i class="ax-split"></i>':`<b class="ax-dot" style="left:${a.state==='left'?25:75}%"></b>`;
+    const st=a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):t.axState[a.state],cls=a.state==='split'?' split':a.state==='none'?' none':'';
+    return`<div class="axis"><div class="hd"><h3 style="margin:0">${name}</h3><span class="pill${cls}">${a.state==='left'||a.state==='right'?t.axState.one:t.axState[a.state]}</span></div><div class="ax-tr" role="img" aria-label="${name}: ${st}"><i class="ax-mid"></i>${bar}</div><div class="ax-ends"><span${a.state==='left'?' class="on"':''}>${lLab}</span><span${a.state==='right'?' class="on"':''}>${rLab}</span></div>${a.base?`<p class="soft" style="font-size:14px">${t.base}${a.base}</p>`:''}</div>`;
+  };
+
+  const cardSame=([id,b])=>{const ch=t.CH[id];return`<div class="oct"><p style="font-weight:700">${t.R[id]}</p>${ch?`<p><strong>${t.overL}</strong>${ch[0]}</p><p><strong>${t.tryL}</strong>${ch[1]}</p>`:''}<p class="soft">${t.base}${b}</p></div>`};
+  const cardDiff=([id,b])=>`<div class="oct"><p style="font-weight:700">${t.R[id]}</p><p class="soft">${t.base}${b}</p></div>`;
+  const cardStretch=([id,b])=>{const st=t.ST[id];return`<div class="oct"><p style="font-weight:700">${st[0]}</p><p><strong>${t.protL}</strong>${st[1]}</p><p><strong>${t.tryL}</strong>${st[2]}</p><p class="soft">${t.base}${b}</p></div>`};
+
+  const withMore=(arr,fn,emptyTxt)=>{
+    if(!arr.length)return`<p>${emptyTxt}</p>`;
+    const top=arr.slice(0,2).map(fn).join('');
+    const rest=arr.slice(2);
+    return top+(rest.length?`<details><summary>${t.more(rest.length)}</summary>${rest.map(fn).join('')}</details>`:'');
+  };
+
+  $('out').innerHTML=(c.bad.length?`<p style="margin-top:18px;padding:14px 16px;border:2px solid var(--red);border-radius:4px;max-width:none">${t.ex(c.bad.map(k=>t.test[k]).join(', '))}</p>`:'')
+   +(go
+     ?`<section><h2>${t.posH}</h2><p class="soft">${t.posSub}</p><div style="margin-top:12px">${c.axes.map(renderAxis).join('')}</div></section>`
+      +`<section><h2>${t.same}</h2>${withMore(c.found.same,cardSame,t.no.same)}</section>`
+      +`<section><h2>${t.diff}</h2>${withMore(c.found.diff,cardDiff,t.no.diff)}</section>`
+      +`<section><h2>${t.strH}</h2><p class="soft">${t.strSub}</p>${withMore(c.stretch,cardStretch,t.no.str)}</section>`
+      +`<section><h2>${t.ask}</h2><ol style="padding-left:1.2em;margin:12px 0 0">${c.ask.map(x=>`<li style="margin-bottom:10px">${x}</li>`).join('')}</ol></section>`
+     :`<p class="big" style="font-size:22px;font-weight:700;margin-top:24px">${t.few}</p>`)
    +`<section><h2>${t.each}</h2>${T.map(k=>`<div class="oct"><div class="hd"><h3 style="margin:0">${t.test[k]}</h3>${c.A[k]?'':`<a href="${t.url[k]}" style="color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center">${t.go}</a>`}</div><p>${c.say[k]?cap(c.say[k])+'.':c.A[k]?'–':t.take+'.'}</p></div>`).join('')}</section>`;
+
   $('lim').innerHTML=`<h2>${t.lim}</h2><ul style="margin-top:12px">`+t.limits.map(x=>`<li>${x}</li>`).join('')+'</ul>';
-  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('era').textContent=t.era;sure=false;$('pdf').hidden=$('txt').hidden=!go;$('era').hidden=!WP.count();$('msg').textContent=''}
-const lines=()=>{const c=calc(),t=c.t,f=k=>[[t[k],1],...(c.found[k].length?c.found[k].map(([id,b])=>[t.R[id]+' ('+t.base+b+')',0]):[[t.no[k],0]])];return[[t.h,2],[t.intro,0],...(c.bad.length?[[t.ex(c.bad.map(k=>t.test[k]).join(', ')),0]]:[]),...f('same'),...f('diff'),[t.ask,1],...c.ask.map((x,k)=>[(k+1)+'. '+x,0]),[t.each,1],...T.map(k=>[t.test[k]+t.col+(c.say[k]||(c.A[k]?'-':t.take))+'.',0]),[t.lim,1],...t.limits.map(x=>[x,0])]};
+  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('era').textContent=t.era;sure=false;$('pdf').hidden=$('txt').hidden=!go;$('era').hidden=!WP.count();$('msg').textContent='';
+}
+
+const lines=()=>{
+  const c=calc(),t=c.t;
+  const out=[[t.h,2],[t.intro,0]];
+  if(c.bad.length)out.push([t.ex(c.bad.map(k=>t.test[k]).join(', ')),0]);
+  out.push([t.posH,1]);
+  c.axes.forEach(a=>{const [name,lLab,rLab]=t.ax[a.id];out.push([name+' ('+lLab+' / '+rLab+')'+t.col+(a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):t.axState[a.state])+(a.base?' ['+t.base+a.base+']':''),0])});
+  out.push([t.same,1]);
+  if(c.found.same.length)c.found.same.forEach(([id,b])=>{const ch=t.CH[id];out.push([t.R[id]+(ch?' '+t.overL+ch[0]+' '+t.tryL+ch[1]:'')+' ('+t.base+b+')',0])});
+  else out.push([t.no.same,0]);
+  out.push([t.diff,1]);
+  if(c.found.diff.length)c.found.diff.forEach(([id,b])=>out.push([t.R[id]+' ('+t.base+b+')',0]));
+  else out.push([t.no.diff,0]);
+  out.push([t.strH,1]);
+  if(c.stretch.length)c.stretch.forEach(([id,b])=>{const st=t.ST[id];out.push([st[0]+' '+t.protL+st[1]+' '+t.tryL+st[2]+' ('+t.base+b+')',0])});
+  else out.push([t.no.str,0]);
+  out.push([t.ask,1],...c.ask.map((x,k)=>[(k+1)+'. '+x,0]));
+  out.push([t.each,1],...T.map(k=>[t.test[k]+t.col+(c.say[k]||(c.A[k]?'-':t.take))+'.',0]));
+  out.push([t.lim,1],...t.limits.map(x=>[x,0]));
+  return out;
+};
+
 $('lang').onclick=()=>{L=L==='en'?'fr':'en';draw()};
 $('era').onclick=()=>{if(!sure){sure=true;$('era').textContent=X[L].sure;return}WP.clear();draw();scrollTo(0,0)};
 $('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};
 let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));
 $('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
   for(const [s,k] of lines()){
-    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' '),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);
+    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' ').replace(/—/g,'-'),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
   const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.bad}};
 addEventListener('pageshow',e=>{if(e.persisted)draw()});
 draw();
