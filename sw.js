@@ -1,6 +1,6 @@
 /* Work profile: installable, offline, updates itself.
    VERSION is set by set-version.sh before each commit. */
-const VERSION = '4ccf9a75cbd3';
+const VERSION = 'a5711bc1e0f0';
 const CACHE = 'workprofile-' + VERSION;
 const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'decision.html', 'situations.html', 'synthesis.html', 'store.js', 'manifest.webmanifest', 'jspdf.umd.min.js',
   'icon-wolf-color-192.png', 'icon-wolf-color-512.png', 'icon-wolf-color-maskable-512.png'];
@@ -17,8 +17,8 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   if (r.mode === 'navigate') {
-    /* pages: network first, so the latest version shows; saved copy when offline */
-    e.respondWith(fetch(r).catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('index.html'))));
+    /* pages: network first, checked with the server each time, so the latest version shows; saved copy when offline */
+    e.respondWith(fetch(r, {cache: 'no-cache'}).catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('index.html'))));
     return;
   }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r)));
