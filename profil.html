@@ -89,6 +89,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
     <li><strong>Descriptions :</strong> reformulées à partir du rapport IPIP-NEO de John A. Johnson, en adoucissant les mots durs et en retirant les remarques sur le regard des autres. Elles décrivent des tendances de groupe, pas vous personnellement. Dans la zone moyenne, vous voyez une définition neutre du même texte ou, à défaut, de Judge et al. (2013), tableau 1. Ces dernières décrivent les facettes NEO, proches mais pas identiques.</li>
     <li><strong>Si un résultat vous surprend :</strong> le rapport de Johnson suggère de le montrer à des personnes qui vous connaissent bien. Quand les facettes d'un trait se contredisent, il conseille de leur donner plus de poids qu'au trait global.</li>
     <li><strong>Facettes qui se recoupent :</strong> dans l'échantillon de comparaison, quatre facettes allaient mieux avec un autre trait : Confiance (Extraversion), Assertivité et Activité (Caractère consciencieux), Émotivité (Névrosisme). Cette étude et Johnson (2014) montrent aussi que Timidité est plus liée à une faible extraversion. Modestie était presque sans lien avec l'Agréabilité et peut donc en fausser le score.</li>
+    <li><strong>Vérification de la vitesse :</strong> une note apparaît quand le temps moyen est inférieur à 1,5 seconde par phrase, une limite proposée pour les phrases courtes (<a href="https://www.siop.org/wp-content/uploads/2025/07/Insufficient-Effort-Responding-to-Psychological-Assessments.pdf">document de la SIOP</a>, en anglais). Une pause compte pour 10 secondes au plus, une règle qui est la nôtre. Toute limite signale aussi des personnes attentives. Vos temps ne sont pas conservés.</li>
     <li><strong>Vérification des réponses :</strong> plus longues suites d'une même réponse, comparées aux maximums de Costa et McCrae (6, 9, 10, 14 et 9), et cohérence pair-impair avec un seuil de 0,30. Huang et al. (2012) ont appliqué les deux à des moitiés de 150 phrases d'un questionnaire IPIP avec ces cinq mêmes réponses. Ce test compte 104 phrases : certaines réponses données au hasard peuvent passer. Aucune limite publiée n'a été trouvée pour cette longueur et cette échelle. La vérification peut repérer des réponses négligentes, pas prouver qu'un profil est vrai.</li>
     <li><strong>Usage :</strong> pour réfléchir et échanger. Johnson (2014) juge les facettes assez fiables pour la recherche, mais dit qu'elles ne devraient sans doute pas servir à des décisions importantes sur une personne. Cette adaptation n'est pas validée et ne doit pas servir à recruter, évaluer ou promouvoir.</li></ul>
     <div class="btns"><button id="edit">Modifier mes réponses</button><a class="home" href="./?lang=fr">Accueil</a> <button id="again">Recommencer</button></div></section>
@@ -135,14 +136,14 @@ const F=D.flatMap((d,k)=>d[1].map(f=>({d:k,c:f[0],n:f[1],m:f[2],sd:f[3],al:f[4],
 /* Published ordering principle: cycle through the five traits, one facet at a time, four rounds */
 const Q=[];for(let j=0;j<4;j++)for(let k=1;k<7;k++)for(const L of 'NEOAC'){const f=F.findIndex(x=>x.c===L+k);if(f>=0)Q.push({f,j,t:F[f].it[j].replace(/^-/,''),rev:F[f].it[j][0]==='-'})}
 const LAB=['Très inexact','Plutôt inexact','Ni inexact ni exact','Plutôt exact','Très exact'];
-let i=0,ans=Q.map(()=>0),done=false,R=null;
+let i=0,ans=Q.map(()=>0),done=false,R=null;const tm=WP.timer();
 function draw(foc){
   $('test').hidden=done;$('res').hidden=!done;if(done){report();if(foc){scrollTo(0,0);$('head').focus({preventScroll:true})}return}
   const rev=i===Q.length;$('q').classList.toggle('rev',rev);$('intro').hidden=i>0;$('test').classList.toggle('run',i>0);$('opts').classList.toggle('sl',!rev);if(rev)$('opts').classList.remove('wait');
   if(rev){$('bar').firstChild.style.width='100%';$('n').textContent='Les '+Q.length+' phrases ont une réponse';$('item').textContent='Vérifiez vos réponses, puis ouvrez votre rapport';
     $('opts').replaceChildren(...Q.map((q,k)=>{const b=el('button');b.append(el('span','',q.t),el('strong','',LAB[ans[k]-1]));b.setAttribute('aria-label','Modifier : '+q.t+', '+LAB[ans[k]-1]);b.onclick=()=>{i=k;back=true;draw(true)};return b}));
     $('prev').disabled=$('next').disabled=false;$('next').textContent='Voir mon rapport';if(foc){scrollTo(0,0);$('item').focus({preventScroll:true})}return}
-$('n').textContent='Phrase '+(i+1)+' sur '+Q.length;$('item').textContent=Q[i].t;
+$('n').textContent='Phrase '+(i+1)+' sur '+Q.length;$('item').textContent=Q[i].t;tm.see(i);
   $('bar').firstChild.style.width=ans.filter(Boolean).length/Q.length*100+'%';
   $('opts').innerHTML='<input id="rng" type="range" min="1" max="5" step="1" aria-labelledby="item"><div class="tk" aria-hidden="true">'+[1,2,3,4,5].map(n=>'<span>'+n+'</span>').join('')+'</div><div class="en" aria-hidden="true"><span>Loin de moi</span><span>Proche de moi</span></div><p id="lab" aria-hidden="true"></p>';
   const r=$('rng');let set=!!ans[i];const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?LAB[v-1]:'Touchez la ligne pour répondre';r.setAttribute('aria-valuetext',set?LAB[v-1]:'Pas encore de réponse. Touches 1 à 5 pour répondre, ou Espace pour 3')};r.value=ans[i]||3;
@@ -158,7 +159,7 @@ $('n').textContent='Phrase '+(i+1)+' sur '+Q.length;$('item').textContent=Q[i].t
 }
 let back=false; /* true when a statement was opened from the review list */
 const go=d=>{if(i===Q.length&&d>0)done=ans.every(Boolean);else if(back){i=Q.length;back=false}else i=Math.max(0,i+d);draw(true)};
-const pick=v=>{ans[i]=v;go(1)};
+const pick=v=>{tm.pick(i);ans[i]=v;go(1)};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>i<Q.length?pick(+$('rng').value):go(1);
 addEventListener('keydown',e=>{if(!done&&i<Q.length&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key))pick(+e.key);else if(e.target.id==='rng'){if(e.key==='Enter')$('next').click();else if(e.key===' '){e.preventDefault();e.target.click()}}});
 
@@ -190,8 +191,8 @@ for(const k in NEO)DEF[k]='Définition de la facette NEO correspondante, '+NEO[k
 const desc=f=>f.lv>0?f.hi:f.lv<0?f.lo:DEF[f.c];
 const score=f=>'Votre score est de '+f.s+' sur 20 (marge ±'+d1(f.e)+'). La moyenne de l\'échantillon est de '+d1(f.m)+'.';
 const answers=f=>f.it.map((t,j)=>[t.replace(/^-/,''),LAB[f.raw[j]-1]]);
-const checkText=()=>R.bad?'Lisez ce rapport avec prudence. '+(R.long.length?'Vous avez donné la même réponse de nombreuses fois de suite ('+R.long.map(x=>x[0].toLowerCase()+' : '+x[1]+' fois').join(' ; ')+'). ':'')+(R.eo===null?'Votre cohérence n\'a pas pu être calculée. ':R.eo<0?'Vos réponses à des phrases proches ont tendance à se contredire : aucun score de cohérence valable ne peut être donné. ':R.eo<.3?'Vos réponses à des phrases proches concordent mal (cohérence '+num(R.eo)+', seuil 0,30). ':'')+'Cela peut venir de réponses rapides, de phrases mal comprises ou d\'un profil contrasté.'
-  :'Vérification réussie. Aucune suite anormalement longue de réponses identiques, et des réponses cohérentes aux phrases proches ('+num(R.eo)+', seuil 0,30). Cela montre des réponses attentives, pas que le profil est vrai.';
+const checkText=()=>(tm.fast(Q.length)?WP.FAST.fr+' ':'')+(R.bad?'Lisez ce rapport avec prudence. '+(R.long.length?'Vous avez donné la même réponse de nombreuses fois de suite ('+R.long.map(x=>x[0].toLowerCase()+' : '+x[1]+' fois').join(' ; ')+'). ':'')+(R.eo===null?'Votre cohérence n\'a pas pu être calculée. ':R.eo<0?'Vos réponses à des phrases proches ont tendance à se contredire : aucun score de cohérence valable ne peut être donné. ':R.eo<.3?'Vos réponses à des phrases proches concordent mal (cohérence '+num(R.eo)+', seuil 0,30). ':'')+'Cela peut venir de réponses rapides, de phrases mal comprises ou d\'un profil contrasté.'
+  :'Vérification réussie. Aucune suite anormalement longue de réponses identiques, et des réponses cohérentes aux phrases proches ('+num(R.eo)+', seuil 0,30). Cela montre des réponses attentives, pas que le profil est vrai.');
 const diff=()=>{const s=[...R.fs].sort((a,b)=>b.z-a.z);return[s.filter(f=>f.lv>0).slice(0,5),s.filter(f=>f.lv<0).slice(-5).reverse()]};
 /* Summary. For each facet: [headline words, sentence] if high, then if low. Shortened from the descriptions above.
    A low score is null where the comparison study says the sample average is probably too high (O3, O5, A3). */
@@ -236,7 +237,7 @@ function brief(){
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 const pt=(k,r,cx,cy)=>[cx+r*Math.sin(k*2*Math.PI/5),cy-r*Math.cos(k*2*Math.PI/5)],pos=s=>(s-4)/16;
 function report(){
-  R=calc();WP.save('wp_detailed',{bad:R.bad,fs:Object.fromEntries(R.fs.map(f=>[f.c,{s:f.s,z:+f.z.toFixed(2),lv:f.lv}]))});WP.link($('txt').parentNode,'fr');const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
+  R=calc();WP.save('wp_detailed',{fast:tm.fast(Q.length),bad:R.bad,fs:Object.fromEntries(R.fs.map(f=>[f.c,{s:f.s,z:+f.z.toFixed(2),lv:f.lv}]))});WP.link($('txt').parentNode,'fr');const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
   $('radar').setAttribute('aria-label','Cinq traits, vous et la moyenne de l\'échantillon : '+R.ds.map(d=>d.n+' '+d1(d.s)+' contre '+d1(d.m)).join(', '));
   $('radar').innerHTML=[1,.75,.5,.25].map(g=>`<polygon points="${poly(()=>g)}" fill="${g===1?'var(--bg)':'none'}" stroke="var(--line)" stroke-width=".8"/>`).join('')
    +`<polygon points="${poly(d=>pos(d.s))}" fill="var(--red)" fill-opacity=".25" stroke="var(--red)" stroke-width="3"/><polygon points="${poly(d=>pos(d.m))}" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="6 4"/>`
@@ -283,7 +284,7 @@ else ready({save:async({filename,data})=>{const u=URL.createObjectURL(data),a=el
 $('pdf').onclick=async()=>{say('Préparation du rapport…');try{await dl.save({filename:'Profil au travail.pdf',data:build(await load())});say('Rapport exporté.')}catch(e){say(e?.code==='declined'?'Export annulé.':e?.code==='lib'?'L\'outil PDF n\'a pas pu se charger. Rechargez l\'application et réessayez.':e?.code==='host_unavailable'?'Cette application ne peut pas enregistrer de fichier. Ouvrez la page dans un navigateur, ou copiez le texte.':'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.')}};
 $('txt').onclick=async()=>{try{await navigator.clipboard.writeText(plain());say('Texte copié.')}catch{say('Le navigateur a refusé la copie.')}};
 $('edit').onclick=()=>{done=false;back=false;i=Q.length;draw(true)};
-let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Effacer ce rapport et recommencer ?';return}sure=false;$('again').textContent='Recommencer';say('');WP.drop('wp_detailed');ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
+let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Effacer ce rapport et recommencer ?';return}sure=false;$('again').textContent='Recommencer';say('');WP.drop('wp_detailed');tm.reset();ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({i,ans,done}));
 const start=d=>{if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;i=d.i|0;done=!!d.done&&ans.every(Boolean)}draw()};
 if(hot?.ready)hot.ready(start);else start(hot?.data);

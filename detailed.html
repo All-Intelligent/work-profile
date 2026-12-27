@@ -88,6 +88,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
     <li><strong>Descriptions:</strong> paraphrased from John A. Johnson's IPIP-NEO report text, with harsh wording softened and remarks on how others may see a person removed. They describe tendencies in groups, not you personally. In the average range you see a neutral definition from the same text, or, where it has none, one paraphrased from Judge et al. (2013), Table 1. Those describe the NEO facets, which are similar but not identical.</li>
     <li><strong>If a result surprises you:</strong> Johnson's report suggests showing it to people who know you well. When facets within a trait disagree, it advises giving the facets more weight than the overall trait.</li>
     <li><strong>Overlapping facets:</strong> in the comparison sample, four facets fitted another trait better than their own: Trust (Extraversion), Assertiveness and Activity level (Conscientiousness), and Emotionality (Neuroticism). Both that study and Johnson (2014) also show Self-consciousness more strongly tied to low Extraversion. Modesty was almost disconnected from Agreeableness, so it can distort that trait's score.</li>
+    <li><strong>Speed check:</strong> a note appears when the average time is under 1.5 seconds per statement, a limit suggested for short statements (<a href="https://www.siop.org/wp-content/uploads/2025/07/Insufficient-Effort-Responding-to-Psychological-Assessments.pdf">SIOP white paper</a>). A pause counts as 10 seconds at most, which is our own rule. Any limit flags some careful people. Your times are not kept.</li>
     <li><strong>Answer check:</strong> longest runs of one answer against the maxima reported by Costa and McCrae (6, 9, 10, 14 and 9), plus even-odd consistency with a 0.30 threshold. Huang et al. (2012) applied both to 150-statement halves of an IPIP questionnaire with these same five answers. This test has 104 statements, so some careless answers may be missed. No published limits were found for this length and answer scale. It can spot careless answering. It cannot prove that a profile is true.</li>
     <li><strong>Use:</strong> for reflection and discussion. Johnson (2014) considers the facets reliable enough for research, but says they probably should not be used for important decisions about individuals. This adaptation has not been validated and should not be used to hire, assess or promote anyone.</li></ul>
     <div class="btns"><button id="edit">Change my answers</button><a class="home" href="./?lang=en">Home</a> <button id="again">Start again</button></div></section>
@@ -134,14 +135,14 @@ const F=D.flatMap((d,k)=>d[1].map(f=>({d:k,c:f[0],n:f[1],m:f[2],sd:f[3],al:f[4],
 /* Published ordering principle: cycle through the five traits, one facet at a time, four rounds */
 const Q=[];for(let j=0;j<4;j++)for(let k=1;k<7;k++)for(const L of 'NEOAC'){const f=F.findIndex(x=>x.c===L+k);if(f>=0)Q.push({f,j,t:F[f].it[j].replace(/^-/,''),rev:F[f].it[j][0]==='-'})}
 const LAB=['Very inaccurate','Moderately inaccurate','Neither inaccurate nor accurate','Moderately accurate','Very accurate'];
-let i=0,ans=Q.map(()=>0),done=false,R=null;
+let i=0,ans=Q.map(()=>0),done=false,R=null;const tm=WP.timer();
 function draw(foc){
   $('test').hidden=done;$('res').hidden=!done;if(done){report();if(foc){scrollTo(0,0);$('head').focus({preventScroll:true})}return}
   const rev=i===Q.length;$('q').classList.toggle('rev',rev);$('intro').hidden=i>0;$('test').classList.toggle('run',i>0);$('opts').classList.toggle('sl',!rev);if(rev)$('opts').classList.remove('wait');
   if(rev){$('bar').firstChild.style.width='100%';$('n').textContent='All '+Q.length+' statements answered';$('item').textContent='Check your answers, then open your report';
     $('opts').replaceChildren(...Q.map((q,k)=>{const b=el('button');b.append(el('span','',q.t),el('strong','',LAB[ans[k]-1]));b.setAttribute('aria-label','Change: '+q.t+', '+LAB[ans[k]-1]);b.onclick=()=>{i=k;back=true;draw(true)};return b}));
     $('prev').disabled=$('next').disabled=false;$('next').textContent='See my report';if(foc){scrollTo(0,0);$('item').focus({preventScroll:true})}return}
-$('n').textContent='Statement '+(i+1)+' of '+Q.length;$('item').textContent=Q[i].t;
+$('n').textContent='Statement '+(i+1)+' of '+Q.length;$('item').textContent=Q[i].t;tm.see(i);
   $('bar').firstChild.style.width=ans.filter(Boolean).length/Q.length*100+'%';
   $('opts').innerHTML='<input id="rng" type="range" min="1" max="5" step="1" aria-labelledby="item"><div class="tk" aria-hidden="true">'+[1,2,3,4,5].map(n=>'<span>'+n+'</span>').join('')+'</div><div class="en" aria-hidden="true"><span>Far from me</span><span>Close to me</span></div><p id="lab" aria-hidden="true"></p>';
   const r=$('rng');let set=!!ans[i];const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?LAB[v-1]:'Tap the line to answer';r.setAttribute('aria-valuetext',set?LAB[v-1]:'Not answered yet. Press 1 to 5 to answer, or Space for 3')};r.value=ans[i]||3;
@@ -157,7 +158,7 @@ $('n').textContent='Statement '+(i+1)+' of '+Q.length;$('item').textContent=Q[i]
 }
 let back=false; /* true when a statement was opened from the review list */
 const go=d=>{if(i===Q.length&&d>0)done=ans.every(Boolean);else if(back){i=Q.length;back=false}else i=Math.max(0,i+d);draw(true)};
-const pick=v=>{ans[i]=v;go(1)};
+const pick=v=>{tm.pick(i);ans[i]=v;go(1)};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>i<Q.length?pick(+$('rng').value):go(1);
 addEventListener('keydown',e=>{if(!done&&i<Q.length&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key))pick(+e.key);else if(e.target.id==='rng'){if(e.key==='Enter')$('next').click();else if(e.key===' '){e.preventDefault();e.target.click()}}});
 
@@ -188,8 +189,8 @@ for(const k in NEO)DEF[k]='Definition of the matching NEO facet, '+NEO[k][0]+': 
 const desc=f=>f.lv>0?f.hi:f.lv<0?f.lo:DEF[f.c];
 const score=f=>'You scored '+f.s+' out of 20 (margin ±'+f.e.toFixed(1)+'). The sample average is '+f.m.toFixed(1)+'.';
 const answers=f=>f.it.map((t,j)=>[t.replace(/^-/,''),LAB[f.raw[j]-1]]);
-const checkText=()=>R.bad?'Read this report with caution. '+(R.long.length?'You gave the same answer many times in a row ('+R.long.map(x=>x[0].toLowerCase()+': '+x[1]+' times').join('; ')+'). ':'')+(R.eo===null?'Your consistency could not be calculated. ':R.eo<0?'Your answers to similar statements tended to contradict each other, so no valid consistency score can be given. ':R.eo<.3?'Your answers to similar statements did not line up well (consistency '+num(R.eo)+', threshold .30). ':'')+'This can happen with fast answers, unfamiliar English or a mixed picture.'
-  :'Answer check passed. No unusually long run of identical answers, and similar statements were answered consistently ('+num(R.eo)+', threshold .30). This shows careful answering, not that the profile is true.';
+const checkText=()=>(tm.fast(Q.length)?WP.FAST.en+' ':'')+(R.bad?'Read this report with caution. '+(R.long.length?'You gave the same answer many times in a row ('+R.long.map(x=>x[0].toLowerCase()+': '+x[1]+' times').join('; ')+'). ':'')+(R.eo===null?'Your consistency could not be calculated. ':R.eo<0?'Your answers to similar statements tended to contradict each other, so no valid consistency score can be given. ':R.eo<.3?'Your answers to similar statements did not line up well (consistency '+num(R.eo)+', threshold .30). ':'')+'This can happen with fast answers, unfamiliar English or a mixed picture.'
+  :'Answer check passed. No unusually long run of identical answers, and similar statements were answered consistently ('+num(R.eo)+', threshold .30). This shows careful answering, not that the profile is true.');
 const diff=()=>{const s=[...R.fs].sort((a,b)=>b.z-a.z);return[s.filter(f=>f.lv>0).slice(0,5),s.filter(f=>f.lv<0).slice(-5).reverse()]};
 /* Summary. For each facet: [headline words, sentence] if high, then if low. Shortened from the descriptions above.
    A low score is null where the comparison study says the sample average is probably too high (O3, O5, A3). */
@@ -234,7 +235,7 @@ function brief(){
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 const pt=(k,r,cx,cy)=>[cx+r*Math.sin(k*2*Math.PI/5),cy-r*Math.cos(k*2*Math.PI/5)],pos=s=>(s-4)/16;
 function report(){
-  R=calc();WP.save('wp_detailed',{bad:R.bad,fs:Object.fromEntries(R.fs.map(f=>[f.c,{s:f.s,z:+f.z.toFixed(2),lv:f.lv}]))});WP.link($('txt').parentNode,'en');const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
+  R=calc();WP.save('wp_detailed',{fast:tm.fast(Q.length),bad:R.bad,fs:Object.fromEntries(R.fs.map(f=>[f.c,{s:f.s,z:+f.z.toFixed(2),lv:f.lv}]))});WP.link($('txt').parentNode,'en');const cx=220,cy=180,W=112,ps=a=>a.map(q=>q.map(n=>n.toFixed(1)).join()).join(' '),poly=g=>ps(R.ds.map((d,k)=>pt(k,W*g(d),cx,cy)));
   $('radar').setAttribute('aria-label','Five traits, you versus the sample average: '+R.ds.map(d=>d.n+' '+d.s.toFixed(1)+' versus '+d.m.toFixed(1)).join(', '));
   $('radar').innerHTML=[1,.75,.5,.25].map(g=>`<polygon points="${poly(()=>g)}" fill="${g===1?'var(--bg)':'none'}" stroke="var(--line)" stroke-width=".8"/>`).join('')
    +`<polygon points="${poly(d=>pos(d.s))}" fill="var(--red)" fill-opacity=".25" stroke="var(--red)" stroke-width="3"/><polygon points="${poly(d=>pos(d.m))}" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="6 4"/>`
@@ -281,7 +282,7 @@ else ready({save:async({filename,data})=>{const u=URL.createObjectURL(data),a=el
 $('pdf').onclick=async()=>{say('Preparing the report…');try{await dl.save({filename:'Detailed work profile.pdf',data:build(await load())});say('Report exported.')}catch(e){say(e?.code==='declined'?'Export cancelled.':e?.code==='lib'?'The PDF tool could not load. Reload the app and try again.':e?.code==='host_unavailable'?'This app cannot save files. Open the page in a browser, or copy the text.':'The export did not work here. Copy the text instead.')}};
 $('txt').onclick=async()=>{try{await navigator.clipboard.writeText(plain());say('Text copied.')}catch{say('The browser refused the copy.')}};
 $('edit').onclick=()=>{done=false;back=false;i=Q.length;draw(true)};
-let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Erase this report and start again?';return}sure=false;$('again').textContent='Start again';say('');WP.drop('wp_detailed');ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
+let sure=false;$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent='Erase this report and start again?';return}sure=false;$('again').textContent='Start again';say('');WP.drop('wp_detailed');tm.reset();ans=Q.map(()=>0);i=0;done=back=false;draw(true);scrollTo(0,0)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({i,ans,done}));
 const start=d=>{if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;i=d.i|0;done=!!d.done&&ans.every(Boolean)}draw()};
 if(hot?.ready)hot.ready(start);else start(hot?.data);

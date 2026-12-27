@@ -94,6 +94,7 @@ const X={
 en:{
   other:'Français',home:'Home',h:'Combined synthesis',
   intro:'This page combines the tests you have taken in this tab to help you think about where you stand, what you may overdo and what you could try. It is a starting point for thinking and talking, not a measurement.',
+  quick:s=>'Answered quickly, so read these results with care: '+s+'.',
   few:'Take at least two tests to see a synthesis.',
   ex:s=>'Left out, because the answers were identical or did not pass the check: '+s+'.',
   test:{detailed:'Work profile',circle:'Interpersonal style',management:'Management styles',disc:'DISC',decision:'Decision-making style'},
@@ -179,6 +180,7 @@ en:{
 fr:{
   other:'English',home:'Accueil',h:'Synthèse des tests',
   intro:'Cette page croise les tests passés dans cet onglet pour vous aider à vous situer, à voir ce que vous poussez peut-être trop loin et à choisir quoi essayer. C\'est un point de départ pour réfléchir et échanger, pas une mesure.',
+  quick:s=>'Réponses données vite, à lire avec prudence : '+s+'.',
   few:'Passez au moins deux tests pour voir une synthèse.',
   ex:s=>'Laissé de côté, car les réponses étaient identiques ou n\'ont pas passé la vérification : '+s+'.',
   test:{detailed:'Profil au travail',circle:'Style relationnel',management:'Styles de management',disc:'DISC',decision:'Style de décision'},
@@ -309,7 +311,7 @@ function calc(){
     decision:dc&&(dc.top.length?dc.top.map(k=>t.E[k]).join(t.and):t.none)
   };
   const ids=[...found.same,...found.diff].map(x=>x[0].replace(/_a$/,'')),ask=[...ids.filter(k=>t.P[k]).map(k=>t.P[k]),...t.Q].slice(0,3);
-  return{t,A,bad,ok,axes,found,stretch,say,ask};
+  return{quick:ok.filter(k=>A[k].fast).map(k=>t.test[k]).join(', '),t,A,bad,ok,axes,found,stretch,say,ask};
 }
 
 const cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1);
@@ -337,6 +339,7 @@ function draw(){
   };
 
   $('out').innerHTML=(c.bad.length?`<p style="margin-top:18px;padding:14px 16px;border:2px solid var(--red);border-radius:4px;max-width:none">${t.ex(c.bad.map(k=>t.test[k]).join(', '))}</p>`:'')
+   +(c.quick?`<p class="priv" style="margin-top:18px!important">${t.quick(c.quick)}</p>`:'')
    +(go
      ?`<section><h2>${t.posH}</h2><p class="soft">${t.posSub}</p><div style="margin-top:12px">${c.axes.map(renderAxis).join('')}</div></section>`
       +`<section><h2>${t.same}</h2>${withMore(c.found.same,cardSame,t.no.same)}</section>`
@@ -354,6 +357,7 @@ const lines=()=>{
   const c=calc(),t=c.t;
   const out=[[t.h,2],[t.intro,0]];
   if(c.bad.length)out.push([t.ex(c.bad.map(k=>t.test[k]).join(', ')),0]);
+  if(c.quick)out.push([t.quick(c.quick),0]);
   out.push([t.posH,1]);
   c.axes.forEach(a=>{const [name,lLab,rLab]=t.ax[a.id];out.push([name+' ('+lLab+' / '+rLab+')'+t.col+(a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):t.axState[a.state])+(a.base?' ['+t.base+a.base+']'+(a.id==='friction'?' '+t.priv:''):''),0])});
   out.push([t.same,1]);

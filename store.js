@@ -6,8 +6,19 @@ const WP = (() => {
   const drop = k => { try { sessionStorage.removeItem(k); } catch {} };
   const load = () => ({ detailed: get(K[0]), circle: get(K[1]), management: get(K[2]), disc: get(K[3]), decision: get(K[4]) });
   const count = () => Object.values(load()).filter(Boolean).length;
+  /* Speed check: average time to the first answer of each statement. Times stay in memory; only yes or no is saved */
+  const FAST = { en: 'You answered quickly: under 1.5 seconds per statement on average. If you did not read everything, take this result with care, or start again.', fr: 'Vous avez répondu vite : moins de 1,5 seconde par phrase en moyenne. Si vous n\'avez pas tout lu, prenez ce résultat avec prudence, ou recommencez.' };
+  const timer = () => {
+    let at = 0, on = -1, T = {};
+    return {
+      see: i => { if (i !== on) { on = i; at = performance.now(); } },
+      pick: i => { if (!(i in T) && i === on) T[i] = Math.min(performance.now() - at, 10000); },
+      reset: () => { on = -1; T = {}; },
+      fast: n => { const v = Object.values(T); return v.length === n && v.reduce((a, b) => a + b, 0) / n < 1500; }
+    };
+  };
   return {
-    load, count, drop, clear: () => K.forEach(drop),
+    timer, FAST, load, count, drop, clear: () => K.forEach(drop),
     save: (k, x) => { try { sessionStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch {} },
     /* adds the link to the synthesis under a result, once two tests are done */
     link: (box, lang) => {

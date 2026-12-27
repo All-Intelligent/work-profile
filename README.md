@@ -41,6 +41,10 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 - The answer labels, report and summary in French were translated for this project.
 - Answers are given on a slider with no handle until the first tap. The published tests did not use one.
 
+## Speed check
+
+The five tests show a note when the average time to the first answer is under 1.5 seconds per statement, a limit suggested for short statements in the [SIOP white paper on insufficient effort responding](https://www.siop.org/wp-content/uploads/2025/07/Insufficient-Effort-Responding-to-Psychological-Assessments.pdf). A pause counts as 10 seconds at most, which is our own rule. The note never blocks a result. Times stay in memory; only whether the note applies is kept in the tab, for the synthesis.
+
 ## Combined synthesis
 
 Everything in `synthesis.html` beyond the test results was written for this app, with AI assistance: the four axes, the 13 rules, the overuse traps, the stretch zones and the suggestions. They come from no published source and have not been tested.
