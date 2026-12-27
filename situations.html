@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Under pressure: work situations</title>
+<meta name="description" content="In-house reflection exercise comparing your self-rating with your instincts in three high-friction work situations, in English and French.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-wolf-192.png">
+<link rel="apple-touch-icon" href="icon-wolf-192.png">
+<meta name="theme-color" content="#0a0f1c">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--ink:#111;--soft:#4a5258;--line:#aab3b9;--red:#cf1d13}
+@supports (color:light-dark(red,red)){:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#aab3b9,#59636b);--red:light-dark(#cf1d13,#ff6a5e)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:transparent;padding:8px 18px;border-radius:4px}
+.main{background:var(--ink);color:var(--bg);font-weight:600}button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{max-width:760px;margin-inline:auto;padding:22px 16px 48px}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(22px,3.2vw,28px)}h3{font-size:19px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.top a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+#bar{height:10px;background:var(--panel);margin:18px 0}#bar b{display:block;height:100%;width:0;background:var(--red)}
+#item{min-height:2.8em;font-size:clamp(19px,2.8vw,24px);line-height:1.3;margin-top:8px}
+#ctx{margin-top:10px;padding:14px 16px;background:var(--panel);border-radius:4px}
+#opts{display:grid;gap:10px;margin:16px 0 18px}#opts button{text-align:left;padding:12px 16px;min-height:56px;line-height:1.35}#opts button:hover{background:var(--panel)}#opts .on{background:var(--ink);color:var(--bg)}
+.nav,.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.nav{justify-content:space-between}
+#brief{margin-top:18px;padding:18px;background:var(--panel);border-left:6px solid var(--red)}#brief h2{font-size:18px}#brief .big{font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:700;margin-top:8px}#brief p+p{margin-top:10px}
+section{margin-top:32px}section h3{margin-top:16px}section p{margin-top:6px}
+.oct{padding:16px 0;border-top:1px solid var(--line)}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border:1.5px solid var(--ink);border-radius:4px;margin-bottom:6px}.tag.gap{border-color:var(--red);color:var(--red)}
+#opts.sl{border:0;gap:6px}#rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+#rng::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:var(--line)}#rng::-moz-range-track{height:18px;border-radius:9px;background:var(--line)}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}#rng::-moz-range-thumb{box-sizing:border-box;width:40px;height:40px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.wait #rng::-webkit-slider-thumb{opacity:0}.wait #rng::-moz-range-thumb{opacity:0}.tk span{cursor:pointer}.wait #lab{font-weight:400;font-size:16px;color:var(--soft)}#lab{min-height:1.6em}
+.tk{display:flex;justify-content:space-between}.tk span{width:40px;text-align:center;font-weight:600}.en{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}#lab{font-size:20px;font-weight:700;text-align:center;margin:8px auto 0}
+#lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./" id="home"></a><button id="lang"></button></div>
+<h1 id="h"></h1>
+<div id="test">
+  <div id="intro"></div>
+  <p id="n" class="soft" style="margin-top:18px"></p>
+  <h2 id="item" tabindex="-1"></h2>
+  <p id="ctx" hidden></p>
+  <div id="opts"></div>
+  <div class="nav"><button id="prev"></button><button id="next" class="main"></button></div>
+  <div id="bar"><b></b></div>
+</div>
+<div id="res" hidden>
+  <div id="brief"></div>
+  <div class="btns"><button id="pdf" class="main"></button><button id="txt"></button></div>
+  <p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p>
+  <section id="det"></section>
+  <section id="plan"></section>
+  <section id="lim"></section>
+  <div class="btns"><button id="again"></button></div>
+</div>
+</main>
+<script src="store.js"></script>
+<script>
+{
+/* In-house reflection exercise: Self-rating ("ideal self") vs. high-friction work situations ("instinct under pressure").
+   Not a published or validated psychometric test. Built for reflection and team discussion. */
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const W={PRESSURE_GAP:5,CONSCIOUS_EDGE:4,TRADE_OFF:3,HIDDEN_STRENGTH:2,ALIGNED_INSTINCT:1};
+
+const X={
+en:{
+  other:'Français',home:'Home',h:'Under pressure: work situations',
+  intro:[
+    'Three short work situations. For each one, you first rate yourself on a human skill (1 to 5), then choose what you would actually do when the situation gets tense.',
+    'There is no right or wrong answer: every option has a trade-off. The goal is to notice the gap between your ideal self and your instinct under pressure.',
+    '<strong>In-house reflection exercise, not a validated test.</strong> Your answers stay on this screen. Only your summary profile stays in this tab for the combined synthesis.'
+  ],
+  step:(a,b,k)=>'Step '+a+' of '+b+(k?' · Work situation':' · Baseline self-rating'),
+  back:'Back',next:'Next',see:'See my reflection',far:'Not like me',close:'Very much like me',
+  tap:'Tap the line to answer',none:'Not answered yet. Press 1 to 5 to answer, or Space for 3',
+  LAB:['1 – Rarely true for me','2 – Occasionally true','3 – Sometimes true','4 – Often true','5 – Almost always true'],
+  brief:'Your self-awareness profile',detH:'Your 3-situation mirror',planH:'One focus for the next 7 days',
+  triggerL:'Trigger to watch for: ',habitL:'Micro-habit: ',checkL:'Friday 1-minute check-in: ',
+  checkQ:'Did I catch myself in this moment once this week? What happened when I tried the habit—or what stopped me?',
+  rated:(b,inst)=>'Baseline: '+b+'/5 · Instinct under pressure: '+inst,
+  pdf:'Export (PDF)',txt:'Copy as text',file:'Work situations reflection.pdf',again:'Start again',sure:'Erase this reflection and start again?',
+  lim:'How to read this, and its limits',
+  limits:[
+    '<strong>In-house exercise:</strong> these three scenarios, the gap logic and the archetypes were written for this app. They come from no published test and have not been scientifically validated.',
+    '<strong>No "correct" choice:</strong> every option reflects a real workplace instinct with a trade-off. The result compares your choice with your own 1–5 self-rating.',
+    '<strong>How choices are read:</strong> each option was marked in advance as close to, partly in line with, or far from the self-rating statement. That is a judgement made for this app, not a measurement, and you may disagree with it.',
+    '<strong>Use:</strong> for personal reflection and team discussion only. Never use it to hire, assess or promote anyone.'
+  ],
+  ok:'Exported.',no:'The export did not work here. Copy the text instead.',copied:'Text copied.',nocopy:'The browser refused the copy.',col:': ',
+  GAP:{
+    PRESSURE_GAP:['Pressure gap','You rated yourself {b}/5 here, yet under friction your instinct shifted to {inst}. {to}'],
+    TRADE_OFF:['The trade-off','You rated yourself {b}/5 and chose {inst}, balancing your value against another urgent need. {to}'],
+    ALIGNED_INSTINCT:['Aligned instinct','You rated yourself {b}/5 and your choice ({inst}) backed it up under pressure. Watch for overuse: {to}'],
+    HIDDEN_STRENGTH:['Hidden strength','You gave yourself a modest {b}/5, yet under pressure you chose {inst}—a grounded response. {to}'],
+    CONSCIOUS_EDGE:['Conscious edge','You rated yourself {b}/5 and chose {inst}, confirming you already know where friction trips you up. {to}']
+  },
+  ARCH:{
+    GROUNDED_REALIST:['The Grounded Realist','Your self-image matches your behavior even when friction spikes. Watch for strength overuse (staying so calm or accommodating that momentum stalls).'],
+    QUIET_ANCHOR:['The Quiet Anchor','You underrate yourself on paper, yet your actual instincts under stress are steady and mature. Build self-trust—you handle pressure better than you think.'],
+    PRESSURE_SHIFTER:['The Pressure-Shifter','You hold clear values when calm, but acute friction (critique, deadlines, hierarchy) hijacks your default. Installing a 3-second pause is your highest-leverage habit.'],
+    PRAGMATIC_BALANCER:['The Pragmatic Balancer','You instinctively negotiate between competing needs, avoiding blowups by absorbing hidden costs. Practice making those trade-offs explicit with your team.'],
+    HONEST_BUILDER:['The Honest Builder','Zero illusions—you already know exactly where workplace friction trips you up. Turn that self-awareness into small, low-stakes weekly experiments.']
+  },
+  S:[
+    {id:'regulation',skill:'Emotional regulation',
+     base:'I stay calm and curious when my work is criticized, even when the feedback feels unfair.',
+     prompt:'What do you actually do in the next 10 seconds?',
+     ctx:'You spent two weeks building a project proposal. Ten minutes into presenting it to a 10-person team, a peer interrupts: "Honestly, this misses the core point—we tried something like this last year and it flopped." The room goes quiet and everyone looks at you.',
+     cue:'The exact second you feel a spike of defensiveness during a meeting or review.',
+     opts:[
+       {a:'divergent',inst:'Competence-First',t:'Immediately point out the three key differences between your proposal and last year’s attempt.',to:'Protects your credibility, but defending immediately can look rigid and escalate tension.',h:'Take a 3-second breath and ask one clarifying question before presenting your counter-evidence.'},
+       {a:'partial',inst:'Harmony-First',t:'Say, "Fair point—let’s take that offline after the meeting," and move to the next slide.',to:'Keeps the meeting moving, but brushing past a public critique leaves doubt hanging in the room.',h:'Name one specific thing you will revisit offline so it feels like a genuine follow-up, not avoidance.'},
+       {a:'aligned',inst:'Empathy-First',t:'Pause, thank them for the context, and ask what specifically failed last year, even though it derails your agenda.',to:'Disarms ego and builds trust, but risks surrendering control of the meeting’s time and focus.',h:'Set a quick timebox: "Give me the 60-second version so we can factor it in as we go."'},
+       {a:'partial',inst:'Consensus-First',t:'Turn to the room and ask, "Does anyone else see that overlap, or should we keep walking through the new assumptions?"',to:'Shares the weight of the moment, but can feel like rallying the room against the critic.',h:'Acknowledge the critic’s point directly before opening the floor to the rest of the group.'}
+     ]},
+    {id:'empathy',skill:'Empathy & accountability',
+     base:'I balance genuine compassion for others with clear accountability for results.',
+     prompt:'What do you actually send back?',
+     ctx:'A usually reliable teammate has been noticeably quiet all week. On Friday at 4:00 PM, they message you: "Sorry, I\'m completely swamped and won\'t finish my section before Monday." Their delay directly blocks your Monday 9:00 AM client presentation.',
+     cue:'When someone else’s delay threatens your deadline or personal time.',
+     opts:[
+       {a:'divergent',inst:'Rescuer',t:'"No worries at all—send me what you have and I\'ll finish it over the weekend."',to:'Saves the deadline and feels kind, but breeds quiet resentment and hides chronic workload issues.',h:'Offer to co-work for 30 minutes instead of absorbing the entire task yourself.'},
+       {a:'partial',inst:'Results-First',t:'"I hear you\'re swamped, but I need this for Monday at 9 AM. What can you drop to get it done?"',to:'Protects your boundaries and deliverables, but can land as cold if they are dealing with a personal crisis.',h:'Pair firmness with curiosity: "What’s the biggest blocker right now, and how can we clear it?"'},
+       {a:'aligned',inst:'Caretaker',t:'Call them immediately to ask if everything is okay personally before bringing up the deadline.',to:'Deepens human connection, but delays solving an urgent operational bottleneck.',h:'Check in for two minutes, then pivot clearly: "I\'m glad you told me—now let\'s figure out Monday together."'},
+       {a:'partial',inst:'Process-First',t:'Message your manager and the teammate together to ask if the Monday presentation should be pushed back.',to:'Protects the deliverable and keeps leadership informed, but can feel like throwing a peer under the bus.',h:'Give your teammate a 5-minute heads-up before looping in a manager.'}
+     ]},
+    {id:'courage',skill:'Social courage',
+     base:'I speak up when I notice something isn\'t working, even when it feels uncomfortable.',
+     prompt:'What do you actually do?',
+     ctx:'Your team is wrapping up a draining 60-minute planning meeting. Everyone is ready to leave. A senior stakeholder proposes a launch timeline you are 90% sure is unrealistic. Two junior teammates exchange a worried glance, but nobody says a word.',
+     cue:'When everyone is nodding along to a plan you suspect won’t work.',
+     opts:[
+       {a:'partial',inst:'Candor-First',t:'Speak up directly: "I don\'t think this timeline is realistic given our current workload."',to:'Stops a bad commitment immediately, but can put a senior stakeholder on the defensive in public.',h:'Anchor pushback to a shared goal: "To make sure this launches cleanly, we need to look at capacity."'},
+       {a:'divergent',inst:'Diplomacy-First',t:'Let the meeting end on time and send a thoughtful, data-backed email to the stakeholder afterward.',to:'Avoids public friction, but leaves junior teammates feeling unsupported while a bad plan solidifies.',h:'Drop a quick placeholder in the room: "Let\'s sanity-check the dates before we lock this in."'},
+       {a:'aligned',inst:'Strategic',t:'Ask a neutral question: "Just to make sure we\'re aligned, what would we need to deprioritize to hit that date?"',to:'Surfaces reality without triggering ego, though a rushed stakeholder might brush past it with a vague answer.',h:'Have one concrete constraint ready to share if they gloss over your question.'},
+       {a:'aligned',inst:'Facilitator',t:'Say, "I\'m sensing some hesitation in the room—can we do a quick gut-check on confidence levels?"',to:'Gives quieter voices permission to speak, but risks putting junior teammates on the spot before they\'re ready.',h:'Share your own hesitation first so you absorb the initial social risk before inviting others in.'}
+     ]}
+  ]
+},
+fr:{
+  other:'English',home:'Accueil',h:'Sous pression : situations de travail',
+  intro:[
+    'Trois courtes situations de travail. Pour chacune, vous vous évaluez d\'abord sur une compétence humaine (de 1 à 5), puis vous choisissez ce que vous feriez réellement quand la tension monte.',
+    'Il n\'y a pas de bonne ou de mauvaise réponse : chaque choix comporte un compromis. L\'objectif est de repérer l\'écart entre votre idéal et votre réflexe sous pression.',
+    '<strong>Exercice de réflexion maison, non validé scientifiquement.</strong> Vos réponses restent sur cet écran. Seul votre profil résumé reste dans cet onglet pour la synthèse.'
+  ],
+  step:(a,b,k)=>'Étape '+a+' sur '+b+(k?' · Situation de travail':' · Auto-évaluation'),
+  back:'Retour',next:'Suivant',see:'Voir ma réflexion',far:'Loin de moi',close:'Très proche de moi',
+  tap:'Touchez la ligne pour répondre',none:'Pas encore de réponse. Touches 1 à 5 pour répondre, ou Espace pour 3',
+  LAB:['1 – Rarement vrai pour moi','2 – Parfois vrai','3 – Moyennement vrai','4 – Souvent vrai','5 – Presque toujours vrai'],
+  brief:'Votre profil de conscience de soi',detH:'Votre miroir sur 3 situations',planH:'Un seul axe pour les 7 prochains jours',
+  triggerL:'Déclencheur à repérer : ',habitL:'Micro-habitude : ',checkL:'Point rapide du vendredi (1 min) : ',
+  checkQ:'Est-ce que je me suis surpris dans ce moment cette semaine ? Que s\'est-il passé en essayant l\'habitude — ou qu\'est-ce qui m\'a retenu ?',
+  rated:(b,inst)=>'Auto-évaluation : '+b+'/5 · Réflexe sous pression : '+inst,
+  pdf:'Exporter (PDF)',txt:'Copier le texte',file:'Situations de travail.pdf',again:'Recommencer',sure:'Effacer cette réflexion et recommencer ?',
+  lim:'Comment lire cette réflexion, et ses limites',
+  limits:[
+    '<strong>Exercice maison :</strong> ces trois situations, la logique d\'écart et les profils ont été écrits pour cette appli. Ils ne viennent d\'aucun test publié et n\'ont pas été validés.',
+    '<strong>Pas de « bonne » réponse :</strong> chaque choix correspond à un réflexe courant avec son compromis. Le résultat compare votre choix à votre propre note de 1 à 5.',
+    '<strong>Lecture des choix :</strong> chaque option a été classée à l\'avance comme proche, en partie proche ou éloignée de la phrase d\'auto-évaluation. C\'est un jugement fait pour cette appli, pas une mesure, et vous pouvez ne pas être d\'accord.',
+    '<strong>Usage :</strong> uniquement pour réfléchir et échanger en équipe. Ne jamais l\'utiliser pour recruter, évaluer ou promouvoir.'
+  ],
+  ok:'Fichier exporté.',no:'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.',copied:'Texte copié.',nocopy:'Le navigateur a refusé la copie.',col:' : ',
+  GAP:{
+    PRESSURE_GAP:['Écart sous pression','Vous vous êtes noté {b}/5 ici, mais sous tension votre réflexe a basculé vers « {inst} ». {to}'],
+    TRADE_OFF:['Le compromis','Vous vous êtes noté {b}/5 et avez choisi « {inst} », en cherchant un équilibre face à une autre urgence. {to}'],
+    ALIGNED_INSTINCT:['Réflexe aligné','Vous vous êtes noté {b}/5 et votre choix (« {inst} ») l\'a confirmé sous pression. Attention à l\'excès : {to}'],
+    HIDDEN_STRENGTH:['Force discrète','Vous vous êtes donné un modeste {b}/5, mais sous pression vous avez choisi « {inst} » — une réaction solide. {to}'],
+    CONSCIOUS_EDGE:['Zone lucide','Vous vous êtes noté {b}/5 et avez choisi « {inst} », ce qui confirme que vous connaissez déjà vos points de friction. {to}']
+  },
+  ARCH:{
+    GROUNDED_REALIST:['Le Réaliste Ancré','Votre image de vous correspond à vos actes même quand la tension monte. Surveillez l\'excès de vos forces (rester si calme ou conciliant que l\'élan retombe).'],
+    QUIET_ANCHOR:['L\'Ancre Discrète','Vous vous sous-estimez sur le papier, mais vos réflexes réels sous stress sont posés et mûrs. Faites-vous davantage confiance : vous gérez la pression mieux que vous ne le pensez.'],
+    PRESSURE_SHIFTER:['Le Réactif sous Pression','Vos valeurs sont claires à froid, mais la friction aiguë (critique, délai, hiérarchie) active un autre pilote automatique. Installer une pause de 3 secondes est votre meilleur levier.'],
+    PRAGMATIC_BALANCER:['L\'Équilibriste Pragmatique','Vous négociez instinctivement entre besoins opposés, évitant les clashs en absorbant des coûts cachés. Entraînez-vous à rendre ces compromis explicites avec l\'équipe.'],
+    HONEST_BUILDER:['Le Bâtisseur Lucide','Aucune illusion : vous savez déjà exactement où la friction au travail vous met en difficulté. Transformez cette lucidité en petits tests sans enjeu chaque semaine.']
+  },
+  S:[
+    {id:'regulation',skill:'Régulation émotionnelle',
+     base:'Je reste calme et curieux quand mon travail est critiqué, même si le retour me semble injuste.',
+     prompt:'Que faites-vous réellement dans les 10 secondes qui suivent ?',
+     ctx:'Vous avez passé deux semaines sur une proposition de projet. Après dix minutes de présentation devant 10 personnes, un collègue coupe : « Franchement, ça passe à côté du sujet : on a essayé un truc pareil l\'an dernier et ça a planté. » Silence dans la salle, tout le monde vous regarde.',
+     cue:'La seconde exacte où vous sentez monter un réflexe défensif en réunion ou en revue.',
+     opts:[
+       {a:'divergent',inst:'Compétence d\'abord',t:'Lister immédiatement les trois différences clés entre votre proposition et l\'essai de l\'an dernier.',to:'Protège votre crédibilité, mais se défendre tout de suite peut paraître rigide et tendre l\'ambiance.',h:'Prendre 3 secondes pour respirer et poser une question de clarification avant d\'argumenter.'},
+       {a:'partial',inst:'Harmonie d\'abord',t:'Dire « Bon point, on en reparle après la réunion » et passer à la diapo suivante.',to:'Fait avancer la réunion, mais balayer une critique publique laisse le doute flotter dans la salle.',h:'Nommer un point précis que vous reprendrez à part, pour montrer un vrai suivi et non un évitement.'},
+       {a:'aligned',inst:'Empathie d\'abord',t:'Faire une pause, remercier pour le contexte et demander ce qui a échoué l\'an dernier, même si cela casse votre timing.',to:'Désarme les egos et crée de la confiance, mais risque de vous faire perdre le fil de la réunion.',h:'Fixer un cadre rapide : « Donne-moi la version en 60 secondes pour qu\'on l\'intègre au fil de l\'eau. »'},
+       {a:'partial',inst:'Consensus d\'abord',t:'Se tourner vers la salle : « Est-ce que d\'autres voient ce chevauchement, ou on continue sur les nouvelles hypothèses ? »',to:'Partage le poids du moment, mais peut donner l\'impression de liguer la salle contre le critique.',h:'Reconnaître directement le point du collègue avant d\'ouvrir la discussion au reste du groupe.'}
+     ]},
+    {id:'empathy',skill:'Empathie & responsabilité',
+     base:'J\'équilibre une vraie bienveillance envers les autres et une exigence claire sur les résultats.',
+     prompt:'Que répondez-vous réellement ?',
+     ctx:'Un collègue d\'habitude fiable est très silencieux depuis le début de la semaine. Vendredi à 16 h, il vous écrit : « Désolé, je suis complètement débordé, je ne finirai pas ma partie avant lundi. » Son retard bloque directement votre présentation client de lundi à 9 h.',
+     cue:'Quand le retard d\'un autre menace votre échéance ou votre temps personnel.',
+     opts:[
+       {a:'divergent',inst:'Sauveur',t:'« Pas de souci, envoie-moi ce que tu as et je le finirai ce week-end. »',to:'Sauve l\'échéance et semble gentil, mais nourrit un ressentiment silencieux et masque les soucis de charge.',h:'Proposer de travailler ensemble 30 minutes au lieu d\'absorber toute la tâche seul.'},
+       {a:'partial',inst:'Résultat d\'abord',t:'« Je comprends que tu sois débordé, mais j\'en ai besoin lundi à 9 h. Qu\'est-ce que tu peux décaler pour le faire ? »',to:'Protège vos limites et le livrable, mais peut paraître froid si la personne traverse une crise personnelle.',h:'Associer fermeté et curiosité : « Quel est le plus gros blocage là tout de suite, et comment on le lève ? »'},
+       {a:'aligned',inst:'Soutien',t:'L\'appeler tout de suite pour demander si tout va bien sur le plan personnel avant de parler du délai.',to:'Renforce le lien humain, mais retarde la résolution d\'un blocage opérationnel urgent.',h:'Prendre deux minutes pour écouter, puis pivoter clairement : « Merci de me l\'avoir dit — voyons maintenant comment gérer lundi ensemble. »'},
+       {a:'partial',inst:'Processus d\'abord',t:'Écrire ensemble à votre manager et au collègue pour demander s\'il faut décaler la présentation de lundi.',to:'Protège le livrable et informe la hiérarchie, mais peut être vécu comme une mise en cause publique.',h:'Prévenir votre collègue 5 minutes avant d\'inclure un manager dans la boucle.'}
+     ]},
+    {id:'courage',skill:'Courage social',
+     base:'Je prends la parole quand je vois que quelque chose ne fonctionne pas, même si c\'est inconfortable.',
+     prompt:'Que faites-vous réellement ?',
+     ctx:'Votre équipe termine une réunion de planification épuisante d\'une heure. Tout le monde veut partir. Un décideur senior propose un calendrier de lancement que vous savez irréaliste à 90 %. Deux collègues juniors échangent un regard inquiet, mais personne ne dit mot.',
+     cue:'Quand tout le monde opine devant un plan dont vous doutez sérieusement.',
+     opts:[
+       {a:'partial',inst:'Franchise d\'abord',t:'Dire directement : « Je ne pense pas que ce calendrier soit réaliste vu notre charge actuelle. »',to:'Stoppe net un mauvais engagement, mais peut braquer un décideur senior en public.',h:'Ancrer la remarque sur un but commun : « Pour réussir le lancement proprement, on doit regarder notre capacité. »'},
+       {a:'divergent',inst:'Diplomatie d\'abord',t:'Laisser la réunion se terminer à l\'heure et envoyer ensuite un e-mail posé et chiffré au décideur.',to:'Évite la friction en public, mais laisse les juniors sans soutien pendant qu\'un mauvais plan se fige.',h:'Poser un jalon rapide en salle : « Vérifions les dates à tête reposée avant de les figer. »'},
+       {a:'aligned',inst:'Stratégique',t:'Poser une question neutre : « Pour être sûr qu\'on soit alignés, qu\'est-ce qu\'on dépriorise pour tenir cette date ? »',to:'Fait apparaître la réalité sans heurter l\'ego, même si un décideur pressé peut esquiver par une réponse vague.',h:'Avoir une contrainte concrète prête à citer s\'il balaie la question.'},
+       {a:'aligned',inst:'Facilitateur',t:'Dire : « Je sens un peu d\'hésitation dans la salle — on fait un tour rapide sur notre niveau de confiance ? »',to:'Donne la permission aux voix discrètes de parler, mais risque d\'exposer les juniors avant qu\'ils ne soient prêts.',h:'Partager d\'abord votre propre hésitation pour absorber le risque social avant d\'inviter les autres.'}
+     ]}
+  ]
+}};
+
+let L=/^fr/i.test(new URLSearchParams(location.search).get('lang')||navigator.language)?'fr':'en';
+let step=0,base=[0,0,0],pickIdx=[-1,-1,-1],done=false,sure=false;
+
+function evalGap(b,al){
+  if(b>=4)return al==='aligned'?'ALIGNED_INSTINCT':al==='partial'?'TRADE_OFF':'PRESSURE_GAP';
+  return al==='aligned'?'HIDDEN_STRENGTH':'CONSCIOUS_EDGE';
+}
+function calc(){
+  const t=X[L],res=t.S.map((s,k)=>{const o=s.opts[pickIdx[k]],g=evalGap(base[k],o.a);return{id:s.id,skill:s.skill,b:base[k],o,g,cue:s.cue}});
+  const c={PRESSURE_GAP:0,TRADE_OFF:0,ALIGNED_INSTINCT:0,HIDDEN_STRENGTH:0,CONSCIOUS_EDGE:0};
+  let sum=0;res.forEach(r=>{c[r.g]++;sum+=r.b});
+  const avg=sum/3,al=c.ALIGNED_INSTINCT+c.HIDDEN_STRENGTH;
+  let arch='PRAGMATIC_BALANCER';
+  if(c.PRESSURE_GAP>=2)arch='PRESSURE_SHIFTER';
+  else if(c.ALIGNED_INSTINCT>=2)arch='GROUNDED_REALIST';
+  else if(c.HIDDEN_STRENGTH>=2)arch='QUIET_ANCHOR';
+  else if(c.CONSCIOUS_EDGE>=2)arch='HONEST_BUILDER';
+  else if(c.TRADE_OFF>=2)arch='PRAGMATIC_BALANCER';
+  else if(al>=2)arch=avg<=3.3?'QUIET_ANCHOR':'GROUNDED_REALIST';
+  else if(c.PRESSURE_GAP===1)arch='PRESSURE_SHIFTER';
+  const focus=[...res].sort((a,b)=>(W[b.g]-W[a.g])||((a.g==='PRESSURE_GAP'||a.g==='TRADE_OFF')?b.b-a.b:a.b-b.b))[0];
+  return{res,arch,focus};
+}
+
+function draw(foc){
+  const t=X[L];document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';
+  $('test').hidden=done;$('res').hidden=!done;
+  if(!done){
+    const sIdx=Math.floor(step/2),isSit=step%2===1,s=t.S[sIdx];
+    $('intro').hidden=step>0;$('intro').innerHTML=t.intro.map(x=>'<p style="margin-top:12px">'+x+'</p>').join('');
+    $('n').textContent=t.step(step+1,6,isSit);
+    $('bar').firstChild.style.width=(step/6*100)+'%';
+    $('prev').textContent=t.back;$('prev').disabled=step===0;
+    $('next').textContent=step===5?t.see:t.next;
+    if(!isSit){
+      $('item').textContent=L==='fr'?'« '+s.base+' »':'"'+s.base+'"';$('ctx').hidden=true;
+      $('opts').className='sl';
+      $('opts').innerHTML='<input id="rng" type="range" min="1" max="5" step="1" aria-labelledby="item"><div class="tk" aria-hidden="true">'+[1,2,3,4,5].map(n=>'<span>'+n+'</span>').join('')+'</div><div class="en" aria-hidden="true"><span>'+t.far+'</span><span>'+t.close+'</span></div><p id="lab" aria-hidden="true"></p>';
+      const r=$('rng');let set=!!base[sIdx];
+      const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?t.LAB[v-1]:t.tap;r.setAttribute('aria-valuetext',set?t.LAB[v-1]:t.none)};
+      r.value=base[sIdx]||3;
+      /* No handle before the first answer. A tap or a sideways drag sets the nearest number; a vertical scroll does not count */
+      const yes=()=>{set=true;base[sIdx]=+r.value;show()},at=x=>{const q=r.getBoundingClientRect();r.value=Math.min(5,Math.max(1,Math.round(1+4*(x-q.left-20)/(q.width-40))));yes()};let tx=0,ty=0,was=false,val=3,side=false;
+      r.oninput=r.onclick=yes;r.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;was=set;val=r.value;side=false},{passive:true});
+      r.addEventListener('touchmove',e=>{const p=e.touches[0];if(Math.abs(p.clientX-tx)>10&&Math.abs(p.clientX-tx)>Math.abs(p.clientY-ty))side=true;if(side)at(p.clientX)},{passive:true});
+      r.addEventListener('touchend',e=>{const p=e.changedTouches[0];if(side||Math.abs(p.clientY-ty)<12)at(p.clientX);else undo()});
+      const undo=()=>{if(!side){set=was;r.value=val;base[sIdx]=was?+val:0;show()}};r.addEventListener('touchcancel',undo);
+      $('opts').querySelector('.tk').onclick=e=>at(e.clientX);show();
+      if(foc)r.focus({preventScroll:true});
+    }else{
+      $('item').textContent=s.prompt;$('ctx').hidden=false;$('ctx').textContent=s.ctx;
+      $('opts').className='';
+      $('opts').replaceChildren(...s.opts.map((o,k)=>{const b=el('button',pickIdx[sIdx]===k?'on':'',o.t);b.onclick=()=>{pickIdx[sIdx]=k;draw(false)};return b}));
+      $('next').disabled=pickIdx[sIdx]<0;
+      if(foc)$('item').focus({preventScroll:true});
+    }
+    return;
+  }
+  const c=calc(),ar=t.ARCH[c.arch];
+  WP.save('wp_situations',{arch:c.arch,gaps:Object.fromEntries(c.res.map(r=>[r.id,r.g]))});
+  WP.link($('txt').parentNode,L);
+  $('brief').innerHTML=`<h2>${t.brief}</h2><p class="big" id="head" tabindex="-1">${ar[0]}</p><p>${ar[1]}</p>`;
+  $('det').innerHTML=`<h2>${t.detH}</h2>`+c.res.map(r=>{const g=t.GAP[r.g],txt=g[1].replace('{b}',r.b).replace('{inst}',r.o.inst).replace('{to}',r.o.to);return`<div class="oct"><span class="tag${r.g==='PRESSURE_GAP'?' gap':''}">${g[0]}</span><h3>${r.skill}</h3><p class="soft">${t.rated(r.b,r.o.inst)}</p><p>${txt}</p><p><strong>${t.habitL}</strong>${r.o.h}</p></div>`}).join('');
+  $('plan').innerHTML=`<h2>${t.planH}: ${c.focus.skill}</h2><p><strong>${t.triggerL}</strong>${c.focus.cue}</p><p><strong>${t.habitL}</strong>${c.focus.o.h}</p><p><strong>${t.checkL}</strong>${t.checkQ}</p>`;
+  $('lim').innerHTML=`<h2>${t.lim}</h2><ul style="margin-top:12px">`+t.limits.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('again').textContent=t.again;sure=false;$('msg').textContent='';
+  if(foc){scrollTo(0,0);$('head').focus({preventScroll:true})}
+}
+
+$('next').onclick=()=>{if(step===5)done=true;else step++;draw(true)};
+$('prev').onclick=()=>{step=Math.max(0,step-1);draw(true)};
+$('lang').onclick=()=>{L=L==='en'?'fr':'en';draw(false)};
+$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent=X[L].sure;return}WP.drop('wp_situations');step=0;base=[0,0,0];pickIdx=[-1,-1,-1];done=false;draw(true);scrollTo(0,0)};
+addEventListener('keydown',e=>{if(done||step%2||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-5]$/.test(e.key)){base[step/2]=+e.key;step++;draw(true)}else if(e.target.id==='rng'){if(e.key==='Enter')$('next').click();else if(e.key===' '){e.preventDefault();e.target.click()}}});
+
+const strip=h=>{const e=el('div');e.innerHTML=h;return e.textContent};
+const lines=()=>{const t=X[L],c=calc(),ar=t.ARCH[c.arch];return[
+  [t.h,2],[t.brief,1],[ar[0],1],[ar[1],0],[t.detH,1],
+  ...c.res.flatMap(r=>{const g=t.GAP[r.g],txt=g[1].replace('{b}',r.b).replace('{inst}',r.o.inst).replace('{to}',r.o.to);return[[r.skill+' — '+g[0]+' ('+t.rated(r.b,r.o.inst)+')',0],[txt+' '+t.habitL+r.o.h,0]]}),
+  [t.planH+t.col+c.focus.skill,1],[t.triggerL+c.focus.cue,0],[t.habitL+c.focus.o.h,0],[t.checkL+t.checkQ,0],
+  [t.lim,1],...t.limits.map(x=>[strip(x),0])
+]};
+$('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};
+let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));
+$('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
+  for(const [s,k] of lines()){
+    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);
+    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/—/g,'-'),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+  const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.no}};
+draw(false);
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
