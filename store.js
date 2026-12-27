@@ -1,10 +1,10 @@
 /* Keeps computed scores (never the answers) in this browser tab, for the combined synthesis. Nothing is sent.
    sessionStorage is emptied when the tab or the app is closed; "Erase" empties it at once. */
 const WP = (() => {
-  const K = ['wp_detailed', 'wp_circle', 'wp_management', 'wp_disc', 'wp_decision', 'wp_situations'];
+  const K = ['wp_detailed', 'wp_circle', 'wp_management', 'wp_disc', 'wp_decision'];
   const get = k => { try { const x = JSON.parse(sessionStorage.getItem(k)); return x && x.v === 1 ? x : null; } catch { return null; } };
   const drop = k => { try { sessionStorage.removeItem(k); } catch {} };
-  const load = () => ({ detailed: get(K[0]), circle: get(K[1]), management: get(K[2]), disc: get(K[3]), decision: get(K[4]), situations: get(K[5]) });
+  const load = () => ({ detailed: get(K[0]), circle: get(K[1]), management: get(K[2]), disc: get(K[3]), decision: get(K[4]) });
   const count = () => Object.values(load()).filter(Boolean).length;
   return {
     load, count, drop, clear: () => K.forEach(drop),
