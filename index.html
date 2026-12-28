@@ -14,7 +14,7 @@
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:#050812;color:#f1f5f8;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1080px;margin-inline:auto;padding:clamp(20px,4vw,56px) max(5vw,16px)}
-header{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+header{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
 header img{width:100%;height:auto;display:block;border-radius:14px}
 h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 12px}h2{font-size:24px;line-height:1.15;margin:0 0 8px}p{margin:0;max-width:62ch}
 .pilot{display:inline-block;margin-top:14px;border:1.5px solid #5fd6e8;color:#9be9f5;border-radius:4px;padding:4px 10px;font-weight:600}
@@ -25,13 +25,13 @@ article a{margin-top:auto;align-self:start;background:#5fd6e8;color:#050812;font
 .s{color:#b7c3cf}button{font:inherit;font-weight:600;min-height:46px;color:inherit;background:transparent;border:1.5px solid #b7c3cf;border-radius:4px;padding:8px 18px;cursor:pointer;margin-top:12px}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden],html[lang=en] .fr,html[lang=fr] .en{display:none!important}.top{display:flex;justify-content:flex-end;margin-bottom:8px}.top button{margin:0}#go a{display:inline-block}
 footer{display:grid;gap:12px;color:#b7c3cf;font-size:16px}
-@media(max-width:560px){header{grid-template-columns:104px minmax(0,1fr);align-items:start}header p:not(.pilot){grid-column:1/-1}}
+@media(max-width:560px){header{grid-template-columns:minmax(0,1fr)}header img{width:min(100%,260px);margin-inline:auto}}
 </style>
 </head>
 <body>
 <main>
 <div class="top"><button id="lang"></button></div>
-<header><img src="icon-wolf-color-512.png" width="512" height="512" alt="All Intelligent">
+<header><img src="logo-all-intelligent.jpg" width="720" height="682" alt="All Intelligent">
 <div><h1><span class="en">Work profile</span><span class="fr">Profil au travail</span></h1><p class="en">Short tests to think and talk about how you work.</p><p class="fr">Des tests courts pour réfléchir et échanger sur votre façon de travailler.</p><p class="pilot"><span class="en">Pilot version</span><span class="fr">Version pilote</span></p></div></header>
 <section class="t">
 <article id="syn" style="grid-column:1/-1"><h2><span class="en">Combined synthesis</span><span class="fr">Synthèse des tests</span></h2><p class="en">Compares the five tests. Take at least two to see where your answers agree or contrast.</p><p class="fr">Compare les cinq tests. Passez-en au moins deux pour voir où vos réponses se rejoignent ou contrastent.</p><p><strong><span id="cnt"></span> <span class="en">scores ready for the synthesis</span><span class="fr">scores disponibles pour la synthèse</span></strong></p><p id="lost" class="s" hidden><span class="en">Some completed tests have no score left, because they were restarted without being finished. Finish them to include them.</span><span class="fr">Certains tests terminés n'ont plus de score, car ils ont été recommencés sans être finis. Finissez-les pour les inclure.</span></p><p id="go" hidden><a class="en" href="synthesis.html?lang=en">See the synthesis</a><a class="fr" href="synthesis.html?lang=fr">Voir la synthèse</a></p><div><button id="era" hidden style="margin:0"><span id="er1"><span class="en">Reset</span><span class="fr">Réinitialiser</span></span><span id="er2" hidden><span class="en">Erase all results and your guide?</span><span class="fr">Effacer tous les résultats et votre guide ?</span></span></button></div></article>
