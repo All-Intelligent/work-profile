@@ -55,7 +55,7 @@ footer{display:grid;gap:12px;color:#b7c3cf;font-size:16px}
 <div><button id="ins" hidden><span class="en">Install the app</span><span class="fr">Installer l'appli</span></button></div>
 </footer>
 </main>
-<script src="store.js"></script>
+<script src="store.js?v=2"></script>
 <script>
 {const H=document.documentElement,b=document.getElementById('lang'),set=l=>{H.lang=l;document.title=l==='fr'?'Profil au travail':'Work profile';b.textContent=l==='fr'?'English':'Français';b.lang=l==='fr'?'en':'fr'};
 set(/^fr/i.test(new URLSearchParams(location.search).get('lang')||navigator.language)?'fr':'en');

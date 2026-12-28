@@ -1,6 +1,6 @@
 /* Work profile: installable, offline, updates itself.
    VERSION is set by set-version.sh before each commit. */
-const VERSION = 'a5711bc1e0f0';
+const VERSION = 'e8c94752eef5';
 const CACHE = 'workprofile-' + VERSION;
 const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'decision.html', 'situations.html', 'synthesis.html', 'store.js', 'manifest.webmanifest', 'jspdf.umd.min.js',
   'icon-wolf-color-192.png', 'icon-wolf-color-512.png', 'icon-wolf-color-maskable-512.png'];
@@ -19,6 +19,11 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate') {
     /* pages: network first, checked with the server each time, so the latest version shows; saved copy when offline */
     e.respondWith(fetch(r, {cache: 'no-cache'}).catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('index.html'))));
+    return;
+  }
+  if (u.pathname.endsWith('/store.js')) {
+    /* shared code: same rule as the pages, so the two always match */
+    e.respondWith(fetch(r, {cache: 'no-cache'}).catch(() => caches.match(r, {ignoreSearch: true})));
     return;
   }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r)));

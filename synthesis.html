@@ -50,7 +50,7 @@ section{margin-top:34px}section h3{margin-top:14px}section p{margin-top:6px}
 <div class="btns" id="act"><button id="pdf" class="main"></button><button id="txt"></button><button id="era"></button></div><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p>
 <section id="lim"></section>
 </main>
-<script src="store.js"></script>
+<script src="store.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -62,7 +62,7 @@ const AXES=[
   ['direction',[['f','E3',1],['c','dom',1],['m','A'],['d','D']],[['f','E3',-1],['c','dom',-1],['m','D']]],
   ['connection',[['f','A4',-1],['f','E1',-1],['c','war',-1],['c','BC']],[['f','E1',1],['f','A4',1],['c','war',1],['m','P'],['d','S']]],
   ['pace',[['f','C6',-1],['dec','S']],[['f','C2',1],['f','C6',1],['dec','R'],['d','C']]],
-  ['friction',[['f','N2',1],['f','N6',1],['f','A1',-1],['dec','A']],[['f','N2',-1],['f','N6',-1],['f','A1',1],['f','C1',1]]]
+  ['friction',[['f','N2',1],['f','N6',1],['f','A1',-1]],[['f','N2',-1],['f','N6',-1],['f','A1',1],['f','C1',1]]]
 ];
 
 /* Cross-test rules: every group needs >=1 signal, and signals must come from >=2 distinct tests */
@@ -216,8 +216,8 @@ fr:{
     consensus:'Vos réponses vont vers l\'écoute de l\'avis des autres et les décisions prises ensemble.',
     calm_fast:'Vous dites rester calme sous pression et décider vite.',
     del_detail:'Vous tendez à déléguer, et vous valorisez aussi l\'ordre ou la prudence. Comment équilibrez-vous autonomie et suivi des détails ?',
-    auth_warm:'Vous indiquez un management directif et, en parallèle, une relation aux autres chaleureuse ou coopérative. Comment ces deux côtés se voient-ils dans votre équipe ?',
-    part_direct:'Vous aimez associer les autres aux décisions, et vous acceptez aussi l\'affrontement. Les autres savent-ils que le désaccord est bienvenu ?',
+    auth_warm:'Vous indiquez un management directif et, en parallèle, une relation aux autres chaleureuse ou coopérative. Comment ces deux aspects se manifestent-ils dans votre équipe ?',
+    part_direct:'Vous aimez associer les autres aux décisions, et vous n\'hésitez pas non plus à exprimer franchement un désaccord. Les autres savent-ils qu\'ils peuvent faire de même ?',
     assert_quiet:'Vous indiquez prendre facilement les choses en main, et préférer aussi le calme ou la discrétion. Dans quels contextes dirigez-vous avec le plus d\'aisance ?',
     careful_delay:'Vous dites peser vos décisions avec soin, et aussi avoir parfois du mal à vous lancer. Quand la réflexion vous aide-t-elle, et quand devient-elle un retard ?',careful_delay_a:'Vous dites peser vos décisions avec soin, et aussi avoir parfois du mal à vous lancer ou à décider à temps. Quand la réflexion vous aide-t-elle, et quand devient-elle un retard ?',
     intuition_facts:'Vous dites vous fier à votre intuition pour décider, et aussi être prudent avant d\'agir. Qu\'est-ce qui l\'emporte quand le temps manque ?'
@@ -351,7 +351,7 @@ function draw(){
    +`<section><h2>${t.each}</h2>${T.map(k=>`<div class="oct"><div class="hd"><h3 style="margin:0">${t.test[k]}</h3>${c.A[k]?'':`<a href="${t.url[k]}" style="color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center">${t.go}</a>`}</div><p>${c.say[k]?cap(c.say[k])+'.':c.A[k]?'–':t.take+'.'}</p></div>`).join('')}</section>`;
 
   $('lim').innerHTML=`<h2>${t.lim}</h2><ul style="margin-top:12px">`+t.limits.map(x=>`<li>${x}</li>`).join('')+'</ul>';
-  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('era').textContent=t.era;sure=false;$('pdf').hidden=$('txt').hidden=!go;$('era').hidden=!WP.count();$('msg').textContent='';
+  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('era').textContent=t.era;sure=false;$('pdf').hidden=$('txt').hidden=!go;$('era').hidden=!WP.done().length;$('msg').textContent='';
 }
 
 const lines=()=>{

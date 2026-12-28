@@ -127,7 +127,7 @@ en:{
      opts:[
        {t:'Speak up directly: "I don\'t think this timeline is realistic given our current workload."',to:'Stops a bad commitment immediately, but can put a senior stakeholder on the defensive in public.',h:'Anchor pushback to a shared goal: "To make sure this launches cleanly, we need to look at capacity."'},
        {t:'Let the meeting end on time and send a thoughtful, data-backed email to the stakeholder afterward.',to:'Avoids public friction, but leaves junior teammates feeling unsupported while a bad plan solidifies.',h:'Drop a quick placeholder in the room: "Let\'s sanity-check the dates before we lock this in."'},
-       {t:'Ask a neutral question: "Just to make sure we\'re aligned, what would we need to deprioritize to hit that date?"',to:'Surfaces reality without triggering ego, though a rushed stakeholder might brush past it with a vague answer.',h:'Have one concrete constraint ready to share if they gloss over your question.'},
+       {t:'Ask a neutral question: "Just to make sure we\'re aligned, what would we need to deprioritize to hit that date?"',to:'Raises the problem without a clash, but can be too indirect when the group needs a clear "no".',h:'Have one concrete constraint ready to share if they gloss over your question.'},
        {t:'Say, "I\'m sensing some hesitation in the room—can we do a quick gut-check on confidence levels?"',to:'Gives quieter voices permission to speak, but risks putting junior teammates on the spot before they\'re ready.',h:'Share your own hesitation first so you absorb the initial social risk before inviting others in.'}
      ]}
   ]
@@ -165,7 +165,7 @@ fr:{
        {t:'Lister immédiatement les trois différences clés entre votre proposition et l\'essai de l\'an dernier.',to:'Protège votre crédibilité, mais se défendre tout de suite peut paraître rigide et tendre l\'ambiance.',h:'Prendre 3 secondes pour respirer et poser une question de clarification avant d\'argumenter.'},
        {t:'Dire « Bon point, on en reparle après la réunion » et passer à la diapo suivante.',to:'Fait avancer la réunion, mais balayer une critique publique laisse le doute flotter dans la salle.',h:'Nommer un point précis que vous reprendrez à part, pour montrer un vrai suivi et non un évitement.'},
        {t:'Faire une pause, remercier pour le contexte et demander ce qui a échoué l\'an dernier, même si cela casse votre timing.',to:'Désarme les egos et crée de la confiance, mais risque de vous faire perdre le fil de la réunion.',h:'Fixer un cadre rapide : « Donne-moi la version en 60 secondes pour qu\'on l\'intègre au fil de l\'eau. »'},
-       {t:'Se tourner vers la salle : « Est-ce que d\'autres voient ce chevauchement, ou on continue sur les nouvelles hypothèses ? »',to:'Partage le poids du moment, mais peut donner l\'impression de liguer la salle contre le critique.',h:'Reconnaître directement le point du collègue avant d\'ouvrir la discussion au reste du groupe.'}
+       {t:'Se tourner vers la salle : « Est-ce que d\'autres voient le même lien avec l\'an dernier, ou on continue sur les nouvelles hypothèses ? »',to:'Partage le poids du moment, mais peut donner l\'impression de liguer la salle contre le critique.',h:'Reconnaître directement le point du collègue avant d\'ouvrir la discussion au reste du groupe.'}
      ]},
     {id:'empathy',skill:'Empathie & responsabilité',
      base:'J\'équilibre une vraie bienveillance envers les autres et une exigence claire sur les résultats.',
@@ -181,12 +181,12 @@ fr:{
     {id:'courage',skill:'Courage social',
      base:'Je prends la parole quand je vois que quelque chose ne fonctionne pas, même si c\'est inconfortable.',
      prompt:'Que faites-vous réellement ?',
-     ctx:'Votre équipe termine une réunion de planification épuisante d\'une heure. Tout le monde veut partir. Un décideur senior propose un calendrier de lancement que vous savez irréaliste à 90 %. Deux collègues juniors échangent un regard inquiet, mais personne ne dit mot.',
+     ctx:'Votre équipe termine une réunion de planification épuisante d\'une heure. Tout le monde veut partir. Un décideur senior propose un calendrier de lancement. Vous êtes sûr à 90 % que ce calendrier est irréaliste. Deux collègues juniors échangent un regard inquiet, mais personne ne dit mot.',
      cue:'Quand tout le monde opine devant un plan dont vous doutez sérieusement.',
      opts:[
        {t:'Dire directement : « Je ne pense pas que ce calendrier soit réaliste vu notre charge actuelle. »',to:'Stoppe net un mauvais engagement, mais peut braquer un décideur senior en public.',h:'Ancrer la remarque sur un but commun : « Pour réussir le lancement proprement, on doit regarder notre capacité. »'},
        {t:'Laisser la réunion se terminer à l\'heure et envoyer ensuite un e-mail posé et chiffré au décideur.',to:'Évite la friction en public, mais laisse les juniors sans soutien pendant qu\'un mauvais plan se fige.',h:'Poser un jalon rapide en salle : « Vérifions les dates à tête reposée avant de les figer. »'},
-       {t:'Poser une question neutre : « Pour être sûr qu\'on soit alignés, qu\'est-ce qu\'on dépriorise pour tenir cette date ? »',to:'Fait apparaître la réalité sans heurter l\'ego, même si un décideur pressé peut esquiver par une réponse vague.',h:'Avoir une contrainte concrète prête à citer s\'il balaie la question.'},
+       {t:'Poser une question neutre : « Pour être sûr qu\'on soit alignés, qu\'est-ce qu\'on dépriorise pour tenir cette date ? »',to:'Soulève le problème sans heurt, mais peut être trop indirect quand le groupe a besoin d\'un « non » clair.',h:'Avoir une contrainte concrète prête à citer s\'il balaie la question.'},
        {t:'Dire : « Je sens un peu d\'hésitation dans la salle — on fait un tour rapide sur notre niveau de confiance ? »',to:'Donne la permission aux voix discrètes de parler, mais risque d\'exposer les juniors avant qu\'ils ne soient prêts.',h:'Partager d\'abord votre propre hésitation pour absorber le risque social avant d\'inviter les autres.'}
      ]}
   ]
@@ -225,7 +225,7 @@ function draw(foc){
     }else{
       $('item').textContent=s.prompt;$('ctx').hidden=false;$('ctx').textContent=s.ctx;
       $('opts').className='';
-      $('opts').replaceChildren(...s.opts.map((o,k)=>{const b=el('button',pickIdx[sIdx]===k?'on':'',o.t);b.onclick=()=>{pickIdx[sIdx]=k;draw(false)};return b}));
+      $('opts').replaceChildren(...s.opts.map((o,k)=>{const b=el('button',pickIdx[sIdx]===k?'on':'',o.t);b.setAttribute('aria-pressed',pickIdx[sIdx]===k);b.onclick=()=>{pickIdx[sIdx]=k;draw(false);$('opts').children[k].focus({preventScroll:true})};return b}));
       $('next').disabled=pickIdx[sIdx]<0;
       if(foc)$('item').focus({preventScroll:true});
     }

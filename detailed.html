@@ -74,7 +74,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
     <div class="two"><svg id="radar" viewBox="0 0 440 340" role="img"></svg>
       <div><p>Red is you. The grey outline is the average of 320,128 US volunteers who took the published test online. The scale runs from 4 at the centre to 20 at the edge.</p>
         <p style="margin-top:10px" class="soft">Neuroticism is the published name for sensitivity to stress and strong emotion. It is not a diagnosis.</p>
-        <div class="btns"><button id="pdf" class="main" hidden>Export the full report (PDF)</button><button id="txt">Copy as text</button></div><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p></div></div>
+        <div class="btns"><button id="pdf" class="main" hidden>Export the full report (PDF)</button><button id="txt">Copy as text</button></div><p style="margin-top:12px"><strong>This report includes personal facets, such as Anger and Vulnerability. Share only what you want to discuss.</strong></p><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p></div></div>
     <div id="check"></div></section>
   <section class="band"><h2>Where you differ most from the sample</h2><p style="margin-top:8px">These are differences, not strengths or weaknesses.</p><div id="out" class="two t"></div></section>
   <div id="doms"></div>
@@ -94,7 +94,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
     <div class="btns"><button id="edit">Change my answers</button><a class="home" href="./?lang=en">Home</a> <button id="again">Start again</button></div></section>
 </div>
 </main>
-<script src="store.js"></script>
+<script src="store.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
