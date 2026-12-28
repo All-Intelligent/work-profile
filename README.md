@@ -17,7 +17,7 @@ Tests in English and French, for reflection and team discussion, in an installab
 
 ## Privacy
 
-Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores and the list of completed tests stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
+Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores, the list of completed tests and the text of the "Working with me" guide stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
 
 ## Sources
 
@@ -53,6 +53,7 @@ Everything in `synthesis.html` beyond the test results was written for this app,
 - **Four axes** (direction, connection, decision pace, under tension): the marker shows which side the results point to, not how strongly. One result is enough. "Both sides" means that results point in both directions, even within one test. An axis without results says so, and "under tension" needs the detailed work profile.
 - **Agreements, with an overuse trap, and contrasts:** each needs results from at least two tests. Those supported by the most tests come first, and any beyond two can be opened below.
 - **Stretch zones:** each needs at least two results, which can come from the same test. The one about seeking agreement is left out when the matching agreement is already shown.
+- **"Working with me" guide:** four questions with suggestions drawn from direction, connection, decision pace and a few results. No test measures these preferences, so the suggestions are guesses. Nothing enters the guide unless the person adds or writes it. "Under tension", anger and vulnerability are never used. It can be copied on its own.
 - Every point shows the results it is based on.
 - The "under tension" axis and the stretch zone on pressure use the anger and vulnerability facets. Both carry a reminder to think before sharing them, on screen and in the exports.
 

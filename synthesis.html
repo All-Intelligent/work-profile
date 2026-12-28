@@ -39,6 +39,8 @@ section{margin-top:34px}section h3{margin-top:14px}section p{margin-top:6px}
 .pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border:1.5px solid var(--ink);border-radius:4px}
 .pill.none{border-color:var(--line);color:var(--soft);font-weight:600}
 .priv{border-left:4px solid var(--ink);padding-left:10px;font-weight:600;margin-top:10px!important}details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sug{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-top:10px}.sug p{margin:0}.sug button{flex:none}button:disabled{opacity:.5;cursor:default}
+textarea{display:block;width:100%;min-height:88px;margin-top:12px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg,transparent);border:1.5px solid var(--ink);border-radius:4px;resize:vertical}
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
 </style>
 </head>
@@ -50,7 +52,7 @@ section{margin-top:34px}section h3{margin-top:14px}section p{margin-top:6px}
 <div class="btns" id="act"><button id="pdf" class="main"></button><button id="txt"></button><button id="era"></button></div><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p>
 <section id="lim"></section>
 </main>
-<script src="store.js?v=2"></script>
+<script src="store.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -90,6 +92,14 @@ const STRETCH={
   consensus_pull:[['dec','D'],['m','P'],['f','A4',1]]
 };
 
+/* "Working with me": suggestions per question. [text, axis, side] or [text, signals]. "Under tension" and anger or vulnerability are never used */
+const GUIDE={
+  brief:[['b_r','pace','right'],['b_l','pace','left'],['b_s','pace','split'],['b_c2',[['f','C2',1]]]],
+  feed:[['f_l','connection','left'],['f_r','connection','right'],['f_s','connection','split']],
+  decide:[['d_r','pace','right'],['d_l','pace','left'],['d_s','pace','split'],['d_in',[['dec','D'],['m','P']]]],
+  help:[['h_l','direction','left'],['h_r','direction','right'],['h_s','direction','split'],['h_q',[['f','E2',-1]]]]
+};
+
 const X={
 en:{
   other:'Français',home:'Home',h:'Combined synthesis',
@@ -110,6 +120,18 @@ en:{
   toward:'towards ',axState:{one:'One side',split:'Both sides',none:'Not covered by the tests you took',mid:'No clear side'},midL:'Your tests cover this axis, but no result points clearly to one side.',
   same:'What repeats across your tests, and its overuse trap',
   diff:'Contrasts worth exploring',
+  man:{
+    h:'Working with me',sub:'A short guide for the people you work with, in your own words. No test measures how you like to be briefed or given feedback, so the suggestions are only guesses from your results. Add what is true, change it, and ignore the rest. Nothing is included unless you add or write it.',
+    q:{brief:'How to brief me',feed:'How to give me feedback',decide:'How I make decisions',help:'What helps me do my best work'},
+    sug:'Suggestion: ',add:'Add',no:'Your results suggest nothing here. Write your own, or leave it empty.',copy:'Copy my guide',empty:'Your guide is empty. Add a suggestion or write something first.',done:'Guide copied.',nosave:'This browser cannot save your text. Copy it before you leave.',
+    note:'Written or chosen by me, for discussion only.',share:'Your text stays on this device until you press "Reset". The export of the whole synthesis also includes it, along with your results. To share only your guide, use this button.',
+    s:{
+      b_r:'Give me the facts and the options, with some time to think.',b_l:'Start with the main point. I will ask if I need details.',b_s:'Tell me whether you need a quick answer or a careful one.',b_c2:'Give me a clear plan, and tell me early if it changes.',
+      f_l:'Be direct and get to the point.',f_r:'Tell me what works as well as what does not.',f_s:'Be clear about the problem, and keep it friendly.',
+      d_r:'I like to compare options before I decide. Tell me the real deadline.',d_l:'I tend to decide quickly. Stop me if I am missing something important.',d_s:'Sometimes I decide fast, sometimes I take my time. Ask me which one this is.',d_in:'I like to hear what others think before I decide.',
+      h_l:'Give me room to take the lead, and tell me if I take up too much space.',h_r:'Ask for my opinion, because I may not offer it first.',h_s:'Tell me when you expect me to lead and when to leave room.',h_q:'Give me some quiet time to concentrate.'
+    }
+  },
   strH:'Possible stretch zones',
   strSub:'These are not weaknesses. Each one rests on at least two results, may protect something useful, and comes with one small thing to try.',
   each:'What each test said',take:'Not taken yet',go:'Take it',ask:'Questions to discuss with your team',
@@ -165,14 +187,14 @@ en:{
     'What kind of feedback is easiest for you to act on: direct and brief, or with context and examples?',
     'Under a tight deadline, what kind of support from your team helps you most?'
   ],
-  pdf:'Export (PDF)',txt:'Copy as text',era:'Reset',sure:'Erase the results of all tests?',file:'Combined synthesis.pdf',
+  pdf:'Export (PDF)',txt:'Copy as text',era:'Reset',sure:'Erase all results and your guide?',file:'Combined synthesis.pdf',
   lim:'How to read this, and its limits',
   limits:[
-    'The four axes, rules, overuse traps, stretch zones and suggestions on this page were written for this app. They come from no published source and have not been tested.',
+    'The four axes, rules, overuse traps, stretch zones, guide and suggestions on this page were written for this app. They come from no published source and have not been tested.',
     'The tests overlap. Four statements are identical in the work profile and interpersonal style tests, so part of their agreement is automatic. Agreement shows that you answered in a similar way, not that the result is true.',
     'The management and DISC tests are not validated. The tests also use different comparison groups, or none.',
     '"Higher" and "lower" mean compared with the American groups used by the work profile and interpersonal style tests.',
-    'Your scores and the list of completed tests stay on this device until you press "Reset", even after you close the app. Anyone who opens the app on this device can see this synthesis. On a shared device, press "Reset" when you have finished.',
+    'Your scores, the list of completed tests and your guide stay on this device until you press "Reset", even after you close the app. Anyone who opens the app on this device can see this synthesis. On a shared device, press "Reset" when you have finished.',
     'For reflection and discussion only. Do not use it to hire, assess or promote anyone.'
   ],
   ok:'Exported.',bad:'The export did not work here. Copy the text instead.',copied:'Text copied.',nocopy:'The browser refused the copy.',col:': ',sep:'; '
@@ -195,6 +217,18 @@ fr:{
   priv:'Réfléchissez avant de partager cette partie. Elle est personnelle, et rien ne vous oblige à la montrer.',toward:'plutôt ',axState:{one:'Un seul côté',split:'Des deux côtés',none:'Non couvert par les tests passés',mid:'Pas de côté net'},midL:'Vos tests couvrent cet axe, mais aucun résultat ne penche nettement d\'un côté.',
   same:'Ce qui revient d\'un test à l\'autre, et son revers',
   diff:'Des contrastes à explorer',
+  man:{
+    h:'Travailler avec moi',sub:'Un petit guide pour les personnes avec qui vous travaillez, dans vos mots. Aucun test ne mesure comment vous aimez recevoir une demande ou un retour : les suggestions sont donc de simples suppositions tirées de vos résultats. Ajoutez ce qui est vrai, modifiez-le et ignorez le reste. Rien n\'y figure sans que vous l\'ayez ajouté ou écrit.',
+    q:{brief:'Comment me présenter un sujet',feed:'Comment me faire un retour',decide:'Comment je décide',help:'Ce qui m\'aide à bien travailler'},
+    sug:'Suggestion : ',add:'Ajouter',no:'Vos résultats ne suggèrent rien ici. Écrivez votre propre texte, ou laissez vide.',copy:'Copier mon guide',empty:'Votre guide est vide. Ajoutez d\'abord une suggestion ou écrivez quelque chose.',done:'Guide copié.',nosave:'Ce navigateur ne peut pas garder votre texte. Copiez-le avant de partir.',
+    note:'Écrit ou choisi par moi, uniquement pour en discuter.',share:'Votre texte reste sur cet appareil jusqu\'à ce que vous touchiez « Réinitialiser ». L\'export de toute la synthèse le contient aussi, avec vos résultats. Pour ne partager que votre guide, utilisez ce bouton.',
+    s:{
+      b_r:'Donne-moi les faits et les options, avec un peu de temps pour réfléchir.',b_l:'Commence par l\'essentiel. Je demanderai les détails si j\'en ai besoin.',b_s:'Dis-moi s\'il te faut une réponse rapide ou une réponse réfléchie.',b_c2:'Donne-moi un plan clair, et préviens-moi tôt s\'il change.',
+      f_l:'Dis les choses clairement et va droit au but.',f_r:'Dis-moi ce qui marche autant que ce qui ne marche pas.',f_s:'Dis clairement ce qui pose problème, et garde un ton amical.',
+      d_r:'J\'aime comparer les options avant de décider. Donne-moi la vraie date limite.',d_l:'J\'ai tendance à décider vite. Arrête-moi si j\'oublie quelque chose d\'important.',d_s:'Parfois je décide vite, parfois je prends mon temps. Demande-moi dans quel cas on est.',d_in:'J\'aime entendre l\'avis des autres avant de décider.',
+      h_l:'Laisse-moi prendre les devants, et dis-moi si je prends trop de place.',h_r:'Demande-moi mon avis, car je ne le donne pas toujours en premier.',h_s:'Dis-moi quand tu attends que je mène et quand je dois laisser la place.',h_q:'Laisse-moi du temps au calme pour me concentrer.'
+    }
+  },
   strH:'Pistes pour progresser',
   strSub:'Ce ne sont pas des défauts. Chaque piste repose sur au moins deux résultats, protège peut-être quelque chose d\'utile et propose un petit essai sans enjeu.',
   each:'Ce que dit chaque test',take:'Pas encore passé',go:'Le passer',ask:'Questions pour échanger avec l\'équipe',
@@ -250,14 +284,14 @@ fr:{
     'Quel type de retour vous aide le plus à avancer : direct et bref, ou avec du contexte et des exemples ?',
     'Quand l\'échéance est serrée, quel soutien de l\'équipe vous aide le plus ?'
   ],
-  pdf:'Exporter (PDF)',txt:'Copier le texte',era:'Réinitialiser',sure:'Effacer les résultats de tous les tests ?',file:'Synthèse des tests.pdf',
+  pdf:'Exporter (PDF)',txt:'Copier le texte',era:'Réinitialiser',sure:'Effacer tous les résultats et votre guide ?',file:'Synthèse des tests.pdf',
   lim:'Comment lire cette synthèse, et ses limites',
   limits:[
-    'Les quatre axes, les règles, les revers, les pistes et les suggestions de cette page ont été écrits pour cette appli. Ils ne viennent d\'aucune source publiée et n\'ont pas été testés.',
+    'Les quatre axes, les règles, les revers, les pistes, le guide et les suggestions de cette page ont été écrits pour cette appli. Ils ne viennent d\'aucune source publiée et n\'ont pas été testés.',
     'Les tests se recoupent. Quatre phrases sont identiques dans le profil au travail et le style relationnel : une partie de leur accord est donc automatique. Un accord montre que vous avez répondu de façon semblable, pas que le résultat est vrai.',
     'Les tests de management et DISC ne sont pas validés. Les tests utilisent aussi des groupes de comparaison différents, ou aucun.',
     '« Plus haut » et « plus bas » se lisent par rapport aux groupes américains du profil au travail et du style relationnel.',
-    'Vos scores et la liste des tests terminés restent sur cet appareil jusqu\'à ce que vous touchiez « Réinitialiser », même après la fermeture de l\'appli. Toute personne qui ouvre l\'appli sur cet appareil peut voir cette synthèse. Sur un appareil partagé, touchez « Réinitialiser » quand vous avez fini.',
+    'Vos scores, la liste des tests terminés et votre guide restent sur cet appareil jusqu\'à ce que vous touchiez « Réinitialiser », même après la fermeture de l\'appli. Toute personne qui ouvre l\'appli sur cet appareil peut voir cette synthèse. Sur un appareil partagé, touchez « Réinitialiser » quand vous avez fini.',
     'Uniquement pour réfléchir et échanger. Ne pas l\'utiliser pour recruter, évaluer ou promouvoir.'
   ],
   ok:'Fichier exporté.',bad:'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.',copied:'Texte copié.',nocopy:'Le navigateur a refusé la copie.',col:' : ',sep:' ; '
@@ -311,8 +345,12 @@ function calc(){
     disc:i&&(i.top.length?i.top.map(k=>t.D[k]).join(t.and):t.none),
     decision:dc&&(dc.top.length?dc.top.map(k=>t.E[k]).join(t.and):t.none)
   };
+  const guide={};
+  for(const k in GUIDE)guide[k]=GUIDE[k].map(([id,a,side])=>{
+    if(side){const x=axes.find(y=>y.id===a);return x.state===side?[id,x.base]:null}
+    const h=a.map(hit).filter(Boolean);return h.length?[id,fmtBase(h)]:null}).filter(Boolean);
   const ids=[...found.same,...found.diff].map(x=>x[0].replace(/_a$/,'')),ask=[...ids.filter(k=>t.P[k]).map(k=>t.P[k]),...t.Q].slice(0,3);
-  return{quick:ok.filter(k=>A[k].fast).map(k=>t.test[k]).join(', '),t,A,bad,ok,axes,found,stretch,say,ask};
+  return{quick:ok.filter(k=>A[k].fast).map(k=>t.test[k]).join(', '),t,A,bad,ok,axes,found,stretch,guide,say,ask};
 }
 
 const cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1);
@@ -346,13 +384,43 @@ function draw(){
       +`<section><h2>${t.same}</h2>${withMore(c.found.same,cardSame,t.no.same)}</section>`
       +`<section><h2>${t.diff}</h2>${withMore(c.found.diff,cardDiff,t.no.diff)}</section>`
       +`<section><h2>${t.strH}</h2><p class="soft">${t.strSub}</p>${withMore(c.stretch,cardStretch,t.no.str)}</section>`
+      +'<section id="guide"></section>'
       +`<section><h2>${t.ask}</h2><ol style="padding-left:1.2em;margin:12px 0 0">${c.ask.map(x=>`<li style="margin-bottom:10px">${x}</li>`).join('')}</ol></section>`
      :`<p class="big" style="font-size:22px;font-weight:700;margin-top:24px">${t.few}</p>`)
    +`<section><h2>${t.each}</h2>${T.map(k=>`<div class="oct"><div class="hd"><h3 style="margin:0">${t.test[k]}</h3>${c.A[k]?'':`<a href="${t.url[k]}" style="color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center">${t.go}</a>`}</div><p>${c.say[k]?cap(c.say[k])+'.':c.A[k]?'–':t.take+'.'}</p></div>`).join('')}</section>`;
 
+  if(go)drawGuide(c);
   $('lim').innerHTML=`<h2>${t.lim}</h2><ul style="margin-top:12px">`+t.limits.map(x=>`<li>${x}</li>`).join('')+'</ul>';
   $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('era').textContent=t.era;sure=false;$('pdf').hidden=$('txt').hidden=!go;$('era').hidden=!WP.done().length;$('msg').textContent='';
 }
+
+/* "Working with me". The person's own text is only ever set as a value or text, never as HTML */
+let mine=WP.notes();
+const B=Object.keys(GUIDE);
+function drawGuide(c){
+  const t=c.t,m=t.man,box=$('guide');mine=WP.notes();
+  box.append(el('h2','',m.h),el('p','soft',m.sub));
+  const msg=el('p');msg.setAttribute('role','status');msg.style.minHeight='1.5em';
+  const keep=()=>{msg.textContent=WP.saveNotes(mine)?'':m.nosave};
+  B.forEach(k=>{
+    const q=el('div','oct'),h=el('h3','',m.q[k]),a=el('textarea');h.id='g_'+k;h.style.margin='0';a.rows=3;a.maxLength=600;a.setAttribute('aria-labelledby',h.id);a.value=mine[k]||'';
+    const fit=()=>{a.style.height='auto';a.style.height=Math.max(88,a.scrollHeight+4)+'px'},bs=[];
+    const sync=()=>bs.forEach(([b,s])=>b.disabled=a.value.includes(s)||a.value.length+s.length+1>600);
+    a.oninput=()=>{mine[k]=a.value.trim();keep();fit();sync()};
+    q.append(h);
+    if(!c.guide[k].length)q.append(el('p','soft',m.no));
+    c.guide[k].forEach(([id,base])=>{
+      const s=m.s[id],r=el('div','sug'),x=el('div'),b=el('button','',m.add);b.setAttribute('aria-label',m.add+t.col+s);
+      x.append(el('p','',m.sug+s),el('p','soft',t.base+base));r.append(x,b);bs.push([b,s]);q.append(r);
+      b.onclick=()=>{a.value=(a.value.trim()?a.value.trim()+'\n':'')+s;a.oninput();a.focus({preventScroll:true})};
+    });
+    q.append(a);box.append(q);fit();sync();
+  });
+  const b=el('button','main',m.copy),r=el('div','btns');b.id='mine';r.append(b);box.append(el('p','soft',m.share),r,msg);
+  b.onclick=async()=>{const g=guideText(t);if(!g.length){msg.textContent=m.empty;return}
+    try{await navigator.clipboard.writeText([m.h,...g,m.note].join('\n\n'));msg.textContent=m.done}catch{msg.textContent=t.nocopy}};
+}
+const guideText=t=>B.filter(k=>mine[k]).map(k=>t.man.q[k]+t.col.trimEnd()+'\n'+mine[k]);
 
 const lines=()=>{
   const c=calc(),t=c.t;
@@ -370,6 +438,7 @@ const lines=()=>{
   out.push([t.strH,1]);
   if(c.stretch.length)c.stretch.forEach(([id,b])=>{const st=t.ST[id];out.push([st[0]+' '+t.protL+st[1]+' '+t.tryL+st[2]+' ('+t.base+b+')'+(id==='stress_load'?' '+t.priv:''),0])});
   else out.push([t.no.str,0]);
+  const g=guideText(t);if(g.length)out.push([t.man.h,1],...g.flatMap(x=>x.split('\n')).map(x=>[x,0]),[t.man.note,0]);
   out.push([t.ask,1],...c.ask.map((x,k)=>[(k+1)+'. '+x,0]));
   out.push([t.each,1],...T.map(k=>[t.test[k]+t.col+(c.say[k]||(c.A[k]?'-':t.take))+'.',0]));
   out.push([t.lim,1],...t.limits.map(x=>[x,0]));
@@ -383,7 +452,7 @@ let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script')
 $('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
   for(const [s,k] of lines()){
     const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);
-    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' ').replace(/—/g,'-'),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' ').replace(/—/g,'-').replace(/[\u{10000}-\u{10ffff}\ufe0f\u200d]/gu,''),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
   const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.bad}};
 addEventListener('pageshow',e=>{if(e.persisted)draw()});
 draw();

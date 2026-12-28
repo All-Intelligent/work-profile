@@ -86,6 +86,7 @@ en:{
   LAB:['1 – Rarely true for me','2 – Occasionally true','3 – Sometimes true','4 – Often true','5 – Almost always true'],
   brief:'In short',head:'Here are your three choices, next to how you rated yourself.',sub:'There is no score and no profile. Look at what each choice protects and what it costs.',detH:'Your three situations',planH:'One habit for the next 7 days',pickL:'Pick the one habit above that would help you most, and try it this week.',
   triggerL:'Trigger to watch for: ',habitL:'Micro-habit: ',checkL:'Friday 1-minute check-in: ',
+  cmpL:'Compare with your synthesis: ',cmpQ:'Does what you chose here match what your tests say? Where is it the same, and where does it shift? A choice on a screen is not proof of what you would really do.',cmpN:'If you want to keep this result, export it first: opening the synthesis erases it.',cmpA:'Open the synthesis',
   checkQ:'Did I catch myself in this moment once this week? What happened when I tried the habit—or what stopped me?',
   rated:b=>'You rated yourself '+b+'/5 on: ',chose:'You chose: ',cost:'Trade-off: ',match:'Does this choice fit how you rated yourself? Only you can judge.',
   pdf:'Export (PDF)',txt:'Copy as text',file:'Work situations reflection.pdf',again:'Start again',edit:'Change my answers',sure:'Erase this reflection and start again?',
@@ -145,6 +146,7 @@ fr:{
   LAB:['1 – Rarement vrai pour moi','2 – Parfois vrai','3 – Moyennement vrai','4 – Souvent vrai','5 – Presque toujours vrai'],
   brief:'En bref',head:'Voici vos trois choix, à côté de votre auto-évaluation.',sub:'Il n\'y a ni score ni profil. Regardez ce que chaque choix protège et ce qu\'il coûte.',detH:'Vos trois situations',planH:'Une habitude pour les 7 prochains jours',pickL:'Choisissez ci-dessus l\'habitude qui vous aiderait le plus, et essayez-la cette semaine.',
   triggerL:'Déclencheur à repérer : ',habitL:'Micro-habitude : ',checkL:'Point rapide du vendredi (1 min) : ',
+  cmpL:'À comparer avec votre synthèse : ',cmpQ:'Vos choix ici ressemblent-ils à ce que disent vos tests ? Où est-ce pareil, et où est-ce différent ? Un choix sur un écran ne prouve pas ce que vous feriez vraiment.',cmpN:'Pour garder ce résultat, exportez-le d\'abord : ouvrir la synthèse l\'efface.',cmpA:'Ouvrir la synthèse',
   checkQ:'Est-ce que je me suis surpris dans ce moment cette semaine ? Que s\'est-il passé en essayant l\'habitude — ou qu\'est-ce qui m\'a retenu ?',
   rated:b=>'Vous vous êtes noté '+b+'/5 sur : ',chose:'Vous avez choisi : ',cost:'Compromis : ',match:'Ce choix correspond-il à votre auto-évaluation ? Vous seul pouvez en juger.',
   pdf:'Exporter (PDF)',txt:'Copier le texte',file:'Situations de travail.pdf',again:'Recommencer',edit:'Modifier mes réponses',sure:'Effacer cette réflexion et recommencer ?',
@@ -234,7 +236,7 @@ function draw(foc){
   const c=calc(),q=x=>L==='fr'?'« '+x+' »':'"'+x+'"';
   $('brief').innerHTML=`<h2>${t.brief}</h2><p class="big" id="head" tabindex="-1">${t.head}</p><p>${t.sub}</p>`;
   $('det').innerHTML=`<h2>${t.detH}</h2>`+c.map(r=>`<div class="oct"><h3>${r.s.skill}</h3><p class="soft">${t.rated(r.b)}${q(r.s.base)}</p><p><strong>${t.chose}</strong>${r.o.t}</p><p><strong>${t.cost}</strong>${r.o.to}</p><p><strong>${t.triggerL}</strong>${r.s.cue}</p><p><strong>${t.habitL}</strong>${r.o.h}</p><p class="soft">${t.match}</p></div>`).join('');
-  $('plan').innerHTML=`<h2>${t.planH}</h2><p>${t.pickL}</p><p><strong>${t.checkL}</strong>${t.checkQ}</p>`;
+  $('plan').innerHTML=`<h2>${t.planH}</h2><p>${t.pickL}</p><p><strong>${t.checkL}</strong>${t.checkQ}</p><p><strong>${t.cmpL}</strong>${t.cmpQ}</p><p class="soft">${t.cmpN}</p><p><a href="synthesis.html?lang=${L}" style="color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px">${t.cmpA}</a></p>`;
   $('lim').innerHTML=`<h2>${t.lim}</h2><ul style="margin-top:12px">`+t.limits.map(x=>`<li>${x}</li>`).join('')+'</ul>';
   $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('again').textContent=t.again;$('edit').textContent=t.edit;sure=false;$('msg').textContent='';
   if(foc){scrollTo(0,0);$('head').focus({preventScroll:true})}
@@ -251,7 +253,7 @@ const strip=h=>{const e=el('div');e.innerHTML=h;return e.textContent};
 const lines=()=>{const t=X[L];return[
   [t.h,2],[t.brief,1],[t.head,0],[t.sub,0],
   ...calc().flatMap(r=>[[r.s.skill,1],[t.rated(r.b)+r.s.base,0],[t.chose+r.o.t,0],[t.cost+r.o.to,0],[t.triggerL+r.s.cue,0],[t.habitL+r.o.h,0]]),
-  [t.planH,1],[t.pickL,0],[t.checkL+t.checkQ,0],[t.lim,1],...t.limits.map(x=>[strip(x),0])
+  [t.planH,1],[t.pickL,0],[t.checkL+t.checkQ,0],[t.cmpL+t.cmpQ,0],[t.lim,1],...t.limits.map(x=>[strip(x),0])
 ]};
 $('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};
 let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));

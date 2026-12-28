@@ -1,5 +1,5 @@
-/* Keeps computed scores (never the answers) and the list of completed tests on this device, for the combined synthesis.
-   Nothing is sent. Both stay in localStorage until "Reset". */
+/* Keeps computed scores (never the answers), the list of completed tests and the text of "Working with me" on this device,
+   for the combined synthesis. Nothing is sent. All of it stays in localStorage until "Reset". */
 const WP = (() => {
   const K = ['wp_detailed', 'wp_circle', 'wp_management', 'wp_disc', 'wp_decision'];
   const get = k => { try { const x = JSON.parse(localStorage.getItem(k)); return x && x.v === 1 ? x : null; } catch { return null; } };
@@ -10,6 +10,10 @@ const WP = (() => {
   try { K.forEach(k => { const x = sessionStorage.getItem(k); if (x && !localStorage.getItem(k)) localStorage.setItem(k, x); sessionStorage.removeItem(k); }); } catch {}
   const DONE = 'wp_done';
   const done = () => { let a = []; try { const x = JSON.parse(localStorage.getItem(DONE)); if (x && x.v === 1 && Array.isArray(x.done)) a = x.done; } catch {} return K.filter(k => a.includes(k) || get(k)); };
+  /* "Working with me": only what the person wrote or added */
+  const MAN = 'wp_manual';
+  const notes = () => { try { const x = JSON.parse(localStorage.getItem(MAN)); return x && x.v === 1 && x.t ? x.t : {}; } catch { return {}; } };
+  const saveNotes = t => { try { if (Object.values(t).some(Boolean)) localStorage.setItem(MAN, JSON.stringify({ v: 1, t })); else localStorage.removeItem(MAN); return true; } catch { return false; } };
   /* Speed check: average time to the first answer of each statement. Times stay in memory; only yes or no is saved */
   const FAST = { en: 'You answered quickly: under 1.5 seconds per statement on average. If you did not read everything, take this result with care, or start again.', fr: 'Vous avez répondu vite : moins de 1,5 seconde par phrase en moyenne. Si vous n\'avez pas tout lu, prenez ce résultat avec prudence, ou recommencez.' };
   const timer = () => {
@@ -22,8 +26,8 @@ const WP = (() => {
     };
   };
   return {
-    timer, FAST, load, count, drop, done,
-    clear: () => { K.forEach(drop); try { localStorage.removeItem(DONE); } catch {} },
+    timer, FAST, load, count, drop, done, notes, saveNotes,
+    clear: () => { K.forEach(drop); try { localStorage.removeItem(DONE); localStorage.removeItem(MAN); } catch {} },
     save: (k, x) => {
       try { localStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch {}
       try { localStorage.setItem(DONE, JSON.stringify({ v: 1, done: [...new Set([...done(), k])] })); } catch {}
