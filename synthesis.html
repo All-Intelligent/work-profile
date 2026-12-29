@@ -53,7 +53,7 @@ textarea{display:block;width:100%;min-height:88px;margin-top:12px;padding:10px 1
 <section id="lim"></section>
 <p style="margin:44px 0 0;max-width:none;text-align:center"><img src="logo-all-intelligent.jpg" width="150" height="142" alt="All Intelligent" style="display:inline-block;width:150px;height:auto;border-radius:12px"></p>
 </main>
-<script src="store.js?v=3"></script>
+<script src="store.js?v=4"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -219,7 +219,7 @@ fr:{
   same:'Ce qui revient d\'un test à l\'autre, et son revers',
   diff:'Des contrastes à explorer',
   man:{
-    h:'Travailler avec moi',sub:'Un petit guide pour les personnes avec qui vous travaillez, dans vos mots. Aucun test ne mesure comment vous aimez recevoir une demande ou un retour : les suggestions sont donc de simples suppositions tirées de vos résultats. Ajoutez ce qui est vrai, modifiez-le et ignorez le reste. Rien n\'y figure sans que vous l\'ayez ajouté ou écrit.',
+    h:'Travailler avec moi',sub:'Un petit guide pour les personnes avec qui vous travaillez, dans vos mots. Aucun test ne mesure comment vous aimez qu\'on vous présente un sujet ou qu\'on vous fasse un retour : les suggestions sont donc de simples suppositions tirées de vos résultats. Ajoutez ce qui est vrai, modifiez-le et ignorez le reste. Rien n\'y figure sans que vous l\'ayez ajouté ou écrit.',
     q:{brief:'Comment me présenter un sujet',feed:'Comment me faire un retour',decide:'Comment je décide',help:'Ce qui m\'aide à bien travailler'},
     sug:'Suggestion : ',add:'Ajouter',no:'Vos résultats ne suggèrent rien ici. Écrivez votre propre texte, ou laissez vide.',copy:'Copier mon guide',empty:'Votre guide est vide. Ajoutez d\'abord une suggestion ou écrivez quelque chose.',done:'Guide copié.',nosave:'Ce navigateur ne peut pas garder votre texte. Copiez-le avant de partir.',
     note:'Écrit ou choisi par moi, uniquement pour en discuter.',share:'Votre texte reste sur cet appareil jusqu\'à ce que vous touchiez « Réinitialiser ». L\'export de toute la synthèse le contient aussi, avec vos résultats. Pour ne partager que votre guide, utilisez ce bouton.',
@@ -260,7 +260,7 @@ fr:{
   CH:{
     lead:['Prendre vite les devants peut habituer les collègues plus discrets à attendre votre signal au lieu de s\'emparer du sujet.','Dans une réunion cette semaine, laissez deux autres personnes proposer une piste avant de donner la vôtre.'],
     people:['Préserver l\'harmonie peut retarder un retour difficile ou laisser des attentes floues.','Lors de votre prochain échange de soutien, ajoutez une attente ou une limite claire.'],
-    structure:['Le goût de l\'ordre et de la prudence peut ralentir l\'équipe quand une décision « assez bonne » suffirait.','Sur une petite décision réversible cette semaine, donnez-vous 10 minutes et décidez avec ce que vous savez.'],
+    structure:['Le goût de l\'ordre et de la prudence peut ralentir l\'équipe quand une décision « suffisante » ferait l\'affaire.','Sur une petite décision réversible cette semaine, donnez-vous 10 minutes et décidez avec ce que vous savez.'],
     quick_action:['La vitesse peut faire manquer des exceptions ou bousculer les collègues plus prudents.','Avant votre prochaine décision rapide, demandez à un collègue : « Quel est le principal risque que je ne vois pas ? »'],
     calm_space:['Laisser de la place peut passer pour un manque d\'intérêt quand le groupe a besoin d\'une direction claire.','Une fois cette semaine, donnez votre avis en premier, sans attendre que les autres se positionnent.'],
     consensus:['Chercher un large accord peut devenir une façon d\'éviter une décision impopulaire.','Sur une décision qui vous revient cette semaine, tranchez, puis expliquez pourquoi.'],
@@ -429,7 +429,7 @@ const lines=()=>{
   if(c.bad.length)out.push([t.ex(c.bad.map(k=>t.test[k]).join(', ')),0]);
   if(c.quick)out.push([t.quick(c.quick),0]);
   out.push([t.posH,1]);
-  c.axes.forEach(a=>{const [name,lLab,rLab]=t.ax[a.id];out.push([name+' ('+lLab+' / '+rLab+')'+t.col+(a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):t.axState[a.state])+(a.state==='mid'?'. '+t.midL:'')+(a.base?' ['+t.base+a.base+']'+(a.id==='friction'?' '+t.priv:''):''),0])});
+  c.axes.forEach(a=>{const [name,lLab,rLab]=t.ax[a.id];out.push([name+' ('+lLab+' / '+rLab+')'+t.col+(a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):low(t.axState[a.state]))+(a.state==='mid'?'. '+t.midL:'')+(a.base?' ['+t.base+a.base+']'+(a.id==='friction'?' '+t.priv:''):''),0])});
   out.push([t.same,1]);
   if(c.found.same.length)c.found.same.forEach(([id,b])=>{const ch=t.CH[id];out.push([t.R[id]+(ch?' '+t.overL+ch[0]+' '+t.tryL+ch[1]:'')+' ('+t.base+b+')',0])});
   else out.push([t.no.same,0]);
@@ -453,7 +453,7 @@ let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script')
 $('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
   for(const [s,k] of lines()){
     const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);
-    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' ').replace(/—/g,'-').replace(/[\u{10000}-\u{10ffff}\ufe0f\u200d]/gu,''),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' ').replace(/—/g,'-').replace(/[→⇒➜]/g,'->').replace(/[←⇐]/g,'<-').replace(/\u2212/g,'-').replace(/[^\u0000-\u00ff€…–•™Œ]/gu,''),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
   const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.bad}};
 addEventListener('pageshow',e=>{if(e.persisted)draw()});
 draw();

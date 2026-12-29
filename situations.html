@@ -149,7 +149,7 @@ fr:{
   triggerL:'Déclencheur à repérer : ',habitL:'Micro-habitude : ',checkL:'Point rapide du vendredi (1 min) : ',
   cmpL:'À comparer avec votre synthèse : ',cmpQ:'Vos choix ici ressemblent-ils à ce que disent vos tests ? Où est-ce pareil, et où est-ce différent ? Un choix sur un écran ne prouve pas ce que vous feriez vraiment.',cmpN:'Pour garder ce résultat, exportez-le d\'abord : ouvrir la synthèse l\'efface.',cmpA:'Ouvrir la synthèse',
   checkQ:'Est-ce que je me suis surpris dans ce moment cette semaine ? Que s\'est-il passé en essayant l\'habitude — ou qu\'est-ce qui m\'a retenu ?',
-  rated:b=>'Vous vous êtes noté '+b+'/5 sur : ',chose:'Vous avez choisi : ',cost:'Compromis : ',match:'Ce choix correspond-il à votre auto-évaluation ? Vous seul pouvez en juger.',
+  rated:b=>'Vous vous êtes attribué '+b+'/5 sur : ',chose:'Vous avez choisi : ',cost:'Compromis : ',match:'Ce choix correspond-il à votre auto-évaluation ? C\'est à vous d\'en juger.',
   pdf:'Exporter (PDF)',txt:'Copier le texte',file:'Situations de travail.pdf',again:'Recommencer',edit:'Modifier mes réponses',sure:'Effacer cette réflexion et recommencer ?',
   lim:'Comment lire cette réflexion, et ses limites',
   limits:[
@@ -166,11 +166,11 @@ fr:{
      cue:'La seconde exacte où vous sentez monter un réflexe défensif en réunion ou en revue.',
      opts:[
        {t:'Lister immédiatement les trois différences clés entre votre proposition et l\'essai de l\'an dernier.',to:'Protège votre crédibilité, mais se défendre tout de suite peut paraître rigide et tendre l\'ambiance.',h:'Prendre 3 secondes pour respirer et poser une question de clarification avant d\'argumenter.'},
-       {t:'Dire « Bon point, on en reparle après la réunion » et passer à la diapo suivante.',to:'Fait avancer la réunion, mais balayer une critique publique laisse le doute flotter dans la salle.',h:'Nommer un point précis que vous reprendrez à part, pour montrer un vrai suivi et non un évitement.'},
-       {t:'Faire une pause, remercier pour le contexte et demander ce qui a échoué l\'an dernier, même si cela casse votre timing.',to:'Désarme les egos et crée de la confiance, mais risque de vous faire perdre le fil de la réunion.',h:'Fixer un cadre rapide : « Donne-moi la version en 60 secondes pour qu\'on l\'intègre au fil de l\'eau. »'},
-       {t:'Se tourner vers la salle : « Est-ce que d\'autres voient le même lien avec l\'an dernier, ou on continue sur les nouvelles hypothèses ? »',to:'Partage le poids du moment, mais peut donner l\'impression de liguer la salle contre le critique.',h:'Reconnaître directement le point du collègue avant d\'ouvrir la discussion au reste du groupe.'}
+       {t:'Dire « Bonne remarque, on en reparle après la réunion » et passer à la diapo suivante.',to:'Fait avancer la réunion, mais balayer une critique publique laisse le doute flotter dans la salle.',h:'Nommer un point précis que vous reprendrez à part, pour montrer un vrai suivi et non un évitement.'},
+       {t:'Faire une pause, remercier pour le contexte et demander ce qui a échoué l\'an dernier, même si cela bouscule votre déroulé.',to:'Désarme les egos et crée de la confiance, mais risque de vous faire perdre le fil de la réunion.',h:'Fixer un cadre rapide : « Donne-moi la version en 60 secondes pour qu\'on l\'intègre au fil de l\'eau. »'},
+       {t:'Se tourner vers la salle : « Est-ce que d\'autres voient le même lien avec l\'an dernier, ou on continue sur les nouvelles hypothèses ? »',to:'Partage le poids du moment, mais peut donner l\'impression de liguer la salle contre votre collègue.',h:'Reconnaître directement la remarque du collègue avant d\'ouvrir la discussion au reste du groupe.'}
      ]},
-    {id:'empathy',skill:'Empathie & responsabilité',
+    {id:'empathy',skill:'Empathie et responsabilité',
      base:'J\'équilibre une vraie bienveillance envers les autres et une exigence claire sur les résultats.',
      prompt:'Que répondez-vous réellement ?',
      ctx:'Un collègue d\'habitude fiable est très silencieux depuis le début de la semaine. Vendredi à 16 h, il vous écrit : « Désolé, je suis complètement débordé, je ne finirai pas ma partie avant lundi. » Son retard bloque directement votre présentation client de lundi à 9 h.',
@@ -178,19 +178,19 @@ fr:{
      opts:[
        {t:'« Pas de souci, envoie-moi ce que tu as et je le finirai ce week-end. »',to:'Sauve l\'échéance et semble gentil, mais peut nourrir un ressentiment silencieux à la longue et masquer les soucis de charge.',h:'Proposer de travailler ensemble 30 minutes au lieu d\'absorber toute la tâche seul.'},
        {t:'« Je comprends que tu sois débordé, mais j\'en ai besoin lundi à 9 h. Qu\'est-ce que tu peux décaler pour le faire ? »',to:'Protège vos limites et le livrable, mais peut paraître froid si la personne traverse une crise personnelle.',h:'Associer fermeté et curiosité : « Quel est le plus gros blocage là tout de suite, et comment on le lève ? »'},
-       {t:'L\'appeler tout de suite pour demander si tout va bien sur le plan personnel avant de parler du délai.',to:'Renforce le lien humain, mais retarde la résolution d\'un blocage opérationnel urgent.',h:'Prendre deux minutes pour écouter, puis pivoter clairement : « Merci de me l\'avoir dit — voyons maintenant comment gérer lundi ensemble. »'},
-       {t:'Écrire ensemble à votre manager et au collègue pour demander s\'il faut décaler la présentation de lundi.',to:'Protège le livrable et informe la hiérarchie, mais peut être vécu comme une mise en cause publique.',h:'Prévenir votre collègue 5 minutes avant d\'inclure un manager dans la boucle.'}
+       {t:'L\'appeler tout de suite pour demander si tout va bien sur le plan personnel avant de parler du délai.',to:'Renforce le lien humain, mais retarde la résolution d\'un blocage opérationnel urgent.',h:'Prendre deux minutes pour écouter, puis recentrer clairement : « Merci de me l\'avoir dit — voyons maintenant comment gérer lundi ensemble. »'},
+       {t:'Écrire ensemble à votre manager et au collègue pour demander s\'il faut décaler la présentation de lundi.',to:'Protège le livrable et informe la hiérarchie, mais peut être vécu comme une mise en cause publique.',h:'Prévenir votre collègue 5 minutes avant d\'impliquer un manager.'}
      ]},
     {id:'courage',skill:'Courage social',
      base:'Je prends la parole quand je vois que quelque chose ne fonctionne pas, même si c\'est inconfortable.',
      prompt:'Que faites-vous réellement ?',
      ctx:'Votre équipe termine une réunion de planification épuisante d\'une heure. Tout le monde veut partir. Un décideur senior propose un calendrier de lancement. Vous êtes sûr à 90 % que ce calendrier est irréaliste. Deux collègues juniors échangent un regard inquiet, mais personne ne dit mot.',
-     cue:'Quand tout le monde opine devant un plan dont vous doutez sérieusement.',
+     cue:'Quand tout le monde acquiesce devant un plan dont vous doutez sérieusement.',
      opts:[
        {t:'Dire directement : « Je ne pense pas que ce calendrier soit réaliste vu notre charge actuelle. »',to:'Stoppe net un mauvais engagement, mais peut braquer un décideur senior en public.',h:'Ancrer la remarque sur un but commun : « Pour réussir le lancement proprement, on doit regarder notre capacité. »'},
-       {t:'Laisser la réunion se terminer à l\'heure et envoyer ensuite un e-mail posé et chiffré au décideur.',to:'Évite la friction en public, mais laisse les juniors sans soutien pendant qu\'un mauvais plan se fige.',h:'Poser un jalon rapide en salle : « Vérifions les dates à tête reposée avant de les figer. »'},
-       {t:'Poser une question neutre : « Pour être sûr qu\'on soit alignés, qu\'est-ce qu\'on dépriorise pour tenir cette date ? »',to:'Soulève le problème sans heurt, mais peut être trop indirect quand le groupe a besoin d\'un « non » clair.',h:'Avoir une contrainte concrète prête à citer s\'il balaie la question.'},
-       {t:'Dire : « Je sens un peu d\'hésitation dans la salle — on fait un tour rapide sur notre niveau de confiance ? »',to:'Donne la permission aux voix discrètes de parler, mais risque d\'exposer les juniors avant qu\'ils ne soient prêts.',h:'Partager d\'abord votre propre hésitation pour absorber le risque social avant d\'inviter les autres.'}
+       {t:'Laisser la réunion se terminer à l\'heure et envoyer ensuite un e-mail posé et chiffré au décideur.',to:'Évite la friction en public, mais laisse les juniors sans soutien pendant qu\'un mauvais plan s\'installe.',h:'Poser un jalon rapide en salle : « Vérifions les dates à tête reposée avant de les figer. »'},
+       {t:'Poser une question neutre : « Pour être sûr qu\'on soit d\'accord, qu\'est-ce qu\'on met de côté pour tenir cette date ? »',to:'Soulève le problème sans heurt, mais peut être trop indirect quand le groupe a besoin d\'un « non » clair.',h:'Avoir une contrainte concrète prête à citer s\'il balaie la question.'},
+       {t:'Dire : « Je sens un peu d\'hésitation dans la salle — on fait un tour de table rapide pour voir si tout le monde y croit ? »',to:'Donne la permission aux voix discrètes de parler, mais risque d\'exposer les juniors avant qu\'ils ne soient prêts.',h:'Partager d\'abord votre propre hésitation pour absorber le risque social avant d\'inviter les autres.'}
      ]}
   ]
 }};
@@ -253,7 +253,7 @@ addEventListener('keydown',e=>{if(done||step%2||e.repeat||e.ctrlKey||e.metaKey||
 const strip=h=>{const e=el('div');e.innerHTML=h;return e.textContent};
 const lines=()=>{const t=X[L];return[
   [t.h,2],[t.brief,1],[t.head,0],[t.sub,0],
-  ...calc().flatMap(r=>[[r.s.skill,1],[t.rated(r.b)+r.s.base,0],[t.chose+r.o.t,0],[t.cost+r.o.to,0],[t.triggerL+r.s.cue,0],[t.habitL+r.o.h,0]]),
+  ...calc().flatMap(r=>[[r.s.skill,1],[t.rated(r.b)+(L==='fr'?'«\u00a0'+r.s.base+'\u00a0»':'"'+r.s.base+'"'),0],[t.chose+r.o.t,0],[t.cost+r.o.to,0],[t.triggerL+r.s.cue,0],[t.habitL+r.o.h,0]]),
   [t.planH,1],[t.pickL,0],[t.checkL+t.checkQ,0],[t.cmpL+t.cmpQ,0],[t.lim,1],...t.limits.map(x=>[strip(x),0])
 ]};
 $('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};

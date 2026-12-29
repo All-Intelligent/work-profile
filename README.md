@@ -79,6 +79,12 @@ The published translation (Thiry and Piolti, 2023) was awkward in places or shif
 | Je m'en prends aux autres | Je cherche à me venger des autres |
 | Je laisse traîner mes choses | Je laisse traîner mes affaires |
 | J'ai de la difficulté à commencer les tâches | J'ai du mal à commencer les tâches |
+| J'aime me perdre dans mes idées | J'aime laisser mon imagination s'emballer |
+| J'agis de façon téméraire | J'agis de façon folle et déchaînée |
+| Je sympathise avec les sans-abri | Je compatis avec les sans-abri |
+| J'ai de la sympathie pour les gens plus démunis que moi | J'éprouve de la compassion pour les gens plus démunis que moi |
+| Je réalise mes objectifs | Je mets mes plans à exécution |
+| J'adore l'ordre et la constance (DISC only) | J'adore l'ordre et la régularité |
 | Je n'ai pas ma langue dans ma poche (interpersonal style only) | J'ai la langue acérée |
 
 ## How it works

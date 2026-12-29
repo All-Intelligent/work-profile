@@ -25,15 +25,22 @@ const WP = (() => {
       fast: n => { const v = Object.values(T); return v.length === n && v.reduce((a, b) => a + b, 0) / n < 1500; }
     };
   };
+  /* set when the last result could not be saved (storage full or blocked) */
+  let lost = false;
+  const LOST = { en: 'This result could not be saved on this device, so the synthesis cannot use it. Export it before you leave this page.', fr: 'Ce résultat n\'a pas pu être enregistré sur cet appareil : la synthèse ne pourra pas l\'utiliser. Exportez-le avant de quitter cette page.' };
   return {
     timer, FAST, load, count, drop, done, notes, saveNotes,
     clear: () => { K.forEach(drop); try { localStorage.removeItem(DONE); localStorage.removeItem(MAN); } catch {} },
     save: (k, x) => {
-      try { localStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch {}
+      lost = false;
+      try { localStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch { lost = true; }
       try { localStorage.setItem(DONE, JSON.stringify({ v: 1, done: [...new Set([...done(), k])] })); } catch {}
     },
     /* adds the link to the synthesis under a result, once two tests are done */
     link: (box, lang) => {
+      let w = box.parentNode.querySelector('.lost');
+      if (!lost) { if (w) w.remove(); }
+      else { if (!w) { w = document.createElement('p'); w.className = 'lost'; w.setAttribute('role', 'status'); w.style.cssText = 'margin-top:12px;font-weight:700'; box.after(w); } w.textContent = LOST[lang]; }
       let a = box.querySelector('.syn');
       if (count() < 2) { if (a) a.remove(); return; }
       if (!a) { a = document.createElement('a'); a.className = 'syn'; a.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:3px'; box.append(a); }
