@@ -9,7 +9,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-wolf-color-192.png">
 <link rel="apple-touch-icon" href="icon-wolf-color-192.png">
-<meta name="theme-color" content="#0a0f1c">
 <style>
 :root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--ink:#111;--soft:#4a5258;--line:#aab3b9;--red:#cf1d13}
 @supports (color:light-dark(red,red)){:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#aab3b9,#59636b);--red:light-dark(#cf1d13,#ff6a5e)}}
@@ -41,6 +40,8 @@ section{margin-top:32px}section h3{margin-top:16px}section p{margin-top:6px}
 .tk{display:flex;justify-content:space-between}.tk span{width:40px;text-align:center;font-weight:600}.en{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}#lab{font-size:20px;font-weight:700;text-align:center;margin:8px auto 0}
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
 </style>
+<link rel="stylesheet" href="look.css?v=1">
+<script src="look.js?v=1"></script>
 </head>
 <body>
 <main>
@@ -205,7 +206,7 @@ function draw(foc){
   $('test').hidden=done;$('res').hidden=!done;
   if(!done){
     const sIdx=Math.floor(step/2),isSit=step%2===1,s=t.S[sIdx];
-    $('intro').hidden=step>0;$('intro').innerHTML=t.intro.map(x=>'<p style="margin-top:12px">'+x+'</p>').join('');
+    $('intro').hidden=step>0;$('intro').innerHTML=LOOK.intro('situations',L,t.intro);
     $('n').textContent=t.step(step+1,6,isSit);
     $('bar').firstChild.style.width=(step/6*100)+'%';
     $('prev').textContent=t.back;$('prev').disabled=step===0;

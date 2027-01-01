@@ -1,0 +1,19 @@
+/* Shared look. Loaded after each page's own styles. look.js always sets data-theme */
+:root[data-theme=light]{color-scheme:light;--bg:#eef4f7;--card:#fff;--panel:#d3e3ea;--ink:#10202f;--soft:#435668;--line:#9fb3c0;--red:#cf1d13;--acc:#0b6f83;--on:#fff;--tint:#dcecf1;--sh:#1c3a52}
+:root[data-theme=dark]{color-scheme:dark;--bg:#050812;--card:#121a2b;--panel:#1f2c44;--ink:#f1f5f8;--soft:#b7c3cf;--line:#52647c;--red:#ff6a5e;--acc:#5fd6e8;--on:#050812;--tint:#1b2941;--sh:#31506d}
+.main,#opts .on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button{border-color:var(--line)}button,.main{border-radius:8px}
+:focus-visible{outline-color:var(--acc)}
+#bar,#bar b{border-radius:5px}#bar b,.row.top1 b{background:var(--acc)}.row b{background:var(--line)}.row i,.row b{border-radius:8px}
+#rng::-webkit-slider-thumb{background:var(--acc);box-shadow:0 0 0 2px var(--acc)}#rng::-moz-range-thumb{background:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+#opts button{background:var(--card)}#opts .on,#opts .on:hover{background:var(--acc)}
+.draw{display:block;flex:none;width:96px;height:80px;padding:8px;border-radius:12px;background:var(--tint)}.draw .sh{fill:var(--sh)}
+.top #theme{display:inline-flex;align-items:center;gap:8px;margin-left:auto}#theme svg{width:20px;height:20px}
+.about{display:flex;gap:16px;align-items:center;margin-top:16px}.about p{font-size:18px;line-height:1.4}
+#intro>p{margin-top:12px}#intro details{margin-top:4px}#intro details p{margin:0 0 10px;color:var(--soft)}
+#intro summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+main #brief{background:var(--card);border-left:0;border-radius:12px}
+/* the wolf of the logo presents the results, always with the same expression */
+#brief h2,.wolf{display:flex;align-items:center;gap:16px}
+#brief h2::before,.wolf::before{content:"";flex:none;width:72px;height:72px;border-radius:50%;background:#050812 url(icon-wolf-color-192.png) center/cover;box-shadow:0 0 0 2px var(--line)}
+.wolf{margin-top:16px}.wolf p{margin:0!important}

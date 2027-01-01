@@ -1,8 +1,8 @@
 /* Work profile: installable, offline, updates itself.
    VERSION is set by set-version.sh before each commit. */
-const VERSION = '0a0dc552fbf0';
+const VERSION = '6fcf1c7079c5';
 const CACHE = 'workprofile-' + VERSION;
-const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'decision.html', 'situations.html', 'synthesis.html', 'store.js', 'manifest.webmanifest', 'jspdf.umd.min.js',
+const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'decision.html', 'situations.html', 'synthesis.html', 'store.js', 'look.js', 'look.css', 'manifest.webmanifest', 'jspdf.umd.min.js',
   'icon-wolf-color-192.png', 'icon-wolf-color-512.png', 'icon-wolf-color-maskable-512.png', 'logo-all-intelligent.jpg'];
 
 self.addEventListener('install', e => {
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(r, {cache: 'no-cache'}).catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('index.html'))));
     return;
   }
-  if (u.pathname.endsWith('/store.js')) {
+  if (/\/(store\.js|look\.js|look\.css)$/.test(u.pathname)) {
     /* shared code: same rule as the pages, so the two always match */
     e.respondWith(fetch(r, {cache: 'no-cache'}).catch(() => caches.match(r, {ignoreSearch: true})));
     return;

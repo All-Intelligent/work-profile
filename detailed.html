@@ -9,7 +9,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-wolf-color-192.png">
 <link rel="apple-touch-icon" href="icon-wolf-color-192.png">
-<meta name="theme-color" content="#0a0f1c">
 <style>
 :root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--ink:#111;--soft:#4a5258;--line:#aab3b9;--red:#cf1d13}
 /* light colours above for phones that do not know light-dark() (before iOS 17.5) */
@@ -25,6 +24,8 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
 .soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="look.css?v=1">
+<script src="look.js?v=1"></script>
 </head>
 <body>
 <style>
@@ -43,15 +44,14 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
 </style>
 <main>
 <div id="test">
-  <section id="side"><h1>Detailed work profile</h1>
-    <div id="intro"><p style="margin-bottom:12px"><a href="./?lang=en">Home</a></p><p>104 short statements. Rate how accurately each one describes you as you generally are now, not as you wish to be.</p>
-      <p style="margin-top:12px">Tap the line or slide along it: left if a statement is far from you, right if it is close to you. There are no right or wrong answers.</p>
-      <p style="margin-top:12px"><strong>Your answers stay on this screen.</strong> Nothing is sent. Your scores, not your answers, stay on this device for the combined synthesis until you press "Reset" on the home page. You can export your report at the end.</p></div>
+  <section id="side"><div class="top"><a href="./?lang=en">Home</a></div><h1>Detailed work profile</h1>
+    <div id="intro"></div>
     <div id="bar"><b></b></div></section>
   <section id="q"><p id="n" class="soft"></p><h2 id="item" tabindex="-1"></h2><div id="opts"></div>
     <div style="display:flex;justify-content:space-between;gap:12px"><button id="prev">Back</button><button id="next" class="main">Next</button></div></section>
 </div>
 <style>
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.top a{display:inline-flex;align-items:center;min-height:44px}#test.run .top{display:none}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1140px;margin-inline:auto}.steel{background:var(--panel)}
 #res h1{font-size:clamp(32px,5.4vw,52px)}#res h2{font-size:clamp(24px,3.4vw,34px)}#res h3{font-size:19px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 48px;align-items:center;margin-top:20px}.two.t{align-items:start}
@@ -98,6 +98,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
 <script src="store.js?v=4"></script>
 <script>
 {
+document.getElementById('intro').innerHTML=LOOK.intro('detailed','en',['104 short statements. Rate how accurately each one describes you as you generally are now, not as you wish to be.','Tap the line or slide along it: left if a statement is far from you, right if it is close to you. There are no right or wrong answers.','<strong>Your answers stay on this screen.</strong> Nothing is sent. Your scores, not your answers, stay on this device for the combined synthesis until you press "Reset" on the home page. You can export your report at the end.']);
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 /* Facet: [code, name, mean, SD, alpha, statements ("-" = reverse-keyed), [observed r, 95% CI low, high (of the corrected r), samples, people; then the same five for contextual performance], high text, low text] */
 const D=[

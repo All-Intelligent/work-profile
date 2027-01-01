@@ -15,9 +15,13 @@ Tests in English and French, for reflection and team discussion, in an installab
 | Under pressure: work situations (`situations.html`) | English and French | Reflection exercise: 3 situations, each with a self-rating and 4 options. No score, nothing stored, not part of the combined synthesis. Written for this app, not published or validated |
 | Combined synthesis (`synthesis.html`) | English and French | Compares the results of at least two tests: four axes, agreements, contrasts and stretch zones, all written for this app |
 
+## Look
+
+`look.js` and `look.css` are shared by every page: light and dark themes (the device's setting until the person chooses), one drawing and one short description per test. The wolf next to a summary always has the same expression, and is not used in the exports.
+
 ## Privacy
 
-Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores, the list of completed tests and the text of the "Working with me" guide stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
+Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores, the list of completed tests and the text of the "Working with me" guide stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. The theme chosen also stays on the device, and "Reset" does not change it. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
 
 ## Sources
 

@@ -9,7 +9,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-wolf-color-192.png">
 <link rel="apple-touch-icon" href="icon-wolf-color-192.png">
-<meta name="theme-color" content="#0a0f1c">
 <style>
 :root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--ink:#111;--soft:#4a5258;--line:#aab3b9;--red:#cf1d13}
 /* light colours above for phones that do not know light-dark() (before iOS 17.5) */
@@ -46,6 +45,8 @@ section{margin-top:34px}section h3{margin-top:18px}section p{margin-top:6px}#you
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
 .fast{border-top:1.5px solid var(--ink);padding-top:10px;margin-top:14px!important}
 </style>
+<link rel="stylesheet" href="look.css?v=1">
+<script src="look.js?v=1"></script>
 </head>
 <body>
 <main>
@@ -112,7 +113,7 @@ function draw(foc){
   const t=X[L];document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('home').href='./?lang='+L;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';
   $('test').hidden=done;$('res').hidden=!done;if(!done)tm.see(i);
   if(!done){
-    $('intro').hidden=i>0||one;$('intro').innerHTML=t.intro.map(x=>'<p style="margin-top:12px">'+x+'</p>').join('');$('bar').firstChild.style.width=ans.filter(Boolean).length/N*100+'%';$('n').textContent=t.n(i+1,N)+(PUBFR.has(i+1)?'':t.mine);$('item').textContent=t.T[i];
+    $('intro').hidden=i>0||one;$('intro').innerHTML=LOOK.intro('circle',L,t.intro);$('bar').firstChild.style.width=ans.filter(Boolean).length/N*100+'%';$('n').textContent=t.n(i+1,N)+(PUBFR.has(i+1)?'':t.mine);$('item').textContent=t.T[i];
     $('opts').innerHTML='<input id="rng" type="range" min="1" max="5" step="1" aria-labelledby="item"><div class="tk" aria-hidden="true">'+[1,2,3,4,5].map(n=>'<span>'+n+'</span>').join('')+'</div><div class="en" aria-hidden="true"><span>'+t.far+'</span><span>'+t.close+'</span></div><p id="lab" aria-hidden="true"></p>';
     const r=$('rng');let set=!!ans[i];const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?t.LAB[v-1]:t.tap;r.setAttribute('aria-valuetext',set?t.LAB[v-1]:t.none)};
     r.value=ans[i]||3;

@@ -9,7 +9,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-wolf-color-192.png">
 <link rel="apple-touch-icon" href="icon-wolf-color-192.png">
-<meta name="theme-color" content="#0a0f1c">
 <style>
 :root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--ink:#111;--soft:#4a5258;--line:#aab3b9;--red:#cf1d13}
 /* light colours above for phones that do not know light-dark() (before iOS 17.5) */
@@ -43,11 +42,13 @@ section{margin-top:34px}section h3{margin-top:14px}section p{margin-top:6px}
 textarea{display:block;width:100%;min-height:88px;margin-top:12px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg,transparent);border:1.5px solid var(--ink);border-radius:4px;resize:vertical}
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
 </style>
+<link rel="stylesheet" href="look.css?v=1">
+<script src="look.js?v=1"></script>
 </head>
 <body>
 <main>
 <div class="top"><a href="./" id="home"></a><button id="lang"></button></div>
-<h1 id="h"></h1><p id="intro" style="margin-top:12px"></p>
+<h1 id="h"></h1><div class="wolf"><p id="intro"></p></div>
 <div id="out"></div>
 <div class="btns" id="act"><button id="pdf" class="main"></button><button id="txt"></button><button id="era"></button></div><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p>
 <section id="lim"></section>
