@@ -42,8 +42,9 @@ section{margin-top:34px}section h3{margin-top:14px}section p{margin-top:6px}
 textarea{display:block;width:100%;min-height:88px;margin-top:12px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg,transparent);border:1.5px solid var(--ink);border-radius:4px;resize:vertical}
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
 </style>
-<link rel="stylesheet" href="look.css?v=1">
-<script src="look.js?v=1"></script>
+<link rel="stylesheet" href="look.css?v=2">
+<script src="look.js?v=2"></script>
+<script src="charts.js?v=1"></script>
 </head>
 <body>
 <main>
@@ -54,7 +55,7 @@ textarea{display:block;width:100%;min-height:88px;margin-top:12px;padding:10px 1
 <section id="lim"></section>
 <p style="margin:44px 0 0;max-width:none;text-align:center"><img src="logo-all-intelligent.jpg" width="150" height="142" alt="All Intelligent" style="display:inline-block;width:150px;height:auto;border-radius:12px"></p>
 </main>
-<script src="store.js?v=4"></script>
+<script src="store.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -111,7 +112,7 @@ en:{
   ex:s=>'Left out, because the answers were identical or did not pass the check: '+s+'.',
   test:{detailed:'Work profile',circle:'Interpersonal style',management:'Management styles',disc:'DISC',decision:'Decision-making style'},
   url:{detailed:'detailed.html',circle:'circle.html?lang=en',management:'management.html?lang=en',disc:'disc.html?lang=en',decision:'decision.html?lang=en'},
-  posH:'Where you stand on four axes',posSub:'The marker shows which side your results point to, not how strongly. "Both sides" means they point in both directions, which may depend on the situation.',
+  posH:'Where you stand on four axes',ovH:'Your tests at a glance',ovSub:'Dashed line: average of US volunteers. Each test has its own scale: compare the styles within a test, not the tests with each other. The "Stress" trait is personal: think before you share it.',posSub:'Each drawing is a test, placed on the side it points to. This does not say how strongly. "Both sides" means your results point in both directions, which may depend on the situation.',
   ax:{
     direction:['Direction','Stepping in & steering','Leaving space & delegating'],
     connection:['Connection','Task & directness first','Warmth & harmony first'],
@@ -209,7 +210,7 @@ fr:{
   ex:s=>'Laissé de côté, car les réponses étaient identiques ou n\'ont pas passé la vérification : '+s+'.',
   test:{detailed:'Profil au travail',circle:'Style relationnel',management:'Styles de management',disc:'DISC',decision:'Style de décision'},
   url:{detailed:'profil.html',circle:'circle.html?lang=fr',management:'management.html?lang=fr',disc:'disc.html?lang=fr',decision:'decision.html?lang=fr'},
-  posH:'Où vous vous situez sur quatre axes',posSub:'Le repère montre de quel côté vont vos résultats, pas avec quelle force. « Des deux côtés » signifie qu\'ils vont dans les deux sens, peut-être selon la situation.',
+  posH:'Où vous vous situez sur quatre axes',ovH:'Vos tests en un coup d\'œil',ovSub:'Pointillés : moyenne de volontaires américains. Chaque test a sa propre échelle : comparez les styles d\'un même test, pas les tests entre eux. Le trait «\u00a0Stress\u00a0» est personnel : réfléchissez avant de le partager.',posSub:'Chaque dessin est un test, placé du côté où il penche. Cela ne dit pas avec quelle force. «\u00a0Des deux côtés\u00a0» signifie que vos résultats vont dans les deux sens, peut-être selon la situation.',
   ax:{
     direction:['Direction','Prendre la main et cadrer','Laisser de la place et déléguer'],
     connection:['Relation','Tâche et parler direct d\'abord','Chaleur et harmonie d\'abord'],
@@ -309,14 +310,15 @@ function calc(){
 
   /* 4-axis positioning ('none' = no test taken covers the axis, 'mid' = covered but no clear result; neither shows a dot; friction requires detailed) */
   const axes=AXES.map(([id,lSigs,rSigs])=>{
-    if(id==='friction'&&!d)return{id,state:'none',base:''};
+    if(id==='friction'&&!d)return{id,state:'none',base:'',l:[],r:[]};
     const lh=lSigs.map(hit).filter(Boolean),rh=rSigs.map(hit).filter(Boolean);
     const all=[...lh,...rh];
     const kind={f:'detailed',c:'circle',m:'management',d:'disc',dec:'decision'};
-    if(!all.length)return{id,state:[...lSigs,...rSigs].some(s=>ok.includes(kind[s[0]]))?'mid':'none',base:''};
+    if(!all.length)return{id,state:[...lSigs,...rSigs].some(s=>ok.includes(kind[s[0]]))?'mid':'none',base:'',l:[],r:[]};
     /* The side only. The marker has two fixed places: counting signals would measure how many tests were taken */
     const state=lh.length&&rh.length?'split':lh.length?'left':'right';
-    return{id,state,base:fmtBase(all)};
+    const by=h=>T.filter(k=>h.some(x=>x[0]===k)).map(k=>[k,h.filter(x=>x[0]===k).map(x=>x[1]).join(', ')]);
+    return{id,state,base:fmtBase(all),l:by(lh),r:by(rh)};
   });
 
   /* Cross-test agreements & contrasts (no silent truncation; sorted by distinct test count) */
@@ -361,11 +363,10 @@ function draw(){
   const c=calc(),t=c.t,go=c.ok.length>1;
   document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('home').href='./?lang='+L;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';$('intro').textContent=t.intro;
 
+  const side=(h,lab)=>`<div><strong>${lab}</strong>${h.map(([k,x])=>`<div class="sig">${LOOK.draw(k)}<span><b>${t.test[k]}</b>${cap(x)}</span></div>`).join('')}</div>`;
   const renderAxis=a=>{
-    const [name,lLab,rLab]=t.ax[a.id];
-    const bar=a.state==='none'||a.state==='mid'?'':a.state==='split'?'<i class="ax-split"></i>':`<b class="ax-dot" style="left:${a.state==='left'?25:75}%"></b>`;
-    const st=a.state==='left'?t.toward+low(lLab):a.state==='right'?t.toward+low(rLab):t.axState[a.state],cls=a.state==='split'?' split':a.state==='none'||a.state==='mid'?' none':'';
-    return`<div class="axis"><div class="hd"><h3 style="margin:0">${name}</h3><span class="pill${cls}">${a.state==='left'||a.state==='right'?t.axState.one:t.axState[a.state]}</span></div><div class="ax-tr" role="img" aria-label="${name}: ${st}"><i class="ax-mid"></i>${bar}</div><div class="ax-ends"><span${a.state==='left'?' class="on"':''}>${lLab}</span><span${a.state==='right'?' class="on"':''}>${rLab}</span></div>${a.base?`<p class="soft" style="font-size:14px">${t.base}${a.base}</p>`:a.state==='mid'?`<p class="soft" style="font-size:14px">${t.midL}</p>`:''}${a.id==='friction'&&a.base?`<p class="priv">${t.priv}</p>`:''}</div>`;
+    const [name,lLab,rLab]=t.ax[a.id],one=a.state==='left'||a.state==='right';
+    return`<div class="axc"><div class="hd"><h3 style="margin:0">${name}</h3><span class="pill${a.state==='none'||a.state==='mid'?' none':''}">${one?t.axState.one:t.axState[a.state]}</span></div><div class="two-s">${side(a.l,lLab)}${side(a.r,rLab)}</div>${a.state==='mid'?`<p class="soft" style="font-size:14px;margin-top:10px">${t.midL}</p>`:''}${a.id==='friction'&&a.base?`<p class="priv">${t.priv}</p>`:''}</div>`;
   };
 
   const cardSame=([id,b])=>{const ch=t.CH[id];return`<div class="oct"><p style="font-weight:700">${t.R[id]}</p>${ch?`<p><strong>${t.overL}</strong>${ch[0]}</p><p><strong>${t.tryL}</strong>${ch[1]}</p>`:''}<p class="soft">${t.base}${b}</p></div>`};
@@ -382,7 +383,7 @@ function draw(){
   $('out').innerHTML=(c.bad.length?`<p style="margin-top:18px;padding:14px 16px;border:2px solid var(--red);border-radius:4px;max-width:none">${t.ex(c.bad.map(k=>t.test[k]).join(', '))}</p>`:'')
    +(c.quick?`<p class="priv" style="margin-top:18px!important">${t.quick(c.quick)}</p>`:'')
    +(go
-     ?`<section><h2>${t.posH}</h2><p class="soft">${t.posSub}</p><div style="margin-top:12px">${c.axes.map(renderAxis).join('')}</div></section>`
+     ?`<section><h2>${t.ovH}</h2><p class="soft">${t.ovSub}</p>${CH.over(c.A,c.bad,t.test,t.url,L)}</section><section><h2>${t.posH}</h2><p class="soft">${t.posSub}</p><div style="margin-top:12px">${c.axes.map(renderAxis).join('')}</div></section>`
       +`<section><h2>${t.same}</h2>${withMore(c.found.same,cardSame,t.no.same)}</section>`
       +`<section><h2>${t.diff}</h2>${withMore(c.found.diff,cardDiff,t.no.diff)}</section>`
       +`<section><h2>${t.strH}</h2><p class="soft">${t.strSub}</p>${withMore(c.stretch,cardStretch,t.no.str)}</section>`
@@ -450,11 +451,16 @@ const lines=()=>{
 $('lang').onclick=()=>{L=L==='en'?'fr':'en';draw()};
 $('era').onclick=()=>{if(!sure){sure=true;$('era').textContent=X[L].sure;return}WP.clear();draw();scrollTo(0,0)};
 $('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};
+const pf=s=>s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' ').replace(/—/g,'-').replace(/[→⇒➜]/g,'->').replace(/[←⇐]/g,'<-').replace(/\u2212/g,'-').replace(/[^\u0000-\u00ff€…–•™Œ]/gu,'');
 let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));
 $('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
-  for(const [s,k] of lines()){
+  const c=calc();let L0=lines();
+  /* overview first, then the written part */
+  d.setFont('helvetica','bold');d.setFontSize(24);d.text(pf(t.h),44,y);y+=26;const para=(s,z)=>{d.setFont('helvetica','normal');d.setFontSize(z);d.setTextColor('#10202f');for(const l of d.splitTextToSize(pf(s),507)){d.text(l,44,y);y+=z*1.35}};
+  para(t.intro,10);y+=14;CH.txt(d,t.ovH,44,y,13,true);y+=16;para(t.ovSub,9);y+=14;y=CH.pdfOver(d,y,c.A,c.bad,t.test,L);d.addPage();y=56;d.setTextColor('#000000');L0=L0.slice(2);
+  for(const [s,k] of L0){
     const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);
-    for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' ').replace(/—/g,'-').replace(/[→⇒➜]/g,'->').replace(/[←⇐]/g,'<-').replace(/\u2212/g,'-').replace(/[^\u0000-\u00ff€…–•™Œ]/gu,''),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+    for(const l of d.splitTextToSize(pf(s),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
   const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.bad}};
 addEventListener('pageshow',e=>{if(e.persisted)draw()});
 draw();

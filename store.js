@@ -28,9 +28,12 @@ const WP = (() => {
   /* set when the last result could not be saved (storage full or blocked) */
   let lost = false;
   const LOST = { en: 'This result could not be saved on this device, so the synthesis cannot use it. Export it before you leave this page.', fr: 'Ce résultat n\'a pas pu être enregistré sur cet appareil : la synthèse ne pourra pas l\'utiliser. Exportez-le avant de quitter cette page.' };
+  /* "Mirror": the person's own estimate, from 1 to 5 per DISC style, and whether the DISC result already existed */
+  const MIR = 'wp_mirror';
+  const mirror = { get: () => get(MIR), drop: () => drop(MIR), save: x => { try { localStorage.setItem(MIR, JSON.stringify({ v: 1, ...x })); return true; } catch { return false; } } };
   return {
-    timer, FAST, load, count, drop, done, notes, saveNotes,
-    clear: () => { K.forEach(drop); try { localStorage.removeItem(DONE); localStorage.removeItem(MAN); } catch {} },
+    mirror, timer, FAST, load, count, drop, done, notes, saveNotes,
+    clear: () => { K.forEach(drop); drop(MIR); try { localStorage.removeItem(DONE); localStorage.removeItem(MAN); } catch {} },
     save: (k, x) => {
       lost = false;
       try { localStorage.setItem(k, JSON.stringify({ v: 1, ...x })); } catch { lost = true; }

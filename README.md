@@ -13,15 +13,18 @@ Tests in English and French, for reflection and team discussion, in an installab
 | DISC (`disc.html`) | English and French | OSPP DISC Assessment Test 1.0: 16 statements, 4 types, little scientific support |
 | Decision-making style (`decision.html`) | English and French | GDMS: 25 statements, 5 styles. French translated for this app |
 | Under pressure: work situations (`situations.html`) | English and French | Reflection exercise: 3 situations, each with a self-rating and 4 options. No score, nothing stored, not part of the combined synthesis. Written for this app, not published or validated |
+| Mirror (`mirror.html`) | English and French | Exercise: the person estimates the four DISC styles, then compares the estimate with their DISC result. No score, not part of the combined synthesis. Written for this app, not published or validated. It is not the "mirror" graph of commercial DISC reports |
 | Combined synthesis (`synthesis.html`) | English and French | Compares the results of at least two tests: four axes, agreements, contrasts and stretch zones, all written for this app |
 
 ## Look
 
 `look.js` and `look.css` are shared by every page: light and dark themes (the device's setting until the person chooses), one drawing and one short description per test. The wolf next to a summary always has the same expression, and is not used in the exports.
 
+`charts.js` holds the charts: the tests at a glance, the 26 facets on one screen and the mirror, on screen and in the PDF exports. They only show saved scores. The facet averages are the same published values as in the work profile pages.
+
 ## Privacy
 
-Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores, the list of completed tests and the text of the "Working with me" guide stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. The theme chosen also stays on the device, and "Reset" does not change it. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
+Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores, the list of completed tests the text of the "Working with me" guide and the mirror estimate stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. The theme chosen also stays on the device, and "Reset" does not change it. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
 
 ## Sources
 
@@ -54,7 +57,7 @@ The five tests show a note when the average time to the first answer is under 1.
 
 Everything in `synthesis.html` beyond the test results was written for this app, with AI assistance: the four axes, the 13 rules, the overuse traps, the stretch zones and the suggestions. They come from no published source and have not been tested.
 
-- **Four axes** (direction, connection, decision pace, under tension): the marker shows which side the results point to, not how strongly. One result is enough. "Both sides" means that results point in both directions, even within one test. An axis without results says so, and "under tension" needs the detailed work profile.
+- **Four axes** (direction, connection, decision pace, under tension): each test is drawn on the side its results point to, without saying how strongly. One result is enough. "Both sides" means that results point in both directions, even within one test. An axis without results says so, and "under tension" needs the detailed work profile.
 - **Agreements, with an overuse trap, and contrasts:** each needs results from at least two tests. Those supported by the most tests come first, and any beyond two can be opened below.
 - **Stretch zones:** each needs at least two results, which can come from the same test. The one about seeking agreement is left out when the matching agreement is already shown.
 - **"Working with me" guide:** four questions with suggestions drawn from direction, connection, decision pace and a few results. No test measures these preferences, so the suggestions are guesses. Nothing enters the guide unless the person adds or writes it. "Under tension", anger and vulnerability are never used. It can be copied on its own.

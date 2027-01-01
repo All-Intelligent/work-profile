@@ -24,8 +24,9 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
 .soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="look.css?v=1">
-<script src="look.js?v=1"></script>
+<link rel="stylesheet" href="look.css?v=2">
+<script src="look.js?v=2"></script>
+<script src="charts.js?v=1"></script>
 </head>
 <body>
 <style>
@@ -76,7 +77,8 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
         <p style="margin-top:10px" class="soft">Neuroticism is the published name for sensitivity to stress and strong emotion. It is not a diagnosis.</p>
         <div class="btns"><button id="pdf" class="main" hidden>Export the full report (PDF)</button><button id="txt">Copy as text</button></div><p style="margin-top:12px"><strong>This report includes personal facets, such as Anger and Vulnerability. Share only what you want to discuss.</strong></p><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p></div></div>
     <div id="check"></div></section>
-  <section class="band"><h2>Where you differ most from the sample</h2><p style="margin-top:8px">These are differences, not strengths or weaknesses.</p><div id="out" class="two t"></div></section>
+  <section class="band"><h2>Your 26 facets on one screen</h2><p style="margin-top:8px">Red dot: you. Grey: average range of the sample. Tap a row to open its detail.</p><div id="dots"></div></section>
+  <section class="band steel"><h2>Where you differ most from the sample</h2><p style="margin-top:8px">These are differences, not strengths or weaknesses.</p><div id="out" class="two t"></div></section>
   <div id="doms"></div>
   <section class="band"><h2>How to read this, and its limits</h2><ul id="src">
     <li><strong>Statements and scoring:</strong> IPIP-NEO-120 (Johnson, 2014), from the public-domain International Personality Item Pool. Depression, Anxiety, Immoderation and Liberalism were removed, so 104 of the 120 statements remain. <a href="https://www.ipip.ori.org/">ipip.ori.org</a></li>
@@ -95,7 +97,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
 </div>
 <p style="margin:16px 0 48px;max-width:none;text-align:center"><img src="logo-all-intelligent.jpg" width="150" height="142" alt="All Intelligent" style="display:inline-block;width:150px;height:auto;border-radius:12px"></p>
 </main>
-<script src="store.js?v=4"></script>
+<script src="store.js?v=5"></script>
 <script>
 {
 document.getElementById('intro').innerHTML=LOOK.intro('detailed','en',['104 short statements. Rate how accurately each one describes you as you generally are now, not as you wish to be.','Tap the line or slide along it: left if a statement is far from you, right if it is close to you. There are no right or wrong answers.','<strong>Your answers stay on this screen.</strong> Nothing is sent. Your scores, not your answers, stay on this device for the combined synthesis until you press "Reset" on the home page. You can export your report at the end.']);
@@ -246,9 +248,10 @@ function report(){
   $('check').textContent=checkText();$('check').className=R.bad?'bad':'';
   const [hi,lo]=diff(),li=(h,a)=>`<div><h3>${h}</h3>${a.length?'<ul>'+a.map(f=>`<li><strong>${f.n}</strong>, ${f.s} versus ${f.m.toFixed(1)}. ${desc(f)}</li>`).join('')+'</ul>':'<p style="margin-top:8px">None: every facet is around or on the other side of the average.</p>'}</div>`;
   $('out').innerHTML=li('Higher than the sample',hi)+li('Lower than the sample',lo);
-  $('doms').innerHTML=R.ds.map((d,k)=>`<section class="band${k%2?'':' steel'}"><h2>${d.n}</h2><p style="margin-top:8px">${d.s.toFixed(1)} out of 20, sample average ${d.m.toFixed(1)}. ${d.lv===null?'No higher or lower label, because facets were removed from this trait.':lvl(d)+'.'}</p><div class="fs">${d.fs.map(f=>`<article><div class="hd"><h3>${f.n}</h3><span>${lvl(f)}</span></div>
+  $('dots').innerHTML=CH.dots(R.ds,lvl,'en');$('dots').onclick=CH.openFacet;
+  $('doms').innerHTML=R.ds.map((d,k)=>`<section class="band${k%2?' steel':''}"><h2>${d.n}</h2><p style="margin-top:8px">${d.s.toFixed(1)} out of 20, sample average ${d.m.toFixed(1)}. ${d.lv===null?'No higher or lower label, because facets were removed from this trait.':lvl(d)+'.'}</p><details class="dd"><summary>Details of the ${d.fs.length} facets</summary><div class="fs">${d.fs.map(f=>`<article id="f-${f.c}"><div class="hd"><h3 tabindex="-1">${f.n}</h3><span>${lvl(f)}</span></div>
     <div class="tr" role="img" aria-label="${f.s} on a scale of 4 to 20"><i class="av" style="left:${pos(f.m-f.sd/2)*100}%;width:${f.sd/16*100}%"></i><b class="me" style="left:${pos(f.s)*100}%"></b></div><div class="ends"><span>4</span><span>Grey: average range</span><span>20</span></div>
-    <p>${score(f)} ${desc(f)}</p>${NOTE[f.c]?`<p><strong>Note:</strong> ${NOTE[f.c]}</p>`:""}<p class="soft">${research(f)}</p><details><summary>Your four answers</summary><ul>${answers(f).map(a=>`<li>${a[0]}: <strong>${a[1].toLowerCase()}</strong></li>`).join('')}</ul></details></article>`).join('')}</div></section>`).join('');
+    <p>${score(f)} ${desc(f)}</p>${NOTE[f.c]?`<p><strong>Note:</strong> ${NOTE[f.c]}</p>`:""}<p class="soft">${research(f)}</p><details><summary>Your four answers</summary><ul>${answers(f).map(a=>`<li>${a[0]}: <strong>${a[1].toLowerCase()}</strong></li>`).join('')}</ul></details></article>`).join('')}</div></details></section>`).join('');
 }
 const LIM=()=>[...$('src').children].map(x=>x.textContent);
 /* PDF report */
@@ -265,6 +268,7 @@ function build(J){
   d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor('#111111');
   R.ds.forEach((x,k)=>{const q=pt(k,Z+10,cx,cy);d.text(x.n+' '+x.s.toFixed(1),q[0],q[1]+(k===2||k===3?9:0),{align:['center','left','left','right','right'][k]})});
   y=cy+Z+26;T('Red: you. Dashed grey: average of 320,128 US volunteers. Scale from 4 at the centre to 20 at the edge.',9,false,'#4a5258',10);
+  d.addPage();CH.pdfDots(d,R.ds,60,'Your 26 facets on one page','Dot: you. Grey: average range of the sample, within half a standard deviation.');d.addPage();y=50;
   const [hi,lo]=diff();for(const [h,a] of [['Higher than the sample',hi],['Lower than the sample',lo]]){need(50);T(h,13,true,null,2);if(!a.length)T('None.',10);a.forEach(f=>T(f.n+', '+f.s+' versus '+f.m.toFixed(1)+'. '+desc(f),10,false,null,2));y+=8}
   for(const x of R.ds){need(190);y+=8;T(x.n,18,true,null,0);T(x.s.toFixed(1)+' out of 20, sample average '+x.m.toFixed(1)+'. '+(x.lv===null?'No label, because facets were removed.':lvl(x)+'.'),10,false,null,8);
     for(const f of x.fs){need(170);T(f.n+': '+lvl(f).toLowerCase(),12,true,null,-4);

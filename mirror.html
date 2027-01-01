@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mirror</title>
+<meta name="description" content="Guess your DISC profile, then compare it with your answers. An exercise written for this app, in English and French, not validated.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-wolf-color-192.png">
+<link rel="apple-touch-icon" href="icon-wolf-color-192.png">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--ink:#111;--soft:#4a5258;--line:#aab3b9;--red:#cf1d13}
+/* light colours above for phones that do not know light-dark() (before iOS 17.5) */
+@supports (color:light-dark(red,red)){:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#262c31);--ink:light-dark(#111,#f3f5f6);--soft:light-dark(#4a5258,#b3bcc3);--line:light-dark(#aab3b9,#59636b);--red:light-dark(#cf1d13,#ff6a5e)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:transparent;padding:8px 18px;border-radius:4px}
+.main{background:var(--ink);color:var(--bg);font-weight:600}button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{max-width:760px;margin-inline:auto;padding:22px 16px 48px}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(23px,3.4vw,30px)}h3{font-size:19px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.top a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+#bar{height:10px;background:var(--panel);margin:18px 0}#bar b{display:block;height:100%;width:0;background:var(--red)}
+#sit{min-height:2.4em;margin-top:6px}#opts{display:grid;gap:10px;margin:14px 0 18px}#opts button{text-align:left;padding:12px 16px;min-height:56px}#opts button:hover{background:var(--panel)}#opts .on{background:var(--ink);color:var(--bg)}
+.nav,.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#brief{margin-top:18px;padding:18px;background:var(--panel);border-left:6px solid var(--red)}#brief h2{font-size:18px}#brief .big{font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:700;margin-top:8px}#brief p+p{margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:12px}.row i{height:16px;background:var(--panel)}.row b{display:block;height:100%;background:var(--ink)}.row.top1 b{background:var(--red)}.row strong:last-child{text-align:right}
+section{margin-top:34px}section h3{margin-top:18px}section p{margin-top:6px}#yours{padding-left:1.2em}#yours li{margin-top:12px}
+#opts.sl{border:0;gap:6px}#rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+#rng::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:var(--line)}#rng::-moz-range-track{height:18px;border-radius:9px;background:var(--line)}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}#rng::-moz-range-thumb{box-sizing:border-box;width:40px;height:40px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.wait #rng::-webkit-slider-thumb{opacity:0}.wait #rng::-moz-range-thumb{opacity:0}.tk span{cursor:pointer}.wait #lab{font-weight:400;font-size:16px;color:var(--soft)}#lab{min-height:1.6em}
+.tk{display:flex;justify-content:space-between}.tk span{width:40px;text-align:center;font-weight:600}.en{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}#lab{font-size:20px;font-weight:700;text-align:center;margin:8px auto 0}
+
+#item{min-height:5.4em;font-size:clamp(20px,3vw,26px);line-height:1.25;margin-top:6px}.nav{justify-content:space-between}#circ{width:100%;max-width:520px;height:auto;display:block;margin:20px auto 0}#circ text{font-size:13px;font-weight:600;fill:var(--ink)}#circ .ax{font-weight:400;fill:var(--soft)}
+#brief ul{margin:12px 0 0;padding-left:1.1em}.oct{padding:14px 0;border-top:1px solid var(--line)}.oct .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.oct .hd span{text-align:right;font-weight:600}
+.tr{position:relative;height:20px;background:var(--panel);margin:10px 0 2px}.tr *{position:absolute;top:0;bottom:0}.tr .av{background:var(--line)}.tr .me{width:6px;margin-left:-3px;background:var(--red);top:-5px;bottom:-5px}
+#yours{list-style:none;padding:0;border-top:1px solid var(--line)}#yours button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:8px 4px}#yours li{margin:0}#yours strong{flex:none;width:40%;text-align:right}#yours button:hover{background:var(--panel)}
+#lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
+.row{grid-template-columns:minmax(0,148px) minmax(0,1fr) 56px}.row i{background:var(--panel)}
+.fast{border-top:1.5px solid var(--ink);padding-top:10px;margin-top:14px!important}
+</style>
+<link rel="stylesheet" href="look.css?v=2">
+<script src="look.js?v=2"></script>
+<script src="charts.js?v=1"></script>
+</head>
+<body>
+<main>
+<div class="top"><a href="./" id="home"></a><button id="lang"></button></div>
+<h1 id="h"></h1>
+<div id="test"><div id="intro"></div><p id="n" class="soft" style="margin-top:18px"></p><h2 id="item" tabindex="-1" style="min-height:0"></h2><p id="def" style="margin-top:8px"></p><div id="opts" class="sl"></div><div class="nav"><button id="prev"></button><button id="next" class="main"></button></div><div id="bar"><b></b></div></div>
+<div id="wait" hidden><h2 id="wh" tabindex="-1" style="margin-top:18px"></h2><p id="wp" style="margin-top:12px"></p><div class="btns"><button id="go" class="main"></button><button id="redo"></button></div></div>
+<div id="res" hidden><div id="brief"></div><div id="mir"></div><p id="cap" class="soft" style="margin-top:12px"></p>
+<div class="btns"><button id="pdf" class="main"></button><button id="txt"></button></div><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p>
+<section id="det"></section><section id="ask"></section><section id="lim"></section>
+<div class="btns"><button id="again"></button></div></div>
+<p style="margin:44px 0 0;max-width:none;text-align:center"><img src="logo-all-intelligent.jpg" width="150" height="142" alt="All Intelligent" style="display:inline-block;width:150px;height:auto;border-radius:12px"></p>
+</main>
+<script src="store.js?v=5"></script>
+<script>
+{
+/* Mirror: the person estimates the four DISC styles, then sees the estimate next to the DISC result saved on this device.
+   Written for this app, not a published test. It uses the saved scores only, never the statements of the DISC test */
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const K='DISC';
+const X={
+en:{other:'Français',home:'Home',h:'Mirror',
+ intro:['Four styles, one line each. Say how much each one is like you at work, from 1 (not like me) to 5 (very much like me).','Tap the line or slide along it. There are no right or wrong answers. Your estimate is then shown next to your DISC result.','<strong>In-house exercise, not validated.</strong> Nothing is sent. Your estimate stays on this device until you press "Reset" on the home page.'],
+ n:(a,b)=>'Estimate '+a+' of '+b,back:'Back',next:'Next',see:'Show my mirror',far:'Not like me',close:'Very much like me',tap:'Tap the line to answer',none:'Not answered yet. Press 1 to 5 to answer, or Space for 3',
+ LAB:['Not like me','A little like me','Moderately like me','Quite like me','Very much like me'],
+ S:{D:['Dominance','Pushing, competing and wanting influence.'],I:['Influence','Enjoying lively groups, humour and being liked.'],S:['Steadiness','Preferring cooperation and equality, and avoiding criticism and self-promotion.'],C:['Conscientiousness','Being reserved, orderly and careful with details, and spotting flaws first.']},
+ wh:'Your estimate is saved',wp:'Now take the DISC test: 16 statements, about 2 minutes. Your mirror will then be one tap away, under your result.',go:'Take the DISC test',redo:'Change my estimate',bad:'Your DISC answers were all identical, so there is nothing to compare. Take the DISC test again to see your mirror.',
+ brief:'In short',same:'Your estimate and your answers are close on all four styles.',gap:a=>'Largest gap: '+a+'.',sub:'Neither side is truer than the other. Both come from you: one is the image you have, the other adds up small statements.',seen:'You had already seen your DISC result before estimating. That may have brought the two sides closer.',
+ me:'I see myself',ans:'My answers',cap:'Both sides go from 1 to 5. On the right, the average of your four answers for the style.',
+ det:'Style by style',near:'Close.',more:'Your answers go further than your estimate.',less:'Your estimate goes further than your answers.',vals:(a,b)=>'Estimate '+a+', answers '+b+'.',
+ askH:'Three questions to go further',ask:['Which gap, or which match, surprises you?','Which situation at work did you have in mind when you estimated?','What would someone who works with you say?'],
+ pdf:'Export (PDF)',txt:'Copy as text',file:'Mirror.pdf',again:'Start again',sure:'Erase this estimate and start again?',lim:'How to read this, and its limits',
+ limits:['<strong>Source:</strong> none. This exercise, its wording and its questions were written for this app, with AI assistance. It has not been tested.','<strong>Not the "mirror" graph of commercial DISC reports:</strong> that graph is worked out from first and last choices, which the test in this app does not ask for.','<strong>Close:</strong> less than one point apart on the scale of 1 to 5. This limit is ours.','<strong>An estimate and answers are not the same measure.</strong> You rate one sentence on the left and four statements on the right, so a gap may come from the wording.','<strong>DISC has little scientific support.</strong> See the limits under your DISC result.','<strong>Use:</strong> only to reflect and talk. Do not use it to hire, assess or promote.'],
+ ok:'Exported.',no:'The export did not work here. Copy the text instead.',copied:'Text copied.',nocopy:'The browser refused the copy.',lost:'Your estimate could not be saved on this device, so the mirror cannot be shown later.',col:': ',and:' and '},
+fr:{other:'English',home:'Accueil',h:'Miroir',
+ intro:['Quatre styles, une phrase pour chacun. Indiquez à quel point chacun vous ressemble au travail, de 1 (pas du tout moi) à 5 (tout à fait moi).','Touchez la ligne ou glissez dessus. Il n\'y a pas de bonne ou de mauvaise réponse. Votre estimation s\'affiche ensuite à côté de votre résultat au DISC.','<strong>Exercice maison, non validé.</strong> Rien n\'est envoyé. Votre estimation reste sur cet appareil jusqu\'à ce que vous touchiez « Réinitialiser » sur la page d\'accueil.'],
+ n:(a,b)=>'Estimation '+a+' sur '+b,back:'Retour',next:'Suivant',see:'Voir mon miroir',far:'Pas du tout moi',close:'Tout à fait moi',tap:'Touchez la ligne pour répondre',none:'Pas encore de réponse. Touches 1 à 5 pour répondre, ou Espace pour 3',
+ LAB:['Pas du tout moi','Un peu moi','Moyennement moi','Plutôt moi','Tout à fait moi'],
+ S:{D:['Dominance','Mettre la pression, rivaliser et vouloir de l\'influence.'],I:['Influence','Aimer les groupes animés, l\'humour et le fait de plaire.'],S:['Stabilité','Préférer la coopération et l\'égalité, et éviter de critiquer ou de se mettre en avant.'],C:['Conformité','Être réservé, ordonné et attentif aux détails, et voir d\'abord les défauts.']},
+ wh:'Votre estimation est enregistrée',wp:'Passez maintenant le DISC : 16 phrases, environ 2 minutes. Vous retrouverez ensuite votre miroir sous votre résultat.',go:'Passer le DISC',redo:'Modifier mon estimation',bad:'Vos réponses au DISC étaient toutes identiques : il n\'y a rien à comparer. Repassez le DISC pour voir votre miroir.',
+ brief:'En bref',same:'Votre estimation et vos réponses sont proches sur les quatre styles.',gap:a=>'Plus grand écart\u00a0: '+a+'.',sub:'Aucun des deux côtés n\'est plus vrai que l\'autre. Les deux viennent de vous : l\'un est l\'image que vous avez, l\'autre additionne de petites phrases.',seen:'Vous aviez déjà vu votre résultat au DISC avant d\'estimer. Cela a pu rapprocher les deux côtés.',
+ me:'Je me vois',ans:'Mes réponses',cap:'Les deux côtés vont de 1 à 5. À droite, la moyenne de vos quatre réponses pour ce style.',
+ det:'Style par style',near:'Proche.',more:'Vos réponses vont plus loin que votre estimation.',less:'Votre estimation va plus loin que vos réponses.',vals:(a,b)=>'Estimation '+a+', réponses '+b+'.',
+ askH:'Trois questions pour aller plus loin',ask:['Quel écart, ou quelle ressemblance, vous surprend ?','À quelle situation de travail pensiez-vous en estimant ?','Que dirait une personne qui travaille avec vous ?'],
+ pdf:'Exporter (PDF)',txt:'Copier le texte',file:'Miroir.pdf',again:'Recommencer',sure:'Effacer cette estimation et recommencer ?',lim:'Comment lire ce miroir, et ses limites',
+ limits:['<strong>Source :</strong> aucune. Cet exercice, ses phrases et ses questions ont été écrits pour cette appli, avec l\'aide de l\'IA. Il n\'a pas été testé.','<strong>Ce n\'est pas le graphique « miroir » des rapports DISC du commerce :</strong> ce graphique se calcule à partir de premiers et de derniers choix, que le test de cette appli ne demande pas.','<strong>Proche :</strong> moins d\'un point d\'écart sur l\'échelle de 1 à 5. Cette limite est la nôtre.','<strong>Une estimation et des réponses ne sont pas la même mesure.</strong> Vous notez une phrase à gauche et quatre à droite : un écart peut venir des mots employés.','<strong>Le DISC est peu soutenu par la science.</strong> Voir les limites sous votre résultat au DISC.','<strong>Usage :</strong> uniquement pour réfléchir et échanger. Ne pas l\'utiliser pour recruter, évaluer ou promouvoir.'],
+ ok:'Fichier exporté.',no:'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.',copied:'Texte copié.',nocopy:'Le navigateur a refusé la copie.',lost:'Votre estimation n\'a pas pu être enregistrée sur cet appareil : le miroir ne pourra pas s\'afficher plus tard.',col:' : ',and:' et '}};
+const N=4;let L=/^fr/i.test(new URLSearchParams(location.search).get('lang')||navigator.language)?'fr':'en',i=0,est=Array(N).fill(0),done=false,sure=false,kept=true;
+const disc=()=>WP.load().disc,low=s=>s[0].toLowerCase()+s.slice(1),num=v=>v.toLocaleString(L,{maximumFractionDigits:2});
+const old=WP.mirror.get();let seen=!!old?.seen;if(Array.isArray(old?.est)&&old.est.length===N&&old.est.every(v=>v>=1&&v<=5)){est=[...old.est];done=true}
+function calc(){const t=X[L],s=disc().scores,r=[...K].map((k,j)=>[t.S[k][0],est[j],s[k]/4]),far=r.filter(x=>Math.abs(x[1]-x[2])>=1),mx=Math.max(...r.map(x=>Math.abs(x[1]-x[2]))),top=far.filter(x=>Math.abs(x[1]-x[2])===mx).map(x=>low(x[0]));
+  return{r,head:top.length?t.gap(top.length>2?top.slice(0,-1).join(', ')+t.and+top[top.length-1]:top.join(t.and)):t.same,say:x=>Math.abs(x[1]-x[2])<1?t.near:x[2]>x[1]?t.more:t.less}}
+function draw(foc){
+  const t=X[L],D=disc(),can=done&&D&&!D.flat;document.documentElement.lang=L;document.title=t.h;$('h').textContent=t.h;$('home').textContent=t.home;$('home').href='./?lang='+L;$('lang').textContent=t.other;$('lang').lang=L==='fr'?'en':'fr';
+  $('test').hidden=done;$('wait').hidden=!done||can;$('res').hidden=!can;
+  if(!done){
+    $('intro').hidden=i>0;$('intro').innerHTML=LOOK.intro('mirror',L,t.intro);$('bar').firstChild.style.width=est.filter(Boolean).length/N*100+'%';$('n').textContent=t.n(i+1,N);$('item').textContent=t.S[K[i]][0];$('def').textContent=t.S[K[i]][1];
+    $('opts').innerHTML='<input id="rng" type="range" min="1" max="5" step="1" aria-labelledby="item" aria-describedby="def"><div class="tk" aria-hidden="true">'+[1,2,3,4,5].map(n=>'<span>'+n+'</span>').join('')+'</div><div class="en" aria-hidden="true"><span>'+t.far+'</span><span>'+t.close+'</span></div><p id="lab" aria-hidden="true"></p>';
+    const r=$('rng');let set=!!est[i];const show=()=>{const v=+r.value;$('opts').classList.toggle('wait',!set);$('next').disabled=!set;$('lab').textContent=set?t.LAB[v-1]:t.tap;r.setAttribute('aria-valuetext',set?t.LAB[v-1]:t.none)};
+    r.value=est[i]||3;
+  /* No handle before the first answer. A tap or a sideways drag sets the nearest number; a vertical scroll does not count */
+  const yes=()=>{set=true;show()},at=x=>{const q=r.getBoundingClientRect();r.value=Math.min(5,Math.max(1,Math.round(1+4*(x-q.left-20)/(q.width-40))));yes()};let tx=0,ty=0,was=false,val=3,side=false;
+  r.oninput=r.onclick=yes;r.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;was=set;val=r.value;side=false},{passive:true});
+  r.addEventListener('touchmove',e=>{const p=e.touches[0];if(Math.abs(p.clientX-tx)>10&&Math.abs(p.clientX-tx)>Math.abs(p.clientY-ty))side=true;if(side)at(p.clientX)},{passive:true});
+  r.addEventListener('touchend',e=>{const p=e.changedTouches[0];if(side||Math.abs(p.clientY-ty)<12)at(p.clientX);else undo()});
+  const undo=()=>{if(!side){set=was;r.value=val;show()}};r.addEventListener('touchcancel',undo);
+  $('opts').querySelector('.tk').onclick=e=>at(e.clientX);show();
+    $('prev').textContent=t.back;$('prev').disabled=!i;$('next').textContent=i===N-1?t.see:t.next;if(foc){r.focus({preventScroll:true});if($('n').getBoundingClientRect().top<0)scrollTo(0,0)}return}
+  if(!can){$('wh').textContent=t.wh;$('wp').textContent=(kept?'':t.lost+' ')+(D?t.bad:t.wp);$('go').textContent=t.go;$('redo').textContent=t.redo;if(foc)$('wh').focus();return}
+  const c=calc();
+  $('brief').innerHTML=`<h2>${t.brief}</h2><p class="big" id="head" tabindex="-1">${c.head}</p><p>${t.sub}</p>${seen?`<p>${t.seen}</p>`:''}`;
+  $('mir').innerHTML=CH.mirror(c.r,t.me,t.ans);$('cap').textContent=t.cap;
+  $('det').innerHTML=`<h2>${t.det}</h2>`+c.r.map(x=>`<h3>${x[0]}</h3><p>${c.say(x)} <span class="soft">${t.vals(num(x[1]),num(x[2]))}</span></p>`).join('');
+  $('ask').innerHTML=`<h2>${t.askH}</h2><ol style="padding-left:1.2em;margin:12px 0 0">${t.ask.map(x=>`<li style="margin-bottom:10px">${x}</li>`).join('')}</ol>`;
+  $('lim').innerHTML=`<h2>${t.lim}</h2><ul style="margin-top:12px">`+t.limits.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  $('pdf').textContent=t.pdf;$('txt').textContent=t.txt;$('again').textContent=t.again;sure=false;$('msg').textContent='';
+  if(foc){scrollTo(0,0);$('head').focus({preventScroll:true})}
+}
+const pick=v=>{est[i]=v;if(i===N-1){done=true;seen=seen||!!disc();kept=WP.mirror.save({est,seen})}else i++;draw(true)};
+$('next').onclick=()=>pick(+$('rng').value);
+$('prev').onclick=()=>{i=Math.max(0,i-1);draw(true)};
+$('lang').onclick=()=>{if(!done&&!$('next').disabled)est[i]=+$('rng').value;L=L==='en'?'fr':'en';draw()};
+$('go').onclick=()=>{location.href='disc.html?lang='+L};
+$('redo').onclick=()=>{done=false;i=0;draw(true);scrollTo(0,0)};
+addEventListener('keydown',e=>{if(done||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-5]$/.test(e.key))pick(+e.key);else if(e.target.id==='rng'){if(e.key==='Enter')$('next').click();else if(e.key===' '){e.preventDefault();e.target.click()}}});
+$('again').onclick=()=>{if(!sure){sure=true;$('again').textContent=X[L].sure;return}WP.mirror.drop();est=Array(N).fill(0);i=0;done=false;draw(true);scrollTo(0,0)};
+addEventListener('pageshow',e=>{if(e.persisted&&done){if(!WP.mirror.get()){done=false;i=0;est=Array(N).fill(0);seen=false}draw()}});
+const strip=h=>{const e=el('div');e.innerHTML=h;return e.textContent};
+const lines=()=>{const t=X[L],c=calc();return[[t.h,2],[t.brief,1],[c.head,1],[t.sub,0],...(seen?[[t.seen,0]]:[]),[null,9],[t.det,1],...c.r.map(x=>[x[0]+t.col+c.say(x)+' '+t.vals(num(x[1]),num(x[2])),0]),[t.askH,1],...t.ask.map((x,k)=>[(k+1)+'. '+x,0]),[t.lim,1],...t.limits.map(x=>[strip(x),0])]};
+$('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().filter(x=>x[1]<3).map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};
+let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));
+$('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
+  for(const [s,k] of lines()){
+    if(k===9){y=CH.pdfMirror(d,calc().r,t.me,t.ans,y+20);d.setTextColor('#000000');continue}
+    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' '),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+  const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.no}};
+draw();
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>

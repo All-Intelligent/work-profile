@@ -24,8 +24,9 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1.5px so
 .soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="look.css?v=1">
-<script src="look.js?v=1"></script>
+<link rel="stylesheet" href="look.css?v=2">
+<script src="look.js?v=2"></script>
+<script src="charts.js?v=1"></script>
 </head>
 <body>
 <style>
@@ -76,7 +77,8 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
         <p style="margin-top:10px" class="soft">Névrosisme est le nom publié de la sensibilité au stress et aux émotions fortes. Ce n'est pas un diagnostic.</p>
         <div class="btns"><button id="pdf" class="main" hidden>Exporter le rapport complet (PDF)</button><button id="txt">Copier le texte</button></div><p style="margin-top:12px"><strong>Ce rapport contient des facettes personnelles, comme Colère et Vulnérabilité. Ne partagez que ce dont vous voulez discuter.</strong></p><p id="msg" role="status" style="min-height:1.5em;margin-top:8px"></p></div></div>
     <div id="check"></div></section>
-  <section class="band"><h2>Là où vous différez le plus de l'échantillon</h2><p style="margin-top:8px">Ce sont des différences, pas des forces ou des faiblesses.</p><div id="out" class="two t"></div></section>
+  <section class="band"><h2>Vos 26 facettes sur un écran</h2><p style="margin-top:8px">Point rouge : vous. Zone grise : moyenne de l'échantillon. Touchez une ligne pour ouvrir son détail.</p><div id="dots"></div></section>
+  <section class="band steel"><h2>Là où vous différez le plus de l'échantillon</h2><p style="margin-top:8px">Ce sont des différences, pas des forces ou des faiblesses.</p><div id="out" class="two t"></div></section>
   <div id="doms"></div>
   <section class="band"><h2>Comment lire ce rapport, et ses limites</h2><ul id="src">
     <li><strong>Phrases et calcul :</strong> IPIP-NEO-120 (Johnson, 2014), tiré de l'International Personality Item Pool, du domaine public. Dépression, Anxiété, Immodération (« Impatience » chez Thiry et Piolti) et Libéralisme ont été retirés : il reste 104 des 120 phrases. <a href="https://ipip.ori.org/">ipip.ori.org</a></li>
@@ -96,7 +98,7 @@ details li{margin-bottom:4px}details ul{margin:0;padding-left:1.1em}
 </div>
 <p style="margin:16px 0 48px;max-width:none;text-align:center"><img src="logo-all-intelligent.jpg" width="150" height="142" alt="All Intelligent" style="display:inline-block;width:150px;height:auto;border-radius:12px"></p>
 </main>
-<script src="store.js?v=4"></script>
+<script src="store.js?v=5"></script>
 <script>
 {
 document.getElementById('intro').innerHTML=LOOK.intro('detailed','fr',[`104 phrases courtes. Indiquez à quel point chacune vous décrit tel que vous êtes en général aujourd'hui, pas tel que vous aimeriez être.`,`Touchez la ligne ou glissez dessus : à gauche si la phrase est loin de vous, à droite si elle est proche. Il n'y a pas de bonne ou de mauvaise réponse.`,`<strong>Vos réponses restent sur cet écran.</strong> Rien n'est envoyé. Vos scores, pas vos réponses, restent sur cet appareil pour la synthèse des tests, jusqu'à ce que vous touchiez « Réinitialiser » sur la page d'accueil. Vous pourrez exporter votre rapport à la fin.`]);
@@ -248,9 +250,10 @@ function report(){
   $('check').textContent=checkText();$('check').className=R.bad?'bad':'';
   const [hi,lo]=diff(),li=(h,a)=>`<div><h3>${h}</h3>${a.length?'<ul>'+a.map(f=>`<li><strong>${f.n}</strong>, ${f.s} contre ${d1(f.m)}. ${desc(f)}</li>`).join('')+'</ul>':'<p style="margin-top:8px">Aucune : toutes les facettes sont proches de la moyenne ou de l\'autre côté.</p>'}</div>`;
   $('out').innerHTML=li('Plus haut que l\'échantillon',hi)+li('Plus bas que l\'échantillon',lo);
-  $('doms').innerHTML=R.ds.map((d,k)=>`<section class="band${k%2?'':' steel'}"><h2>${d.n}</h2><p style="margin-top:8px">${d1(d.s)} sur 20, moyenne de l'échantillon ${d1(d.m)}. ${d.lv===null?'Sans mention plus haut ou plus bas, car des facettes ont été retirées de ce trait.':lvl(d)+'.'}</p><div class="fs">${d.fs.map(f=>`<article><div class="hd"><h3>${f.n}</h3><span>${lvl(f)}</span></div>
+  $('dots').innerHTML=CH.dots(R.ds,lvl,'fr');$('dots').onclick=CH.openFacet;
+  $('doms').innerHTML=R.ds.map((d,k)=>`<section class="band${k%2?' steel':''}"><h2>${d.n}</h2><p style="margin-top:8px">${d1(d.s)} sur 20, moyenne de l'échantillon ${d1(d.m)}. ${d.lv===null?'Sans mention plus haut ou plus bas, car des facettes ont été retirées de ce trait.':lvl(d)+'.'}</p><details class="dd"><summary>Le détail des ${d.fs.length} facettes</summary><div class="fs">${d.fs.map(f=>`<article id="f-${f.c}"><div class="hd"><h3 tabindex="-1">${f.n}</h3><span>${lvl(f)}</span></div>
     <div class="tr" role="img" aria-label="${f.s} sur une échelle de 4 à 20"><i class="av" style="left:${pos(f.m-f.sd/2)*100}%;width:${f.sd/16*100}%"></i><b class="me" style="left:${pos(f.s)*100}%"></b></div><div class="ends"><span>4</span><span>Gris : zone moyenne</span><span>20</span></div>
-    <p>${score(f)} ${desc(f)}</p>${NOTE[f.c]?`<p><strong>Note :</strong> ${NOTE[f.c]}</p>`:""}<p class="soft">${research(f)}</p><details><summary>Vos quatre réponses</summary><ul>${answers(f).map(a=>`<li>${a[0]} : <strong>${a[1].toLowerCase()}</strong></li>`).join('')}</ul></details></article>`).join('')}</div></section>`).join('');
+    <p>${score(f)} ${desc(f)}</p>${NOTE[f.c]?`<p><strong>Note :</strong> ${NOTE[f.c]}</p>`:""}<p class="soft">${research(f)}</p><details><summary>Vos quatre réponses</summary><ul>${answers(f).map(a=>`<li>${a[0]} : <strong>${a[1].toLowerCase()}</strong></li>`).join('')}</ul></details></article>`).join('')}</div></details></section>`).join('');
 }
 const LIM=()=>[...$('src').children].map(x=>x.textContent);
 /* PDF report */
@@ -267,6 +270,7 @@ function build(J){
   d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor('#111111');
   R.ds.forEach((x,k)=>{const q=pt(k,Z+10,cx,cy);d.text(x.n.split(/ à | \(/)[0]+' '+d1(x.s),q[0],q[1]+(k===2||k===3?9:0),{align:['center','left','left','right','right'][k]})});
   y=cy+Z+26;T('En rouge : vous. En gris : moyenne de 320 128 volontaires américains. Échelle de 4 au centre à 20 au bord.',9,false,'#4a5258',10);
+  d.addPage();CH.pdfDots(d,R.ds,60,'Vos 26 facettes sur une page','Point : vous. Zone grise : moyenne de l\'échantillon, à un demi-écart type près.');d.addPage();y=50;
   const [hi,lo]=diff();for(const [h,a] of [['Plus haut que l\'échantillon',hi],['Plus bas que l\'échantillon',lo]]){need(50);T(h,13,true,null,2);if(!a.length)T('Aucune.',10);a.forEach(f=>T(f.n+', '+f.s+' contre '+d1(f.m)+'. '+desc(f),10,false,null,2));y+=8}
   for(const x of R.ds){need(190);y+=8;T(x.n,18,true,null,0);T(d1(x.s)+' sur 20, moyenne de l\'échantillon '+d1(x.m)+'. '+(x.lv===null?'Sans mention, car des facettes ont été retirées.':lvl(x)+'.'),10,false,null,8);
     for(const f of x.fs){need(170);T(f.n+' : '+lvl(f).toLowerCase(),12,true,null,-4);

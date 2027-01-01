@@ -26,8 +26,8 @@ article a{margin-top:auto;align-self:start;background:var(--acc);color:var(--on)
 footer{display:grid;gap:12px;color:var(--soft);font-size:16px}
 @media(max-width:560px){header{grid-template-columns:minmax(0,1fr)}header img{width:min(100%,260px);margin-inline:auto}}
 </style>
-<link rel="stylesheet" href="look.css?v=1">
-<script src="look.js?v=1"></script>
+<link rel="stylesheet" href="look.css?v=2">
+<script src="look.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -38,22 +38,22 @@ footer{display:grid;gap:12px;color:var(--soft);font-size:16px}
 <article id="syn" style="grid-column:1/-1"><h2><span class="en">Combined synthesis</span><span class="fr">Synthèse des tests</span></h2><p class="en">Compares the five tests. Take at least two to see where your answers agree or contrast.</p><p class="fr">Compare les cinq tests. Passez-en au moins deux pour voir où vos réponses se rejoignent ou contrastent.</p><p><strong><span id="cnt"></span> <span class="en">scores ready for the synthesis</span><span class="fr">scores disponibles pour la synthèse</span></strong></p><p id="lost" class="s" hidden><span class="en">Some completed tests have no score left, because they were restarted without being finished. Finish them to include them.</span><span class="fr">Certains tests terminés n'ont plus de score, car ils ont été recommencés sans être menés au bout. Terminez-les pour les inclure.</span></p><p id="go" hidden><a class="en" href="synthesis.html?lang=en">See the synthesis</a><a class="fr" href="synthesis.html?lang=fr">Voir la synthèse</a></p><div><button id="era" hidden style="margin:0"><span id="er1"><span class="en">Reset</span><span class="fr">Réinitialiser</span></span><span id="er2" hidden><span class="en">Erase all results and your guide?</span><span class="fr">Effacer tous les résultats et votre guide ?</span></span></button></div></article>
 </section>
 <footer>
-<p class="en"><strong>Your answers stay on your device.</strong> The app has no account, no tracking and no database. Closing a test erases its answers. Your scores, the list of completed tests and the "Working with me" guide you write stay on this device for the combined synthesis, even after you close the app, until you press "Reset". Anyone who opens the app on this device can see the synthesis. Do not use the results to hire, assess or promote anyone.</p>
-<p class="fr"><strong>Vos réponses restent sur votre appareil.</strong> Pas de compte, pas de suivi, pas de base de données. Fermer un test efface ses réponses. Vos scores, la liste des tests terminés et le guide « Travailler avec moi » que vous écrivez restent sur cet appareil pour la synthèse, même après la fermeture de l'appli, jusqu'à ce que vous touchiez « Réinitialiser ». Toute personne qui ouvre l'appli sur cet appareil peut voir la synthèse. Ne pas utiliser les résultats pour recruter, évaluer ou promouvoir.</p>
+<p class="en"><strong>Your answers stay on your device.</strong> The app has no account, no tracking and no database. Closing a test erases its answers. Your scores, the list of completed tests, your mirror estimate and the "Working with me" guide you write stay on this device for the combined synthesis, even after you close the app, until you press "Reset". Anyone who opens the app on this device can see the synthesis. Do not use the results to hire, assess or promote anyone.</p>
+<p class="fr"><strong>Vos réponses restent sur votre appareil.</strong> Pas de compte, pas de suivi, pas de base de données. Fermer un test efface ses réponses. Vos scores, la liste des tests terminés, votre estimation du miroir et le guide « Travailler avec moi » que vous écrivez restent sur cet appareil pour la synthèse, même après la fermeture de l'appli, jusqu'à ce que vous touchiez « Réinitialiser ». Toute personne qui ouvre l'appli sur cet appareil peut voir la synthèse. Ne pas utiliser les résultats pour recruter, évaluer ou promouvoir.</p>
 <p id="how"><span class="en">To install it: open your browser's menu, then "Add to Home Screen" or "Install app".</span><span class="fr">Pour l'installer : menu du navigateur, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</span></p>
 <div><button id="ins" hidden><span class="en">Install the app</span><span class="fr">Installer l'appli</span></button></div>
 </footer>
 </main>
-<script src="store.js?v=4"></script>
+<script src="store.js?v=5"></script>
 <script>
 document.querySelector(".t").insertAdjacentHTML("beforeend",LOOK.tests.map(k=>LOOK.card(k,"en")+LOOK.card(k,"fr")).join(""));
 {const H=document.documentElement,b=document.getElementById('lang'),set=l=>{H.lang=l;document.title=l==='fr'?'Profil au travail':'Work profile';b.textContent=l==='fr'?'English':'Français';b.lang=l==='fr'?'en':'fr'};
 set(/^fr/i.test(new URLSearchParams(location.search).get('lang')||navigator.language)?'fr':'en');
 b.onclick=()=>{const l=H.lang==='fr'?'en':'fr';set(l);try{history.replaceState(null,'','./?lang='+l)}catch{}}}
-{const $=i=>document.getElementById(i),T={detailed:'detailed',profil:'detailed',circle:'circle',management:'management',disc:'disc',decision:'decision'},
-show=()=>{const n=WP.count(),D=WP.done();
+{const $=i=>document.getElementById(i),T={detailed:'detailed',profil:'detailed',circle:'circle',management:'management',disc:'disc',decision:'decision',mirror:'mirror'},
+show=()=>{const n=WP.count(),D=WP.done(),M=WP.mirror.get(),I=WP.load().disc;if(M&&I)D.push('wp_mirror');
 document.querySelectorAll('article:not(#syn) a').forEach(a=>{const k=T[a.getAttribute('href').split('.')[0]];if(!k)return;const fr=!!a.closest('.fr'),d=D.includes('wp_'+k);a.classList.toggle('dn',d);a.textContent=d?(fr?'✓ Terminé':'✓ Completed'):(fr?'Commencer':'Start');if(d)a.setAttribute('aria-label',fr?'Terminé, refaire le test':'Completed, take the test again');else a.removeAttribute('aria-label')});
-$('lost').hidden=D.length<=n;$('cnt').textContent=n+' / 5';$('go').hidden=n<2;$('era').hidden=!D.length};show();addEventListener('pageshow',show);addEventListener('storage',show);const ask=v=>{$('er1').hidden=v;$('er2').hidden=!v};
+$('lost').hidden=WP.done().length<=n;$('cnt').textContent=n+' / 5';$('go').hidden=n<2;$('era').hidden=!D.length&&!M};show();addEventListener('pageshow',show);addEventListener('storage',show);const ask=v=>{$('er1').hidden=v;$('er2').hidden=!v};
 $('era').onclick=()=>{if($('er1').hidden){WP.clear();ask(false);show()}else ask(true)};
 $('era').onblur=()=>ask(false);addEventListener('pageshow',()=>ask(false));document.addEventListener('click',e=>{if(!e.target.closest('#era'))ask(false)})}
 {const b=document.getElementById('ins'),h=document.getElementById('how');let ev;

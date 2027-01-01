@@ -46,8 +46,9 @@ section{margin-top:34px}section h3{margin-top:18px}section p{margin-top:6px}#you
 .row{grid-template-columns:minmax(0,148px) minmax(0,1fr) 56px}.row i{background:var(--panel)}
 .fast{border-top:1.5px solid var(--ink);padding-top:10px;margin-top:14px!important}
 </style>
-<link rel="stylesheet" href="look.css?v=1">
-<script src="look.js?v=1"></script>
+<link rel="stylesheet" href="look.css?v=2">
+<script src="look.js?v=2"></script>
+<script src="charts.js?v=1"></script>
 </head>
 <body>
 <main>
@@ -60,7 +61,7 @@ section{margin-top:34px}section h3{margin-top:18px}section p{margin-top:6px}#you
 <div class="btns"><button id="again"></button></div></div>
 <p style="margin:44px 0 0;max-width:none;text-align:center"><img src="logo-all-intelligent.jpg" width="150" height="142" alt="All Intelligent" style="display:inline-block;width:150px;height:auto;border-radius:12px"></p>
 </main>
-<script src="store.js?v=4"></script>
+<script src="store.js?v=5"></script>
 <script>
 {
 /* OSPP DISC Assessment Test 1.0, Open-Source Psychometrics Project, https://openpsychometrics.org/tests/ODAT/development/
@@ -116,6 +117,7 @@ function draw(foc){
   $('opts').querySelector('.tk').onclick=e=>at(e.clientX);show();
     $('prev').textContent=t.back;$('prev').disabled=!i&&!one;$('next').textContent=one||i===N-1?t.see:t.next;if(foc){r.focus({preventScroll:true});if($('n').getBoundingClientRect().top<0)scrollTo(0,0)}return}
   const c=calc(),S=t.S;WP.save('wp_disc',{fast:tm.fast(N),flat:ans.every(a=>a===ans[0]),scores:Object.fromEntries(c.r),top:c.top.map(x=>x[0])});WP.link($('txt').parentNode,L);
+  {const b=$('txt').parentNode;let a=b.querySelector('.mi');if(!a){a=el('a','mi');a.style.cssText='display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:3px';b.append(a)}a.href='mirror.html?lang='+L;a.textContent=L==='fr'?'Voir mon miroir':'See my mirror';a.hidden=!WP.mirror.get()}
   $('brief').innerHTML=`<h2>${t.brief}</h2><p class="big" id="head" tabindex="-1">${c.head}</p>`+c.pts.map(x=>`<p>${x}</p>`).join('');
   if(tm.fast(N))$('brief').append(el('p','fast',WP.FAST[L]));
   $('bars').innerHTML=`<h2>${t.style}</h2>`+c.r.map(([k,n])=>`<div class="row${c.top.some(x=>x[0]===k)?' top1':''}"><strong>${S[k][0]}</strong><i><b style="width:${(n-4)/16*100}%"></b></i><strong>${n}/20</strong></div>`).join('')+`<p class="soft">${t.out}</p>`;
@@ -132,12 +134,12 @@ $('lang').onclick=()=>{if(!done){const r=$('rng');if(!$('next').disabled)ans[i]=
 addEventListener('keydown',e=>{if(done||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-5]$/.test(e.key))pick(+e.key);else if(e.target.id==='rng'){if(e.key==='Enter')$('next').click();else if(e.key===' '){e.preventDefault();e.target.click()}}});
 $('again').onclick=()=>{if(!sure){sure=true;$('again').textContent=X[L].sure;return}WP.drop('wp_disc');tm.reset();ans=Array(N).fill(0);i=0;done=one=false;draw(true);scrollTo(0,0)};
 const strip=h=>{const e=el('div');e.innerHTML=h;return e.textContent};
-const lines=()=>{const t=X[L],c=calc();return[[t.h,2],[t.brief,1],...(tm.fast(N)?[[WP.FAST[L],0]]:[]),[c.head,1],...c.pts.map(x=>[x,0]),[t.style,1],...c.r.map(([k,n])=>[t.S[k][0]+t.col+n+'/20. '+t.S[k][1],0]),[t.yours,1],...t.T.map((q,k)=>[(k+1)+'. '+q+' ['+low(t.LAB[ans[k]-1])+']',0]),[t.lim,1],...t.limits.map(x=>[strip(x),0])]};
+const lines=()=>{const t=X[L],c=calc();return[[t.h,2],[t.brief,1],...(tm.fast(N)?[[WP.FAST[L],0]]:[]),[c.head,1],...c.pts.map(x=>[x,0]),[t.style,1],...c.r.map(([k,n])=>[t.S[k][0]+t.col+n+'/20. '+t.S[k][1],0,(n-4)/16]),[t.yours,1],...t.T.map((q,k)=>[(k+1)+'. '+q+' ['+low(t.LAB[ans[k]-1])+']',0]),[t.lim,1],...t.limits.map(x=>[strip(x),0])]};
 $('txt').onclick=async()=>{const t=X[L];try{await navigator.clipboard.writeText(lines().filter(x=>x[1]<3).map(x=>(x[1]?'\n':'')+x[0]).join('\n').trim());$('msg').textContent=t.copied}catch{$('msg').textContent=t.nocopy}};
 let lib=null;const load=()=>lib||(lib=new Promise((ok,no)=>{const e=el('script');e.src='jspdf.umd.min.js';e.onload=()=>ok(window.jspdf.jsPDF);e.onerror=()=>{lib=null;no()};document.head.append(e)}));
 $('pdf').onclick=async()=>{const t=X[L];try{const J=await load(),d=new J({unit:'pt',format:'a4'});d.setProperties({title:t.h});let y=60;
-  for(const [s,k] of lines()){
-    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' '),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}y+=3}
+  for(const [s,k,v] of lines()){
+    const z=k===2?24:k?13:10;if(k===1){y+=10;if(y>740){d.addPage();y=56}}d.setFont('helvetica',k?'bold':'normal');d.setFontSize(z);for(const l of d.splitTextToSize(s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/œ/g,'oe').replace(/[\u202f\u2009\u00a0]/g,' '),507)){if(y>790){d.addPage();y=56}d.text(l,44,y);y+=z*1.35}if(v!=null){CH.bar(d,44,y-6,507,v);d.setTextColor('#000000');y+=14}y+=3}
   const u=URL.createObjectURL(d.output('blob')),a=el('a');a.href=u;a.download=t.file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=t.ok}catch{$('msg').textContent=t.no}};
 draw();
 }
