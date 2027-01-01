@@ -64,9 +64,13 @@ const CH = (() => {
     txt(d, '4', x0, y, 8.5, false, C.soft); txt(d, '20', x0 + W, y, 8.5, false, C.soft, 'right');
     return y + 10;
   };
-  /* mirror: r = [name, estimate 1-5, answers 1-5] */
-  const mirror = (r, a, b) => `<div class="mir"><em>${a}</em><span></span><em>${b}</em>${r.map(([n, e, s]) => `<span class="ml" role="img" aria-label="${a}: ${e}"><b style="width:${(e - 1) / 4 * 100}%"></b></span><strong>${n}</strong><span class="mr" role="img" aria-label="${b}: ${s}"><b style="width:${(s - 1) / 4 * 100}%"></b></span>`).join('')}</div>`;
-  const pdfMirror = (d, r, a, b, y) => { const m = 297, g = 52, W = 190; txt(d, a, m - g, y, 11, true, null, 'right'); txt(d, b, m + g, y, 11, true); y += 24;
-    r.forEach(([n, e, s]) => { txt(d, n, m, y, 11, true, null, 'center'); d.setFillColor(C.line); const w = W * (e - 1) / 4, v = W * (s - 1) / 4; d.rect(m - g - w, y - 9, Math.max(1, w), 11, 'F'); d.setFillColor(C.acc); d.rect(m + g, y - 9, Math.max(1, v), 11, 'F'); y += 24; }); return y; };
+  /* mirror: one line per style, from 1 to 5. Hollow ring: estimate. Full dot: answers. r = [name, estimate, answers, label of the gap, sentence] */
+  const at = v => (v - 1) / 4 * 100;
+  const mirror = (r, a, b) => `<div class="mir"><p class="mk" aria-hidden="true"><span><b class="ring"></b>${a}</span><span><b class="full"></b>${b}</span></p>${r.map(([n, e, v, g, t]) => `<div class="mrow"><div class="hd"><strong>${n}</strong><span>${g}</span></div><div class="mt" role="img" aria-label="${n}. ${t}"><i></i>${[1, 2, 3, 4, 5].map(x => `<u style="left:${at(x)}%"></u>`).join('')}<s style="left:${at(Math.min(e, v))}%;width:${Math.abs(at(e) - at(v))}%"></s><b class="full" style="left:${at(v)}%"></b><b class="ring" style="left:${at(e)}%"></b></div><p class="soft">${t}</p></div>`).join('')}<div class="mn" aria-hidden="true">${[1, 2, 3, 4, 5].map(x => `<span>${x}</span>`).join('')}</div></div>`;
+  const pdfMirror = (d, r, a, b, y) => { const x0 = 170, W = 270, X1 = v => x0 + W * (v - 1) / 4;
+    const ring = (x, yy, R = 6.5) => { d.setDrawColor(C.ink); d.setLineWidth(1.6); d.circle(x, yy, R, 'S'); }, full = (x, yy) => { d.setFillColor(C.acc); d.circle(x, yy, 4, 'F'); };
+    ring(x0 + 2, y - 3, 5); txt(d, a, x0 + 13, y, 9.5); full(x0 + 130, y - 3); txt(d, b, x0 + 139, y, 9.5); y += 26;
+    r.forEach(([n, e, v, g]) => { txt(d, n, 44, y, 11, true); d.setDrawColor(C.line); d.setLineWidth(.8); d.line(x0, y - 4, x0 + W, y - 4); d.setFillColor(C.line); [1, 2, 3, 4, 5].forEach(k => d.circle(X1(k), y - 4, 1.6, 'F')); d.setLineWidth(3); if (e !== v) d.line(X1(e), y - 4, X1(v), y - 4); full(X1(v), y - 4); ring(X1(e), y - 4); txt(d, g, 551, y, 9.5, false, C.soft, 'right'); y += 26; });
+    [1, 2, 3, 4, 5].forEach(k => txt(d, String(k), X1(k), y - 6, 8.5, false, C.soft, 'center')); return y + 12; };
   return { over, dots, openFacet, mirror, pdfOver, pdfDots, pdfMirror, bar, txt, C };
 })();

@@ -24,7 +24,7 @@ Tests in English and French, for reflection and team discussion, in an installab
 
 ## Privacy
 
-Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores, the list of completed tests the text of the "Working with me" guide and the mirror estimate stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. The theme chosen also stays on the device, and "Reset" does not change it. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
+Answers stay in the browser. There is no account, tracking or database, and closing a test erases its answers. Computed scores, the list of completed tests the text of the "Working with me" guide and the mirror estimate and notes stay on the device (`localStorage`, see `store.js`) for the combined synthesis, even after the app is closed, until "Reset" is pressed. The theme chosen also stays on the device, and "Reset" does not change it. Anyone who opens the app on that device can see the synthesis. GitHub Pages hosts the pages and receives the usual technical data of any web visit, such as the IP address.
 
 ## Sources
 
