@@ -1,6 +1,6 @@
 /* Work profile: installable, offline, updates itself.
    VERSION is set by set-version.sh before each commit. */
-const VERSION = '86ce3bf5616c';
+const VERSION = '93f80752cfec';
 const CACHE = 'workprofile-' + VERSION;
 const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'decision.html', 'situations.html', 'synthesis.html', 'mirror.html', 'references.html', 'store.js', 'look.js', 'charts.js', 'look.css', 'manifest.webmanifest', 'jspdf.umd.min.js',
   'icon-wolf-color-192.png', 'icon-wolf-color-512.png', 'icon-wolf-color-maskable-512.png', 'logo-all-intelligent.jpg'];
