@@ -41,7 +41,7 @@ section{margin-top:32px}section h3{margin-top:16px}section p{margin-top:6px}
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
 </style>
 <link rel="stylesheet" href="look.css?v=2">
-<script src="look.js?v=2"></script>
+<script src="look.js?v=3"></script>
 </head>
 <body>
 <main>
@@ -83,9 +83,9 @@ en:{
     '<strong>In-house reflection exercise, not a validated test.</strong> Your answers stay on this screen. Nothing is scored, sent or kept, and this exercise is not part of the combined synthesis.'
   ],
   step:(a,b,k)=>'Step '+a+' of '+b+(k?' · Work situation':' · Baseline self-rating'),
-  back:'Back',next:'Next',see:'See my reflection',far:'Not like me',close:'Very much like me',
+  back:'Back',next:'Next',see:'See my reflection',far:'Rarely',close:'Almost always',
   tap:'Tap the line to answer',none:'Not answered yet. Press 1 to 5 to answer, or Space for 3',
-  LAB:['1 – Rarely true for me','2 – Occasionally true','3 – Sometimes true','4 – Often true','5 – Almost always true'],
+  LAB:['1 – Rarely true','2 – Sometimes true','3 – True about half the time','4 – Often true','5 – Almost always true'],
   brief:'In short',head:'Here are your three choices, next to how you rated yourself.',sub:'There is no score and no profile. Look at what each choice protects and what it costs.',detH:'Your three situations',planH:'One habit for the next 7 days',pickL:'Pick the one habit above that would help you most, and try it this week.',
   triggerL:'Trigger to watch for: ',habitL:'Micro-habit: ',checkL:'Friday 1-minute check-in: ',
   cmpL:'Compare with your synthesis: ',cmpQ:'Does what you chose here match what your tests say? Where is it the same, and where does it shift? A choice on a screen is not proof of what you would really do.',cmpN:'If you want to keep this result, export it first: opening the synthesis erases it.',cmpA:'Open the synthesis',
@@ -143,9 +143,9 @@ fr:{
     '<strong>Exercice de réflexion maison, non validé scientifiquement.</strong> Vos réponses restent sur cet écran. Rien n\'est noté, envoyé ni conservé, et cet exercice ne fait pas partie de la synthèse.'
   ],
   step:(a,b,k)=>'Étape '+a+' sur '+b+(k?' · Situation de travail':' · Auto-évaluation'),
-  back:'Retour',next:'Suivant',see:'Voir ma réflexion',far:'Loin de moi',close:'Très proche de moi',
+  back:'Retour',next:'Suivant',see:'Voir ma réflexion',far:'Rarement',close:'Presque toujours',
   tap:'Touchez la ligne pour répondre',none:'Pas encore de réponse. Touches 1 à 5 pour répondre, ou Espace pour 3',
-  LAB:['1 – Rarement vrai pour moi','2 – Parfois vrai','3 – Moyennement vrai','4 – Souvent vrai','5 – Presque toujours vrai'],
+  LAB:['1 – Rarement vrai','2 – Parfois vrai','3 – Vrai environ une fois sur deux','4 – Souvent vrai','5 – Presque toujours vrai'],
   brief:'En bref',head:'Voici vos trois choix, à côté de votre auto-évaluation.',sub:'Il n\'y a ni score ni profil. Regardez ce que chaque choix protège et ce qu\'il coûte.',detH:'Vos trois situations',planH:'Une habitude pour les 7 prochains jours',pickL:'Choisissez ci-dessus l\'habitude qui vous aiderait le plus, et essayez-la cette semaine.',
   triggerL:'Déclencheur à repérer : ',habitL:'Micro-habitude : ',checkL:'Point rapide du vendredi (1 min) : ',
   cmpL:'À comparer avec votre synthèse : ',cmpQ:'Vos choix ici ressemblent-ils à ce que disent vos tests ? Où est-ce pareil, et où est-ce différent ? Un choix sur un écran ne prouve pas ce que vous feriez vraiment.',cmpN:'Pour garder ce résultat, exportez-le d\'abord : ouvrir la synthèse l\'efface.',cmpA:'Ouvrir la synthèse',
@@ -161,36 +161,36 @@ fr:{
   ok:'Fichier exporté.',no:'L\'export n\'a pas fonctionné ici. Copiez plutôt le texte.',copied:'Texte copié.',nocopy:'Le navigateur a refusé la copie.',col:' : ',
   S:[
     {id:'regulation',skill:'Régulation émotionnelle',
-     base:'Je reste calme et curieux quand mon travail est critiqué, même si le retour me semble injuste.',
+     base:'Je garde mon calme et ma curiosité quand mon travail est critiqué, même si le retour me semble injuste.',
      prompt:'Que faites-vous réellement dans les 10 secondes qui suivent ?',
-     ctx:'Vous avez passé deux semaines sur une proposition de projet. Après dix minutes de présentation devant 10 personnes, un collègue coupe : « Franchement, ça passe à côté du sujet : on a essayé un truc pareil l\'an dernier et ça a planté. » Silence dans la salle, tout le monde vous regarde.',
+     ctx:'Vous avez passé deux semaines sur une proposition de projet. Après dix minutes de présentation devant 10 personnes, quelqu\'un de l\'équipe vous coupe : « Franchement, ça passe à côté du sujet : on a essayé un truc pareil l\'an dernier et ça a planté. » Silence dans la salle, tout le monde vous regarde.',
      cue:'La seconde exacte où vous sentez monter un réflexe défensif en réunion ou en revue.',
      opts:[
        {t:'Lister immédiatement les trois différences clés entre votre proposition et l\'essai de l\'an dernier.',to:'Protège votre crédibilité, mais se défendre tout de suite peut paraître rigide et tendre l\'ambiance.',h:'Prendre 3 secondes pour respirer et poser une question de clarification avant d\'argumenter.'},
        {t:'Dire « Bonne remarque, on en reparle après la réunion » et passer à la diapo suivante.',to:'Fait avancer la réunion, mais balayer une critique publique laisse le doute flotter dans la salle.',h:'Nommer un point précis que vous reprendrez à part, pour montrer un vrai suivi et non un évitement.'},
-       {t:'Faire une pause, remercier pour le contexte et demander ce qui a échoué l\'an dernier, même si cela bouscule votre déroulé.',to:'Désarme les egos et crée de la confiance, mais risque de vous faire perdre le fil de la réunion.',h:'Fixer un cadre rapide : « Donne-moi la version en 60 secondes pour qu\'on l\'intègre au fil de l\'eau. »'},
-       {t:'Se tourner vers la salle : « Est-ce que d\'autres voient le même lien avec l\'an dernier, ou on continue sur les nouvelles hypothèses ? »',to:'Partage le poids du moment, mais peut donner l\'impression de liguer la salle contre votre collègue.',h:'Reconnaître directement la remarque du collègue avant d\'ouvrir la discussion au reste du groupe.'}
+       {t:'Faire une pause, remercier pour le contexte et demander ce qui a échoué l\'an dernier, même si cela bouscule votre déroulé.',to:'Désarme les egos et crée de la confiance, mais risque de vous faire perdre la maîtrise du temps et du sujet.',h:'Fixer un cadre rapide : « Donne-moi la version en 60 secondes pour qu\'on l\'intègre au fil de l\'eau. »'},
+       {t:'Se tourner vers la salle : « Est-ce que d\'autres voient le même lien avec l\'an dernier, ou on continue sur les nouvelles hypothèses ? »',to:'Partage le poids du moment, mais peut donner l\'impression de liguer la salle contre votre collègue.',h:'Reconnaître directement la remarque de votre collègue avant d\'ouvrir la discussion au reste du groupe.'}
      ]},
     {id:'empathy',skill:'Empathie et responsabilité',
      base:'J\'équilibre une vraie bienveillance envers les autres et une exigence claire sur les résultats.',
      prompt:'Que répondez-vous réellement ?',
-     ctx:'Un collègue d\'habitude fiable est très silencieux depuis le début de la semaine. Vendredi à 16 h, il vous écrit : « Désolé, je suis complètement débordé, je ne finirai pas ma partie avant lundi. » Son retard bloque directement votre présentation client de lundi à 9 h.',
+     ctx:'Une personne de votre équipe, d\'habitude fiable, est très silencieuse depuis le début de la semaine. Vendredi à 16 h, elle vous écrit : « Pardon, je suis complètement sous l\'eau, je ne finirai pas ma partie avant lundi. » Son retard bloque directement votre présentation client de lundi à 9 h.',
      cue:'Quand le retard d\'un autre menace votre échéance ou votre temps personnel.',
      opts:[
-       {t:'« Pas de souci, envoie-moi ce que tu as et je le finirai ce week-end. »',to:'Sauve l\'échéance et semble gentil, mais peut nourrir un ressentiment silencieux à la longue et masquer les soucis de charge.',h:'Proposer de travailler ensemble 30 minutes au lieu d\'absorber toute la tâche seul.'},
-       {t:'« Je comprends que tu sois débordé, mais j\'en ai besoin lundi à 9 h. Qu\'est-ce que tu peux décaler pour le faire ? »',to:'Protège vos limites et le livrable, mais peut paraître froid si la personne traverse une crise personnelle.',h:'Associer fermeté et curiosité : « Quel est le plus gros blocage là tout de suite, et comment on le lève ? »'},
+       {t:'« Pas de souci, envoie-moi ce que tu as et je le finirai ce week-end. »',to:'Sauve l\'échéance et part d\'une bonne intention, mais peut nourrir un ressentiment silencieux à la longue et masquer une surcharge qui dure.',h:'Proposer de travailler ensemble 30 minutes au lieu d\'absorber toute la tâche.'},
+       {t:'« Je comprends que tu sois sous l\'eau, mais j\'en ai besoin lundi à 9 h. Qu\'est-ce que tu peux décaler pour le faire ? »',to:'Protège vos limites et le livrable, mais peut paraître froid si la personne traverse une crise personnelle.',h:'Associer fermeté et curiosité : « Quel est le plus gros blocage là tout de suite, et comment on le lève ? »'},
        {t:'L\'appeler tout de suite pour demander si tout va bien sur le plan personnel avant de parler du délai.',to:'Renforce le lien humain, mais retarde la résolution d\'un blocage opérationnel urgent.',h:'Prendre deux minutes pour écouter, puis recentrer clairement : « Merci de me l\'avoir dit — voyons maintenant comment gérer lundi ensemble. »'},
-       {t:'Écrire ensemble à votre manager et au collègue pour demander s\'il faut décaler la présentation de lundi.',to:'Protège le livrable et informe la hiérarchie, mais peut être vécu comme une mise en cause publique.',h:'Prévenir votre collègue 5 minutes avant d\'impliquer un manager.'}
+       {t:'Écrire ensemble à votre manager et à cette personne pour demander s\'il faut décaler la présentation de lundi.',to:'Protège le livrable et informe la hiérarchie, mais peut être vécu comme une mise en cause publique.',h:'Prévenir votre collègue 5 minutes avant d\'impliquer un manager.'}
      ]},
     {id:'courage',skill:'Courage social',
      base:'Je prends la parole quand je vois que quelque chose ne fonctionne pas, même si c\'est inconfortable.',
      prompt:'Que faites-vous réellement ?',
-     ctx:'Votre équipe termine une réunion de planification épuisante d\'une heure. Tout le monde veut partir. Un décideur senior propose un calendrier de lancement. Vous êtes sûr à 90 % que ce calendrier est irréaliste. Deux collègues juniors échangent un regard inquiet, mais personne ne dit mot.',
+     ctx:'Votre équipe termine une réunion de planification épuisante d\'une heure. Tout le monde veut partir. Une personne haut placée propose un calendrier de lancement. Vous pensez, à 90 %, qu\'il est irréaliste. Deux collègues juniors échangent un regard inquiet, mais personne ne dit mot.',
      cue:'Quand tout le monde acquiesce devant un plan dont vous doutez sérieusement.',
      opts:[
-       {t:'Dire directement : « Je ne pense pas que ce calendrier soit réaliste vu notre charge actuelle. »',to:'Stoppe net un mauvais engagement, mais peut braquer un décideur senior en public.',h:'Ancrer la remarque sur un but commun : « Pour réussir le lancement proprement, on doit regarder notre capacité. »'},
-       {t:'Laisser la réunion se terminer à l\'heure et envoyer ensuite un e-mail posé et chiffré au décideur.',to:'Évite la friction en public, mais laisse les juniors sans soutien pendant qu\'un mauvais plan s\'installe.',h:'Poser un jalon rapide en salle : « Vérifions les dates à tête reposée avant de les figer. »'},
-       {t:'Poser une question neutre : « Pour être sûr qu\'on soit d\'accord, qu\'est-ce qu\'on met de côté pour tenir cette date ? »',to:'Soulève le problème sans heurt, mais peut être trop indirect quand le groupe a besoin d\'un « non » clair.',h:'Avoir une contrainte concrète prête à citer s\'il balaie la question.'},
+       {t:'Dire directement : « Je ne pense pas que ce calendrier soit réaliste vu notre charge actuelle. »',to:'Stoppe net un mauvais engagement, mais peut braquer en public une personne haut placée.',h:'Ancrer la remarque sur un but commun : « Pour réussir le lancement proprement, on doit regarder notre capacité. »'},
+       {t:'Laisser la réunion se terminer à l\'heure et envoyer ensuite un e-mail posé et chiffré à cette personne.',to:'Évite la friction en public, mais laisse les juniors sans soutien pendant qu\'un mauvais plan s\'installe.',h:'Poser un jalon rapide en salle : « Vérifions les dates à tête reposée avant de les figer. »'},
+       {t:'Poser une question neutre : « Pour vérifier qu\'on est d\'accord, qu\'est-ce qu\'on met de côté pour tenir cette date ? »',to:'Soulève le problème sans heurt, mais peut être trop indirect quand le groupe a besoin d\'un « non » clair.',h:'Avoir une contrainte concrète prête à citer si votre question est balayée.'},
        {t:'Dire : « Je sens un peu d\'hésitation dans la salle — on fait un tour de table rapide pour voir si tout le monde y croit ? »',to:'Donne la permission aux voix discrètes de parler, mais risque d\'exposer les juniors avant qu\'ils ne soient prêts.',h:'Partager d\'abord votre propre hésitation pour absorber le risque social avant d\'inviter les autres.'}
      ]}
   ]

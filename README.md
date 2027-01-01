@@ -9,7 +9,7 @@ Tests in English and French, for reflection and team discussion, in an installab
 | Detailed work profile (`detailed.html`) | English | 104 statements, 26 facets, detailed report, answer check, PDF |
 | Profil au travail (`profil.html`) | French | The same statements, scoring and report, in a published French translation |
 | Management styles (`management.html`) | English and French | Leadership Style Survey (Clark, 1998): 30 statements, 3 styles, not validated. French translated for this app |
-| Interpersonal style (`circle.html`) | English and French | IPIP-IPC: 32 statements, 8 styles on a circle of dominance and warmth. 24 French statements were translated or reworded for this app |
+| Interpersonal style (`circle.html`) | English and French | IPIP-IPC: 32 statements, 8 styles on a circle of dominance and warmth. 26 French statements were translated or reworded for this app |
 | DISC (`disc.html`) | English and French | OSPP DISC Assessment Test 1.0: 16 statements, 4 types, little scientific support |
 | Decision-making style (`decision.html`) | English and French | GDMS: 25 statements, 5 styles. French translated for this app |
 | Under pressure: work situations (`situations.html`) | English and French | Reflection exercise: 3 situations, each with a self-rating and 4 options. No score, nothing stored, not part of the combined synthesis. Written for this app, not published or validated |
@@ -70,7 +70,7 @@ Four statements are identical in the work profile and interpersonal style tests,
 
 ## French statements reworded for this app
 
-The published translation (Thiry and Piolti, 2023) was awkward in places or shifted the meaning.
+The published translation (Thiry and Piolti, 2023) was awkward in places, shifted the meaning, or used the masculine where a neutral wording was simple. The two of these statements that also appear in the interpersonal style test were changed there too.
 
 | Published | Used here |
 |---|---|
@@ -78,7 +78,7 @@ The published translation (Thiry and Piolti, 2023) was awkward in places or shif
 | Je me sens confortable avec les gens | Je me sens à l'aise avec les gens |
 | Je fais beaucoup de choses dans mes temps libres | Je fais beaucoup de choses pendant mon temps libre |
 | J'aime prendre ça mollo | J'aime prendre les choses tranquillement |
-| J'agis de manière effrénée | J'aime être imprudent |
+| J'agis de manière effrénée | J'aime agir avec imprudence |
 | J'éprouve de la difficulté à aborder les autres | J'ai du mal à aborder les autres |
 | J'ai peur d'attirer l'attention vers moi | J'ai peur d'attirer l'attention sur moi |
 | Je demeure calme sous pression | Je reste calme sous pression |
@@ -93,6 +93,16 @@ The published translation (Thiry and Piolti, 2023) was awkward in places or shif
 | Je sympathise avec les sans-abri | Je compatis avec les sans-abri |
 | J'ai de la sympathie pour les gens plus démunis que moi | J'éprouve de la compassion pour les gens plus démunis que moi |
 | Je réalise mes objectifs | Je mets mes plans à exécution |
+| Je suis facilement irrité | Je m'irrite facilement |
+| Je ne suis pas facilement agacé | Je ne m'agace pas facilement |
+| Je me sens seulement à l'aise avec mes amis | Je me sens à l'aise seulement avec mes amis |
+| Je ne suis pas dérangé par les situations sociales difficiles | Les situations sociales difficiles ne me dérangent pas |
+| Je me sens dépassé par les événements | Je me laisse dépasser par les événements |
+| Je parle à plusieurs personnes en soirée | Je parle à beaucoup de personnes différentes en soirée |
+| Je suis attaché aux méthodes conventionnelles | Je tiens aux méthodes conventionnelles |
+| Je ne suis pas intéressé par les discussions théoriques | Les discussions théoriques ne m'intéressent pas |
+| Je suis indifférent aux sentiments des autres | Les sentiments des autres me sont indifférents |
+| Je ne suis pas intéressé par les problèmes des autres | Les problèmes des autres ne m'intéressent pas |
 | J'adore l'ordre et la constance (DISC only) | J'adore l'ordre et la régularité |
 | Je n'ai pas ma langue dans ma poche (interpersonal style only) | J'ai la langue acérée |
 
