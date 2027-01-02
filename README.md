@@ -7,9 +7,9 @@ Tests in English and French, for reflection and team discussion, in an installab
 | Test | Language | Content |
 |---|---|---|
 | Detailed work profile (`detailed.html`) | English | 104 statements, 26 facets, detailed report, answer check, PDF |
-| Profil au travail (`profil.html`) | French | The same statements, scoring and report, in a published French translation |
+| Profil au travail (`profil.html`) | French | The same statements, scoring and report, translated into French for this app |
 | Management styles (`management.html`) | English and French | Leadership Style Survey (Clark, 1998): 30 statements, 3 styles, not validated. French translated for this app |
-| Interpersonal style (`circle.html`) | English and French | IPIP-IPC: 32 statements, 8 styles on a circle of dominance and warmth. 26 French statements were translated or reworded for this app |
+| Interpersonal style (`circle.html`) | English and French | IPIP-IPC: 32 statements, 8 styles on a circle of dominance and warmth. French translated for this app |
 | DISC (`disc.html`) | English and French | OSPP DISC Assessment Test 1.0: 16 statements, 4 types, little scientific support |
 | Decision-making style (`decision.html`) | English and French | GDMS: 25 statements, 5 styles. French translated for this app |
 | Under pressure: work situations (`situations.html`) | English and French | Reflection exercise: 3 situations, each with a self-rating and 4 options. No score, nothing stored, not part of the combined synthesis. Written for this app, not published or validated |
@@ -39,7 +39,7 @@ Answers stay in the browser. There is no account, tracking or database, and clos
 Also shown in the app, in English and French, in `references.html`. Keep the two in step.
 
 - **Statements and scoring:** Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory. *Journal of Research in Personality, 51*, 78–89. Items from the public-domain [International Personality Item Pool](https://ipip.ori.org/).
-- **French statements and facet names:** Thiry, B., & Piolti, M. (2023, February 12). [IPIP NEO 300, adapation française européenne](https://benjaminthiry.netlify.app/posts/2023-02-12-ipipneo300fr/), adapted from Mathew Gravel's translation. [List on the IPIP site](https://ipip.ori.org/ipipneo_300fr.htm). That list repeats statement 170 and omits 174 ("Think highly of myself"), so that one comes from [Gravel's list](https://ipip.ori.org/FrenchCanadian300-Item-IPIP-NEO.htm). Neither page states conditions of use. The facet they call "Témérité" is shown as "Goût de l'aventure".
+- **French statements and facet names:** translated from the English for this app, see below.
 - **Management styles:** [Leadership Style Survey](https://www.knowledgejump.com/leader/survstyl.html) by Donald Clark (1998, updated 2015), under [CC BY-NC 2.0](https://creativecommons.org/licenses/by-nc/2.0/). **The survey and its French translation in `management.html` may only be reused for non-commercial purposes, with credit to Donald Clark.** Changes: French translation, slider, on-screen scoring and layout.
 - **DISC:** [OSPP DISC Assessment Test 1.0](https://openpsychometrics.org/tests/ODAT/development/), Open-Source Psychometrics Project, under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). **`disc.html` is shared under the same licence:** non-commercial use, with credit, same terms for adaptations. Changes: French translation, statement order, slider, scoring, layout and summary.
 - **Decision-making style:** General Decision-Making Style (GDMS), Scott, S. G., & Bruce, R. A. (1995). [Decision-making style: The development and assessment of a new measure](https://doi.org/10.1177/0013164495055005017). *Educational and Psychological Measurement, 55*(5), 818–831. English statements from the appendix of Alacreu-Crespo, A., et al. (2019). [Spanish validation of General Decision-Making Style scale](https://doi.org/10.1017/S1930297500005453). *Judgment and Decision Making, 14*(6), 739–751, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). That article does not say whether Scott and Bruce or their publisher gave permission; the page will be removed if they object. Changes: French translation, statement order, instructions, slider, scoring, layout and style descriptions.
@@ -76,43 +76,9 @@ Everything in `synthesis.html` beyond the test results was written for this app,
 
 Four statements are identical in the work profile and interpersonal style tests, so part of their agreement is automatic.
 
-## French statements reworded for this app
+## French translation
 
-The published translation (Thiry and Piolti, 2023) was awkward in places, shifted the meaning, or used the masculine where a neutral wording was simple. The two of these statements that also appear in the interpersonal style test were changed there too.
-
-| Published | Used here |
-|---|---|
-| Je complète les tâches avec succès | Je mène mes tâches à bien |
-| Je me sens confortable avec les gens | Je me sens à l'aise avec les gens |
-| Je fais beaucoup de choses dans mes temps libres | Je fais beaucoup de choses pendant mon temps libre |
-| J'aime prendre ça mollo | J'aime prendre les choses tranquillement |
-| J'agis de manière effrénée | J'aime agir avec imprudence |
-| J'éprouve de la difficulté à aborder les autres | J'ai du mal à aborder les autres |
-| J'ai peur d'attirer l'attention vers moi | J'ai peur d'attirer l'attention sur moi |
-| Je demeure calme sous pression | Je reste calme sous pression |
-| Je vois une beauté dans les choses que d'autres pourraient ne pas remarquer | Je vois de la beauté dans des choses que d'autres pourraient ne pas remarquer |
-| Je n'apprécie pas aller à des musées d'art | Je n'aime pas aller dans les musées d'art |
-| J'ai de la difficulté à comprendre les idées abstraites | J'ai du mal à comprendre les idées abstraites |
-| Je m'en prends aux autres | Je cherche à me venger des autres |
-| Je laisse traîner mes choses | Je laisse traîner mes affaires |
-| J'ai de la difficulté à commencer les tâches | J'ai du mal à commencer les tâches |
-| J'aime me perdre dans mes idées | J'aime laisser mon imagination s'emballer |
-| J'agis de façon téméraire | J'agis de façon folle et déchaînée |
-| Je sympathise avec les sans-abri | Je compatis avec les sans-abri |
-| J'ai de la sympathie pour les gens plus démunis que moi | J'éprouve de la compassion pour les gens plus démunis que moi |
-| Je réalise mes objectifs | Je mets mes plans à exécution |
-| Je suis facilement irrité | Je m'irrite facilement |
-| Je ne suis pas facilement agacé | Je ne m'agace pas facilement |
-| Je me sens seulement à l'aise avec mes amis | Je me sens à l'aise seulement avec mes amis |
-| Je ne suis pas dérangé par les situations sociales difficiles | Les situations sociales difficiles ne me dérangent pas |
-| Je me sens dépassé par les événements | Je me laisse dépasser par les événements |
-| Je parle à plusieurs personnes en soirée | Je parle à beaucoup de personnes différentes en soirée |
-| Je suis attaché aux méthodes conventionnelles | Je tiens aux méthodes conventionnelles |
-| Je ne suis pas intéressé par les discussions théoriques | Les discussions théoriques ne m'intéressent pas |
-| Je suis indifférent aux sentiments des autres | Les sentiments des autres me sont indifférents |
-| Je ne suis pas intéressé par les problèmes des autres | Les problèmes des autres ne m'intéressent pas |
-| J'adore l'ordre et la constance (DISC only) | J'adore l'ordre et la régularité |
-| Je n'ai pas ma langue dans ma poche (interpersonal style only) | J'ai la langue acérée |
+All French statements and facet names were translated from the English originals for this app, with AI assistance, in January 2027. Earlier versions used a published translation. Some short sentences have only one natural wording in French, so a few may match other translations by chance. The translation has not been validated.
 
 ## How it works
 

@@ -43,7 +43,7 @@ textarea{display:block;width:100%;min-height:88px;margin-top:12px;padding:10px 1
 #lim li{margin-bottom:10px;overflow-wrap:anywhere}#lim ul{padding-left:1.2em}
 </style>
 <link rel="stylesheet" href="look.css?v=5">
-<script src="look.js?v=3"></script>
+<script src="look.js?v=4"></script>
 <script src="charts.js?v=2"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@ textarea{display:block;width:100%;min-height:88px;margin-top:12px;padding:10px 1
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const FN={"en": {"N2": "Anger", "N4": "Self-consciousness", "N6": "Vulnerability", "E1": "Friendliness", "E2": "Gregariousness", "E3": "Assertiveness", "E4": "Activity level", "E5": "Excitement-seeking", "E6": "Cheerfulness", "O1": "Imagination", "O2": "Artistic interests", "O3": "Emotionality", "O4": "Adventurousness", "O5": "Intellect", "A1": "Trust", "A2": "Morality", "A3": "Altruism", "A4": "Cooperation", "A5": "Modesty", "A6": "Sympathy", "C1": "Self-efficacy", "C2": "Orderliness", "C3": "Dutifulness", "C4": "Achievement-striving", "C5": "Self-discipline", "C6": "Cautiousness"}, "fr": {"N2": "Colère", "N4": "Timidité", "N6": "Vulnérabilité", "E1": "Sympathie", "E2": "Sociabilité", "E3": "Assertivité", "E4": "Activité", "E5": "Recherche de sensations", "E6": "Enthousiasme", "O1": "Imagination", "O2": "Intérêt pour l'art", "O3": "Émotivité", "O4": "Goût de l'aventure", "O5": "Intellect", "A1": "Confiance", "A2": "Moralité", "A3": "Altruisme", "A4": "Coopération", "A5": "Modestie", "A6": "Compassion", "C1": "Auto-efficacité", "C2": "Ordre", "C3": "Sens du devoir", "C4": "Recherche de succès", "C5": "Auto-discipline", "C6": "Prudence"}};
+const FN={"en": {"N2": "Anger", "N4": "Self-consciousness", "N6": "Vulnerability", "E1": "Friendliness", "E2": "Gregariousness", "E3": "Assertiveness", "E4": "Activity level", "E5": "Excitement-seeking", "E6": "Cheerfulness", "O1": "Imagination", "O2": "Artistic interests", "O3": "Emotionality", "O4": "Adventurousness", "O5": "Intellect", "A1": "Trust", "A2": "Morality", "A3": "Altruism", "A4": "Cooperation", "A5": "Modesty", "A6": "Sympathy", "C1": "Self-efficacy", "C2": "Orderliness", "C3": "Dutifulness", "C4": "Achievement-striving", "C5": "Self-discipline", "C6": "Cautiousness"}, "fr": {"N2": "Colère", "N4": "Gêne sociale", "N6": "Vulnérabilité", "E1": "Cordialité", "E2": "Sociabilité", "E3": "Affirmation de soi", "E4": "Activité", "E5": "Recherche de sensations", "E6": "Enthousiasme", "O1": "Imagination", "O2": "Sensibilité artistique", "O3": "Émotivité", "O4": "Goût de l'aventure", "O5": "Intellect", "A1": "Confiance", "A2": "Droiture", "A3": "Altruisme", "A4": "Coopération", "A5": "Modestie", "A6": "Compassion", "C1": "Auto-efficacité", "C2": "Ordre", "C3": "Sens du devoir", "C4": "Recherche de réussite", "C5": "Autodiscipline", "C6": "Prudence"}};
 
 /* 4 workplace positioning axes: [id, leftSignals, rightSignals]
    Signals: f = work profile facet (1 higher, -1 lower), c = circle, m = management style, d = DISC type, dec = decision-making style */
