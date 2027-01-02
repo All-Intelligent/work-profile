@@ -18,7 +18,7 @@ Tests in English and French, for reflection and team discussion, in an installab
 
 ## Look
 
-`look.js` and `look.css` are shared by every page: light and dark themes (the device's setting until the person chooses), one drawing and one short description per test. The wolf next to a summary always has the same expression, and is not used in the exports.
+`look.js` and `look.css` are shared by every page: light and dark themes (the device's setting until the person chooses), one drawing and one short description per test. A progress bar on the home and synthesis pages counts the tests the synthesis can use; it is not a score. The wolf next to a summary always has the same expression, and is not used in the exports.
 
 `charts.js` holds the charts: the tests at a glance, the 26 facets on one screen and the mirror, on screen and in the PDF exports. They only show saved scores. The facet averages are the same published values as in the work profile pages.
 

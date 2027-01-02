@@ -61,6 +61,13 @@ const LOOK = (() => {
     const brief = x => (x.match(/^<strong>.*?<\/strong>[^.]*\./) || [x])[0];
     return about(k, l) + [a[0], ...strong.map(brief)].map(x => `<p>${x}</p>`).join('') + `<details><summary>${W[l].how}</summary>${rest.map(x => `<p>${x}</p>`).join('')}</details>`;
   };
+  /* progress towards the synthesis: one part per test. A = saved scores. A result that is left out does not count */
+  const ORDER = ['disc', 'circle', 'decision', 'management', 'detailed'];
+  const usable = A => ORDER.filter(k => A[k] && !(k === 'detailed' ? A[k].bad : A[k].flat));
+  const G = { en: { n: (a, b) => a + ' of ' + b + ' tests', none: 'Two tests open the synthesis.', one: 'One more test opens the synthesis.', some: 'The synthesis is open. Each test you add makes it more complete.', all: 'The synthesis is complete.', out: 'left out, take it again', ok: 'done', no: 'not taken yet', short: { detailed: 'Profile', circle: 'Relating', management: 'Manager', disc: 'DISC', decision: 'Decision' } },
+              fr: { n: (a, b) => a + (a > 1 ? ' tests' : ' test') + ' sur ' + b, none: 'Deux tests ouvrent la synthèse.', one: 'Encore un test pour ouvrir la synthèse.', some: 'La synthèse est ouverte. Chaque test ajouté la complète.', all: 'La synthèse est complète.', out: 'écarté, à repasser', ok: 'passé', no: 'pas encore passé', short: { detailed: 'Profil', circle: 'Relation', management: 'Manager', disc: 'DISC', decision: 'Décision' } } };
+  const gauge = (A, l) => { const g = G[l], u = usable(A), n = u.length, N = ORDER.length;
+    return `<div class="gauge"><p><strong>${g.n(n, N)}</strong></p><div class="gbar" role="img" aria-label="${g.n(n, N)}"><b style="width:${n / N * 100}%"></b><i></i></div><ul>${ORDER.map(k => { const on = u.includes(k), out = !on && A[k]; return `<li class="${on ? 'on' : out ? 'out' : ''}"><a href="${INFO[l][k][6]}" aria-label="${INFO[l][k][0]}: ${on ? g.ok : out ? g.out : g.no}">${draw(k)}<span>${g.short[k]}</span></a></li>`; }).join('')}</ul><p class="gs">${n === 0 ? g.none : n === 1 ? g.one : n < N ? g.some : g.all}</p></div>`; };
   /* theme button, next to the language button when there is one */
   addEventListener('DOMContentLoaded', () => {
     const top = document.querySelector('.top'); if (!top) return;
@@ -75,5 +82,5 @@ const LOOK = (() => {
     const sync = () => { init(); name(); };
     dark.addEventListener?.('change', sync); addEventListener('storage', sync); addEventListener('pageshow', sync);
   });
-  return { card, about, intro, draw, tests: ['detailed', 'management', 'circle', 'mirror', 'disc', 'decision', 'situations'] };
+  return { gauge, usable, card, about, intro, draw, tests: ['detailed', 'management', 'circle', 'mirror', 'disc', 'decision', 'situations'] };
 })();

@@ -26,8 +26,8 @@ article a{margin-top:auto;align-self:start;background:var(--acc);color:var(--on)
 footer{display:grid;gap:12px;color:var(--soft);font-size:16px}
 @media(max-width:560px){header{grid-template-columns:minmax(0,1fr)}header img{width:min(100%,260px);margin-inline:auto}}
 </style>
-<link rel="stylesheet" href="look.css?v=5">
-<script src="look.js?v=4"></script>
+<link rel="stylesheet" href="look.css?v=6">
+<script src="look.js?v=5"></script>
 </head>
 <body>
 <main>
@@ -35,7 +35,7 @@ footer{display:grid;gap:12px;color:var(--soft);font-size:16px}
 <header><img src="logo-all-intelligent.jpg" width="720" height="682" alt="All Intelligent">
 <div><h1><span class="en">Work profile</span><span class="fr">Profil au travail</span></h1><p class="en">Short tests to think and talk about how you work.</p><p class="fr">Des tests courts pour réfléchir et échanger sur votre façon de travailler.</p><p class="pilot"><span class="en">Pilot version</span><span class="fr">Version pilote</span></p></div></header>
 <section class="t">
-<article id="syn" style="grid-column:1/-1"><h2><span class="en">Combined synthesis</span><span class="fr">Synthèse des tests</span></h2><p class="en">Compares the five tests. Take at least two to see where your answers agree or contrast.</p><p class="fr">Compare les cinq tests. Passez-en au moins deux pour voir où vos réponses se rejoignent ou contrastent.</p><p><strong><span id="cnt"></span> <span class="en">scores ready for the synthesis</span><span class="fr">scores disponibles pour la synthèse</span></strong></p><p id="lost" class="s" hidden><span class="en">Some completed tests have no score left, because they were restarted without being finished. Finish them to include them.</span><span class="fr">Certains tests terminés n'ont plus de score, car ils ont été recommencés sans être menés au bout. Terminez-les pour les inclure.</span></p><p id="go" hidden><a class="en" href="synthesis.html?lang=en">See the synthesis</a><a class="fr" href="synthesis.html?lang=fr">Voir la synthèse</a></p><div><button id="era" hidden style="margin:0"><span id="er1"><span class="en">Reset</span><span class="fr">Réinitialiser</span></span><span id="er2" hidden><span class="en">Erase all results and your guide?</span><span class="fr">Effacer tous les résultats et votre guide ?</span></span></button></div></article>
+<article id="syn" style="grid-column:1/-1"><h2><span class="en">Combined synthesis</span><span class="fr">Synthèse des tests</span></h2><p class="en">Compares the five tests. Take at least two to see where your answers agree or contrast.</p><p class="fr">Compare les cinq tests. Passez-en au moins deux pour voir où vos réponses se rejoignent ou contrastent.</p><div class="en" id="g-en"></div><div class="fr" id="g-fr"></div><p id="lost" class="s" hidden><span class="en">Some completed tests have no score left, because they were restarted without being finished. Finish them to include them.</span><span class="fr">Certains tests terminés n'ont plus de score, car ils ont été recommencés sans être menés au bout. Terminez-les pour les inclure.</span></p><p id="go" hidden><a class="en" href="synthesis.html?lang=en">See the synthesis</a><a class="fr" href="synthesis.html?lang=fr">Voir la synthèse</a></p><div><button id="era" hidden style="margin:0"><span id="er1"><span class="en">Reset</span><span class="fr">Réinitialiser</span></span><span id="er2" hidden><span class="en">Erase all results and your guide?</span><span class="fr">Effacer tous les résultats et votre guide ?</span></span></button></div></article>
 </section>
 <footer>
 <p><a class="en" href="references.html?lang=en" style="color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center">References and licences</a><a class="fr" href="references.html?lang=fr" style="color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center">Références et licences</a></p>
@@ -56,7 +56,7 @@ b.onclick=()=>{const l=H.lang==='fr'?'en':'fr';set(l);try{history.replaceState(n
 {const $=i=>document.getElementById(i),T={detailed:'detailed',profil:'detailed',circle:'circle',management:'management',disc:'disc',decision:'decision',mirror:'mirror'},
 show=()=>{const n=WP.count(),D=WP.done(),M=WP.mirror.get(),I=WP.load().disc;if(M&&I)D.push('wp_mirror');
 document.querySelectorAll('article:not(#syn) a').forEach(a=>{const k=T[a.getAttribute('href').split('.')[0]];if(!k)return;const fr=!!a.closest('.fr'),d=D.includes('wp_'+k);a.classList.toggle('dn',d);a.textContent=d?(fr?'✓ Terminé':'✓ Completed'):(fr?'Commencer':'Start');if(d)a.setAttribute('aria-label',fr?'Terminé, refaire le test':'Completed, take the test again');else a.removeAttribute('aria-label')});
-$('lost').hidden=WP.done().length<=n;$('cnt').textContent=n+' / 5';$('go').hidden=n<2;$('era').hidden=!D.length&&!M};show();addEventListener('pageshow',show);addEventListener('storage',show);const ask=v=>{$('er1').hidden=v;$('er2').hidden=!v};
+$('lost').hidden=WP.done().length<=n;const A=WP.load();$('g-en').innerHTML=LOOK.gauge(A,'en');$('g-fr').innerHTML=LOOK.gauge(A,'fr');$('go').hidden=LOOK.usable(A).length<2;$('era').hidden=!D.length&&!M};show();addEventListener('pageshow',show);addEventListener('storage',show);const ask=v=>{$('er1').hidden=v;$('er2').hidden=!v};
 $('era').onclick=()=>{if($('er1').hidden){WP.clear();ask(false);show()}else ask(true)};
 $('era').onblur=()=>ask(false);addEventListener('pageshow',()=>ask(false));document.addEventListener('click',e=>{if(!e.target.closest('#era'))ask(false)})}
 {const b=document.getElementById('ins'),h=document.getElementById('how');let ev;
