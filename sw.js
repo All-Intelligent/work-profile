@@ -1,8 +1,8 @@
 /* Work profile: installable, offline, updates itself.
    VERSION is set by set-version.sh before each commit. */
-const VERSION = 'e8089d8b831b';
+const VERSION = '4d5d6936fb03';
 const CACHE = 'workprofile-' + VERSION;
-const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'decision.html', 'situations.html', 'synthesis.html', 'mirror.html', 'references.html', 'store.js', 'look.js', 'charts.js', 'voice.js', 'look.css', 'manifest.webmanifest', 'jspdf.umd.min.js',
+const FILES = ['./', 'index.html', 'detailed.html', 'profil.html', 'management.html', 'circle.html', 'disc.html', 'decision.html', 'situations.html', 'synthesis.html', 'mirror.html', 'references.html', 'store.js', 'look.js', 'charts.js', 'voice.js', 'help.js', 'look.css', 'manifest.webmanifest', 'jspdf.umd.min.js',
   'icon-wolf-color-192.png', 'icon-wolf-color-512.png', 'icon-wolf-color-maskable-512.png', 'logo-all-intelligent.jpg'];
 
 self.addEventListener('install', e => {
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(r, {cache: 'no-cache'}).catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('index.html'))));
     return;
   }
-  if (/\/(store\.js|look\.js|charts\.js|voice\.js|look\.css)$/.test(u.pathname)) {
+  if (/\/(store\.js|look\.js|charts\.js|voice\.js|help\.js|look\.css)$/.test(u.pathname)) {
     /* shared code: same rule as the pages, so the two always match */
     e.respondWith(fetch(r, {cache: 'no-cache'}).catch(() => caches.match(r, {ignoreSearch: true})));
     return;

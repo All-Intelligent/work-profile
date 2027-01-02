@@ -94,6 +94,7 @@
   $('opts').addEventListener('pointerdown', () => { clearTimeout(hold); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); paint(); } });
   addEventListener('pagehide', stop);
+  document.addEventListener('wp-pause', () => { stop(); paint(); });
   /* browsers only allow sound after a first touch; the microphone is asked for again on each page */
   if (set.talk) { allowed = true; }
   last = open() ? L() + text().join('|') : ''; paint();
